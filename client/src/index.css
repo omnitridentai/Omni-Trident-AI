@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Open Sans', system-ui, sans-serif;
+    @apply text-gray-800 bg-gray-50;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-hams-red hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-white hover:bg-gray-50 text-gray-700 font-medium py-2 px-4 rounded-lg border border-gray-300 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-60;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 disabled:opacity-60;
+  }
+
+  .btn-success {
+    @apply bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:opacity-60;
+  }
+
+  .card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6;
+  }
+
+  .form-input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-gray-700 mb-1;
+  }
+
+  .form-error {
+    @apply text-red-500 text-xs mt-1;
+  }
+
+  .badge-draft      { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700; }
+  .badge-published  { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-700; }
+  .badge-open       { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700; }
+  .badge-closed     { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-700; }
+  .badge-review     { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-700; }
+  .badge-awarded    { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800; }
+  .badge-cancelled  { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-700; }
+  .badge-pending    { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-700; }
+  .badge-approved   { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700; }
+  .badge-rejected   { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-700; }
+  .badge-suspended  { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-700; }
+  .badge-winning    { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800; }
+  .badge-not-selected { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-500; }
+  .badge-submitted  { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-700; }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+:root { color-scheme: light; --hospital-blue: #01579b; --hospital-red: #f44336; }
+body { margin: 0; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible { outline: 3px solid #1684b7; outline-offset: 4px; }
+button { min-height: 36px; }
+.hospital-container { width: min(1180px, calc(100% - 64px)); margin-inline: auto; }
+.auth-page { min-height: 100dvh; display: flex; flex-direction: column; background: #f7f9fc; }
+.hospital-topbar { background: #19427f; color: #fff; font-size: 11px; }
+.hospital-topbar > div { display: flex; justify-content: space-between; gap: 16px; padding-block: 10px; }
+.hospital-topbar a { color: white; }
+.hospital-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 10px; background: white; }
+.auth-page { background-image: linear-gradient(white, white); background-size: 100% 165px; background-repeat: no-repeat; background-color: #f7f9fc; }
+.hospital-brand { display: inline-flex; align-items: center; flex-shrink: 0; }
+.hospital-brand > img { width: 244px; height: 106px; object-fit: contain; object-position: center; }
+.hospital-header-title { display: flex; flex-direction: column; gap: 6px; text-align: right; }
+.hospital-header-title strong { color: #19427f; font-size: 17px; }
+.hospital-header-title span { font-size: 12px; color: #64748b; }
+.hospital-nav { background: var(--hospital-blue); color: #fff; }
+.hospital-nav > div, .hospital-nav > div > div { display: flex; align-items: center; justify-content: space-between; }
+.hospital-nav > div > span { font-size: 11px; letter-spacing: 1.6px; font-weight: 700; }
+.hospital-nav a { display: inline-block; padding: 16px 22px; font-size: 12px; font-weight: 600; }
+.hospital-nav a:last-child { background: var(--hospital-red); }
+.hospital-nav a:hover { background: #19427f; }
+.login-main { display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; gap: 90px; padding-block: 54px; flex: 1; }
+.eyebrow { display: block; font-size: 10px; font-weight: 800; letter-spacing: 1.8px; color: #01579b; }
+.login-intro h1 { color: #19427f; font-size: clamp(32px, 3.3vw, 46px); line-height: 1.22; letter-spacing: -1.5px; font-weight: 800; margin: 17px 0 22px; }
+.login-intro h1 span { color: #e93830; }
+.login-intro > p { color: #64748b; font-size: 14px; line-height: 1.9; max-width: 460px; }
+.hospital-values { display: flex; gap: 28px; margin-block: 28px; color: #19427f; font-weight: 700; font-size: 13px; }
+.hospital-values span { border-bottom: 3px solid #f44336; padding-bottom: 8px; }
+.heritage-card { border-top: 1px solid #dde5ed; padding-top: 24px; display: flex; align-items: center; gap: 16px; }
+.heritage-card img { width: 74px; height: 74px; border-radius: 50%; }
+.heritage-card strong { color: #19427f; font-size: 12px; }
+.heritage-card p { color: #64748b; font-size: 11px; line-height: 1.8; margin-top: 5px; }
+.login-card { background: white; border: 1px solid #e2e9f1; border-top: 4px solid #01579b; border-radius: 8px; padding: 34px; box-shadow: 0 12px 40px #19427f0a; }
+.login-card h2 { font-size: 23px; color: #19427f; font-weight: 700; margin-top: 9px; letter-spacing: -.6px; }
+.login-card-description { color: #64748b; font-size: 12px; margin: 8px 0 24px; }
+.role-switch { display: flex; border: 1px solid #dce5ef; background: #f7f9fc; border-radius: 5px; padding: 4px; margin-bottom: 24px; }
+.role-tab-active { background: #01579b; color: white; box-shadow: 0 2px 4px #19427f15; }
+.login-card .form-label { font-size: 12px; margin-bottom: 7px; }
+.login-card .form-input { padding: 12px; background: #fcfdff; border-radius: 5px; }
+.login-card .btn-primary { padding-block: 12px; font-size: 13px; border-radius: 5px; }
+.login-note { border-top: 1px solid #edf1f5; padding-top: 18px; margin-top: 24px; font-size: 10px; text-align: center; color: #64748b; }
+.hospital-footer { display: flex; justify-content: space-between; gap: 16px; padding-block: 22px; border-top: 1px solid #e2e9f1; color: #64748b; font-size: 10px; }
+.registration-main { display: flex; justify-content: center; padding-block: 40px; flex: 1; }
+.registration-heading { margin-bottom: 24px; text-align: center; }
+.registration-heading h1 { color: #19427f; font-size: 28px; font-weight: 700; margin-block: 10px; }
+.registration-heading p { color: #64748b; font-size: 13px; }
+.registration-card { background: white; border: 1px solid #e2e9f1; border-radius: 8px; overflow: hidden; box-shadow: 0 12px 40px #19427f0a; }
+.registration-success { flex: 1; padding: 48px 20px; display: grid; place-items: center; }
+.portal-brand { background: white; padding: 22px 20px; border-bottom: 4px solid #f44336; }
+.hospital-brand--compact { gap: 10px; }
+.hospital-brand--compact > img { width: 48px; height: 48px; object-fit: contain; }
+.hospital-brand--compact span { display: flex; flex-direction: column; gap: 3px; }
+.hospital-brand--compact strong { color: #19427f; font-size: 14px; }
+.hospital-brand--compact small { color: #64748b; font-size: 10px; }
+.portal-section-label { color: #b6ddf0; font-size: 9px; font-weight: 700; letter-spacing: 1.7px; padding: 27px 24px 0; }
+.portal-shell main { background: #f5f8fc; }
+.procurement-banner { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: white; border: 1px solid #dce5ef; border-left: 4px solid #f44336; border-radius: 8px; padding: 24px 28px; margin-bottom: 28px; }
+.procurement-banner h2 { color: #19427f; font-weight: 700; font-size: 23px; margin-block: 8px; }
+.procurement-banner p { color: #64748b; font-size: 12px; line-height: 1.7; }
+.procurement-banner img { width: 90px; height: 90px; object-fit: contain; }
+@media (max-width: 900px) {
+  .login-main { gap: 36px; }
+  .login-card { padding: 26px; }
+  .hospital-values { gap: 20px; }
+}
+@media (max-width: 700px) {
+  .hospital-container { width: calc(100% - 32px); }
+  .hospital-topbar { font-size: 9px; }
+  .hospital-topbar > div > span { max-width: 175px; }
+  .hospital-header { gap: 12px; }
+  .hospital-brand > img { width: clamp(120px, 31vw, 170px); height: 88px; }
+  .hospital-header-title strong { font-size: 12px; }
+  .hospital-header-title span { font-size: 10px; max-width: 170px; }
+  .hospital-nav > div > span { display: none; }
+  .hospital-nav > div > div { width: 100%; }
+  .hospital-nav a { padding: 13px 16px; font-size: 11px; }
+  .login-main { grid-template-columns: 1fr; padding-block: 30px; gap: 26px; max-width: 480px; }
+  .login-intro h1 { font-size: 34px; margin-block: 12px; }
+  .login-intro > p { font-size: 12px; }
+  .hospital-values { margin-block: 18px; font-size: 11px; }
+  .heritage-card { display: none; }
+  .login-card { padding: 25px 22px; }
+  .hospital-footer { flex-direction: column; gap: 8px; text-align: center; }
+  .procurement-banner { padding: 20px; }
+  .procurement-banner h2 { font-size: 19px; }
+  .procurement-banner img { width: 65px; height: 65px; }
+  .hospital-brand--compact > img { width: 48px; height: 48px; }
+}
