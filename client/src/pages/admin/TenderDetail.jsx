@@ -138,6 +138,8 @@ const TenderDetail = () => {
 
   const SortButton = ({ field, label }) => (
     <button
+      type="button"
+      aria-label={`${label}: sort ${sortField === field && sortDir === "asc" ? "descending" : "ascending"}`}
       className="flex items-center gap-1 font-medium hover:text-blue-700"
       onClick={() => {
         setSortField(field);
@@ -147,9 +149,9 @@ const TenderDetail = () => {
       {label}
       {sortField === field ? (
         sortDir === "asc" ? (
-          <ChevronUpIcon className="h-3 w-3" />
+          <ChevronUpIcon className="h-3 w-3" aria-hidden="true" />
         ) : (
-          <ChevronDownIcon className="h-3 w-3" />
+          <ChevronDownIcon className="h-3 w-3" aria-hidden="true" />
         )
       ) : null}
     </button>
@@ -272,13 +274,33 @@ const TenderDetail = () => {
                           <table className="w-full text-sm">
                             <thead className="bg-gray-50 border-b border-gray-200">
                               <tr>
-                                <th className="text-left px-4 py-3 text-gray-600 font-medium">
+                                <th
+                                  scope="col"
+                                  aria-sort={
+                                    sortField === "companyName"
+                                      ? sortDir === "asc"
+                                        ? "ascending"
+                                        : "descending"
+                                      : "none"
+                                  }
+                                  className="text-left px-4 py-3 text-gray-600 font-medium"
+                                >
                                   <SortButton
                                     field="companyName"
                                     label="Vendor"
                                   />
                                 </th>
-                                <th className="text-right px-4 py-3 text-gray-600 font-medium">
+                                <th
+                                  scope="col"
+                                  aria-sort={
+                                    sortField === "unitPrice"
+                                      ? sortDir === "asc"
+                                        ? "ascending"
+                                        : "descending"
+                                      : "none"
+                                  }
+                                  className="text-right px-4 py-3 text-gray-600 font-medium"
+                                >
                                   <SortButton
                                     field="unitPrice"
                                     label="Unit Price"
@@ -290,13 +312,33 @@ const TenderDetail = () => {
                                 <th className="text-right px-4 py-3 text-gray-600 font-medium">
                                   Delivery
                                 </th>
-                                <th className="text-right px-4 py-3 text-gray-600 font-medium">
+                                <th
+                                  scope="col"
+                                  aria-sort={
+                                    sortField === "totalAmount"
+                                      ? sortDir === "asc"
+                                        ? "ascending"
+                                        : "descending"
+                                      : "none"
+                                  }
+                                  className="text-right px-4 py-3 text-gray-600 font-medium"
+                                >
                                   <SortButton
                                     field="totalAmount"
                                     label="Total"
                                   />
                                 </th>
-                                <th className="text-right px-4 py-3 text-gray-600 font-medium">
+                                <th
+                                  scope="col"
+                                  aria-sort={
+                                    sortField === "deliveryTime"
+                                      ? sortDir === "asc"
+                                        ? "ascending"
+                                        : "descending"
+                                      : "none"
+                                  }
+                                  className="text-right px-4 py-3 text-gray-600 font-medium"
+                                >
                                   <SortButton
                                     field="deliveryTime"
                                     label="Delivery Time"
