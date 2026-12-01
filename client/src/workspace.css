@@ -1973,3 +1973,702 @@ select.form-input,
     background-color: #f4f6f8;
   }
 }
+
+/* Procurement records: tabbed dossiers, readable tables and decision summaries. */
+.record-page {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+.company-record-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 0 30px;
+}
+.record-avatar {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  flex: 0 0 66px;
+  border: 1px solid #d5e3ed;
+  border-radius: 12px;
+  background: #eaf2f8;
+  color: #185a85;
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+.record-identity {
+  flex: 1;
+  min-width: 0;
+}
+.record-identity h1 {
+  overflow-wrap: anywhere;
+}
+.record-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 10px;
+  color: #687489;
+  font-size: 12px;
+}
+.record-meta > span + span {
+  position: relative;
+}
+.record-meta > span + span::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #b5c1ce;
+}
+.record-notice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+  padding: 17px 21px;
+  border: 1px solid #d8e7f1;
+  border-left: 3px solid #185a85;
+  border-radius: 7px;
+  background: #eef5fa;
+  font-size: 13px;
+}
+.record-notice strong {
+  color: #244b66;
+  font-weight: 600;
+}
+.record-notice p {
+  color: #607a8e;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.record-edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.edit-indicator {
+  color: #185a85;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border: 1px solid #c1d6e5;
+  border-radius: 4px;
+}
+.record-tablist {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  border-bottom: 1px solid #dce3eb;
+  margin-bottom: 22px;
+  scrollbar-width: thin;
+}
+.record-tablist > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 8px;
+  min-height: 49px;
+  padding: 10px 3px 13px;
+  border-bottom: 2px solid transparent;
+  color: #687489;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.record-tablist > button:hover {
+  color: #185a85;
+}
+.record-tablist > button[aria-selected="true"] {
+  border-bottom-color: #185a85;
+  color: #185a85;
+  font-weight: 650;
+}
+.record-tablist > button:focus-visible,
+.record-tabpanel:focus-visible {
+  outline: 2px solid #185a85;
+  outline-offset: -3px;
+  border-radius: 3px;
+}
+.tab-count {
+  background: #e8eef4;
+  border-radius: 4px;
+  color: #45617b;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.record-tabpanel[hidden],
+.tender-aside[hidden] {
+  display: none;
+}
+.record-section {
+  background: #fff;
+  border: 1px solid #e1e7ee;
+  border-radius: 9px;
+  overflow: hidden;
+  min-width: 0;
+}
+.record-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 22px 24px;
+}
+.record-section-heading h2 {
+  font-size: 15px;
+  font-weight: 650;
+  color: #253b52;
+  letter-spacing: -0.015em;
+}
+.record-section-heading p {
+  font-size: 12px;
+  color: #778597;
+  margin-top: 5px;
+  line-height: 1.65;
+}
+.record-section-heading > svg {
+  width: 20px;
+  height: 20px;
+  color: #7b90a2;
+  flex-shrink: 0;
+}
+.field-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+  font-size: 13px;
+}
+.field-table thead {
+  color: #6c7d90;
+  background: #f5f8fb;
+  font-size: 11px;
+}
+.field-table thead th {
+  padding: 11px 24px;
+  font-weight: 600;
+  border-block: 1px solid #e7edf3;
+}
+.field-table th:first-child {
+  width: 30%;
+}
+.field-table tbody th,
+.field-table td {
+  padding: 17px 24px;
+  vertical-align: top;
+  border-bottom: 1px solid #edf1f5;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.field-table tbody th {
+  font-weight: 500;
+  color: #6b798a;
+  background: #fcfdfe;
+}
+.field-table td {
+  font-weight: 500;
+  color: #263c53;
+  white-space: pre-wrap;
+}
+.field-table tr:last-child > * {
+  border-bottom: 0;
+}
+.field-table .form-input {
+  max-width: 620px;
+  background: #fff;
+  font-size: 13px;
+  white-space: normal;
+}
+.field-empty {
+  color: #96a1af;
+  font-weight: 400;
+}
+.record-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.record-tags > span {
+  padding: 3px 9px;
+  background: #edf4f9;
+  border: 1px solid #dce9f2;
+  color: #366280;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.category-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  max-width: 640px;
+  white-space: normal;
+}
+.category-options label {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  font-weight: 400;
+  font-size: 12px;
+  cursor: pointer;
+}
+.category-options input {
+  margin-top: 3px;
+  accent-color: #185a85;
+}
+.record-tabpanel > .card {
+  margin-top: 0;
+}
+.record-tabpanel > .card > .record-section {
+  border-radius: 6px;
+  margin-block: 20px;
+}
+.record-tabpanel .field-table .record-section-heading {
+  padding: 16px;
+}
+.tender-record-heading {
+  padding: 5px 0 5px;
+}
+.tender-summary-strip {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr 1.4fr 1fr;
+  background: #fff;
+  border: 1px solid #dce5ed;
+  border-radius: 9px;
+  margin: 24px 0;
+  padding: 20px 0;
+}
+.tender-summary-strip > div {
+  position: relative;
+  min-width: 0;
+  padding: 0 22px 0 49px;
+  border-right: 1px solid #e5ecf2;
+}
+.tender-summary-strip > div:last-child {
+  border: 0;
+}
+.tender-summary-strip svg {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 20px;
+  top: 2px;
+  color: #6d8ca3;
+}
+.tender-summary-strip dt {
+  font-size: 11px;
+  color: #7a8899;
+  margin-bottom: 6px;
+}
+.tender-summary-strip dd {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2b435b;
+  overflow-wrap: anywhere;
+}
+.tender-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 25px;
+}
+.tender-layout-wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+.tender-main {
+  min-width: 0;
+}
+.tender-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 71px;
+  min-width: 0;
+}
+.tender-aside > .card {
+  padding: 22px;
+}
+.tender-main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.tender-prose-body {
+  padding: 0 24px 26px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #617185;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tender-timeline ol {
+  padding: 0 24px 25px;
+}
+.tender-timeline li {
+  position: relative;
+  padding: 0 0 24px 24px;
+  border-left: 1px solid #e0e8ef;
+  font-size: 12px;
+  margin-left: 5px;
+}
+.tender-timeline li:last-child {
+  padding-bottom: 0;
+  border-color: transparent;
+}
+.milestone-dot {
+  position: absolute;
+  left: -5px;
+  top: 4px;
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #b7c6d5;
+  background: #fff;
+}
+.milestone-past .milestone-dot {
+  background: #185a85;
+  border-color: #185a85;
+}
+.tender-timeline strong,
+.tender-timeline time {
+  display: block;
+}
+.tender-timeline strong {
+  color: #52697e;
+  font-weight: 500;
+}
+.tender-timeline time {
+  color: #8a96a4;
+  font-size: 11px;
+  margin-top: 5px;
+}
+.milestone-deadline strong {
+  color: #185a85;
+  font-weight: 650;
+}
+.award-summary {
+  background: #edf7f3;
+  border: 1px solid #cce6db;
+  border-radius: 9px;
+  padding: 23px;
+}
+.award-summary > svg {
+  width: 24px;
+  height: 24px;
+  color: #287966;
+  margin-bottom: 12px;
+}
+.award-summary h2 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #285d51;
+}
+.award-summary > strong {
+  display: block;
+  margin-top: 10px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #24634f;
+}
+.award-summary > p:last-child {
+  font-size: 11px;
+  color: #678d80;
+  margin-top: 10px;
+}
+.procurement-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  background: #173e5b;
+  border: 1px solid #173e5b;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  padding: 26px;
+  color: #fff;
+}
+.desk-caption {
+  display: block;
+  color: #9fbed3;
+  font-size: 9px;
+  letter-spacing: 0.13em;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+.desk-intro h2 {
+  font-size: 21px;
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+}
+.desk-intro p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #abc5d7;
+  margin-top: 8px;
+  max-width: 340px;
+}
+.desk-task {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 18px;
+  min-height: 100px;
+  border: 1px solid #47677e;
+  border-radius: 7px;
+  background: #204965;
+  transition: background 0.15s;
+}
+.desk-task:hover {
+  background: #2c5672;
+}
+.desk-task > svg {
+  width: 24px;
+  height: 24px;
+  color: #a4c8dd;
+  flex-shrink: 0;
+}
+.desk-task > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.desk-task strong {
+  display: block;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.desk-task span span {
+  display: block;
+  font-size: 11px;
+  color: #c2d7e5;
+  margin-top: 6px;
+}
+.desk-task > span:last-child {
+  align-self: flex-start;
+  color: #a9c6da;
+}
+.desk-profile strong {
+  font-size: 15px;
+}
+.overview-section-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.overview-section-label h2 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3b5269;
+}
+.overview-section-label > span {
+  color: #8b97a6;
+  font-size: 11px;
+}
+.overview-page .metrics-grid {
+  gap: 0;
+  border: 1px solid #dfe6ee;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #fff;
+}
+.overview-page .metric-card {
+  border: 0;
+  border-right: 1px solid #e5ebf2;
+  border-radius: 0;
+  padding: 21px 23px;
+  box-shadow: none;
+}
+.overview-page .metric-card:last-child {
+  border-right: 0;
+}
+.overview-page a.metric-card:hover {
+  background: #f5f9fc;
+}
+.overview-page .metric-value {
+  font-size: 30px;
+}
+.overview-page .metric-caption {
+  color: #7d8b9b;
+}
+@media (max-width: 1250px) {
+  .procurement-desk {
+    gap: 15px;
+    padding: 22px;
+    grid-template-columns: 1.25fr 1fr 1fr;
+  }
+  .desk-task {
+    gap: 10px;
+    padding: 15px;
+  }
+  .desk-task > svg {
+    display: none;
+  }
+  .tender-layout {
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 20px;
+  }
+  .tender-layout-wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tender-summary-strip > div {
+    padding-left: 20px;
+  }
+  .tender-summary-strip svg {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  .tender-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tender-aside {
+    padding-top: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .procurement-desk {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .desk-intro {
+    grid-column: 1/-1;
+  }
+  .desk-intro p {
+    max-width: none;
+  }
+}
+@media (max-width: 640px) {
+  .company-record-header {
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-bottom: 24px;
+  }
+  .record-avatar {
+    width: 50px;
+    height: 50px;
+    flex-basis: 50px;
+    font-size: 18px;
+    border-radius: 8px;
+  }
+  .record-identity h1 {
+    font-size: 23px;
+  }
+  .company-record-header > .record-identity {
+    flex-basis: calc(100% - 64px);
+  }
+  .company-record-header > button {
+    width: 100%;
+  }
+  .record-meta > span + span::before {
+    display: none;
+  }
+  .company-record-header > .record-edit-actions {
+    width: 100%;
+  }
+  .record-tablist {
+    gap: 21px;
+    margin-bottom: 16px;
+  }
+  .record-section-heading {
+    padding: 19px 16px;
+  }
+  .field-table th:first-child {
+    width: 35%;
+  }
+  .field-table thead th,
+  .field-table tbody th,
+  .field-table td {
+    padding: 14px 16px;
+    font-size: 12px;
+  }
+  .field-table .form-input {
+    min-width: 0;
+  }
+  .category-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .record-notice {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px;
+  }
+  .tender-summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0;
+  }
+  .tender-summary-strip > div {
+    padding: 16px;
+    border-bottom: 1px solid #e5ecf2;
+  }
+  .tender-summary-strip > div:nth-child(2) {
+    border-right: 0;
+  }
+  .tender-summary-strip > div:nth-child(3) {
+    border-bottom: 0;
+  }
+  .tender-summary-strip dd {
+    font-size: 12px;
+  }
+  .tender-aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tender-prose-body {
+    padding: 0 16px 20px;
+  }
+  .procurement-desk {
+    padding: 20px;
+    gap: 14px;
+  }
+  .desk-intro h2 {
+    font-size: 21px;
+  }
+  .desk-task {
+    min-height: 96px;
+    padding: 13px;
+    gap: 8px;
+  }
+  .desk-task strong {
+    font-size: 25px;
+  }
+  .desk-profile strong {
+    font-size: 13px;
+  }
+  .desk-task span span {
+    font-size: 10px;
+  }
+  .overview-section-label > span {
+    display: none;
+  }
+  .overview-page .metric-card {
+    padding: 17px;
+    border-bottom: 1px solid #e5ebf2;
+  }
+  .overview-page .metric-card:nth-child(2) {
+    border-right: 0;
+  }
+  .overview-page .metric-card:nth-child(n + 3) {
+    border-bottom: 0;
+  }
+  .overview-page .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desk-task {
+    transition: none;
+  }
+}

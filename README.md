@@ -104,6 +104,18 @@ npm run dev
 ```
 Frontend starts at: `http://localhost:5173`
 
+For the Codex in-app browser, use the embedded preview command instead:
+
+```bash
+cd client
+npm run dev:embedded
+```
+
+Open `http://localhost:5174`. This mode disables React Fast Refresh and the HMR
+websocket for embedded-browser compatibility. Refresh the page after code changes.
+Use `npm run dev` for Fast Refresh in a regular browser. Both commands use the same
+backend at `http://localhost:5000`.
+
 ---
 
 ## 👤 Demo Credentials

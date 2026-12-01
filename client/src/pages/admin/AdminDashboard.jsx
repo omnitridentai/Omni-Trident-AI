@@ -109,6 +109,33 @@ export default function AdminDashboard() {
           </button>
         </div>
       )}
+      <section className="procurement-desk" aria-label="Procurement priorities">
+        <div className="desk-intro">
+          <span className="desk-caption">PROCUREMENT DESK</span>
+          <h2>Keep decisions moving.</h2>
+          <p>Review registrations and move closed tenders toward an award.</p>
+        </div>
+        <Link to="/admin/vendors?status=PENDING" className="desk-task">
+          <UserGroupIcon />
+          <span>
+            <strong>{stats?.pendingVendors ?? "—"}</strong>
+            <span>Vendor approvals</span>
+          </span>
+          <span aria-hidden="true">↗</span>
+        </Link>
+        <Link to="/admin/tenders?status=CLOSED" className="desk-task">
+          <ClipboardDocumentListIcon />
+          <span>
+            <strong>{stats?.closedTenders ?? "—"}</strong>
+            <span>Tenders to review</span>
+          </span>
+          <span aria-hidden="true">↗</span>
+        </Link>
+      </section>
+      <div className="overview-section-label">
+        <h2>Workspace at a glance</h2>
+        <span>Current procurement totals</span>
+      </div>
       <div className="metrics-grid">
         <DashboardCard
           title="Active tenders"

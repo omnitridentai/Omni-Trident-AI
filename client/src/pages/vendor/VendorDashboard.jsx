@@ -70,6 +70,38 @@ export default function VendorDashboard() {
           </button>
         </div>
       )}
+      <section
+        className="procurement-desk vendor-desk"
+        aria-label="Vendor priorities"
+      >
+        <div className="desk-intro">
+          <span className="desk-caption">YOUR NEXT OPPORTUNITY</span>
+          <h2>Stay ready for the next tender.</h2>
+          <p>
+            Explore open requirements and keep your company information current.
+          </p>
+        </div>
+        <Link to="/vendor/tenders" className="desk-task">
+          <ClockIcon />
+          <span>
+            <strong>{stats?.closingSoon ?? "—"}</strong>
+            <span>Closing within 48 hours</span>
+          </span>
+          <span aria-hidden="true">↗</span>
+        </Link>
+        <Link to="/vendor/profile" className="desk-task desk-profile">
+          <BuildingOffice2Icon />
+          <span>
+            <strong>Company profile</strong>
+            <span>Review your details</span>
+          </span>
+          <span aria-hidden="true">↗</span>
+        </Link>
+      </section>
+      <div className="overview-section-label">
+        <h2>Your bidding activity</h2>
+        <span>Current workspace totals</span>
+      </div>
       <div className="metrics-grid">
         <DashboardCard
           title="Available tenders"

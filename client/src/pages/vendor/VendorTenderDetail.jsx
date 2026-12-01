@@ -1,6 +1,12 @@
 import { useState, useEffect, useCallback } from "react";
 import { useParams, Link } from "react-router-dom";
 import { tenderAPI, bidAPI } from "../../services/api";
+import RecordTabs from "../../components/common/RecordTabs";
+import {
+  TenderSummary,
+  TenderContent,
+  TenderTimeline,
+} from "../../components/common/TenderInformation";
 import StatusBadge from "../../components/common/StatusBadge";
 import CountdownTimer from "../../components/common/CountdownTimer";
 import Modal from "../../components/common/Modal";
@@ -387,6 +393,7 @@ const VendorTenderDetail = () => {
   const [myBid, setMyBid] = useState(null);
   const [loading, setLoading] = useState(true);
   const [bidModalOpen, setBidModalOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState("details");
 
   const load = async () => {
     setLoading(true);
@@ -412,8 +419,8 @@ const VendorTenderDetail = () => {
     tender.status === "OPEN" && new Date() < new Date(tender.biddingEndDate);
 
   return (
-    <div className="max-w-4xl mx-auto">
-      <div className="detail-page-heading justify-start">
+    <div className="record-page tender-record-page">
+      <div className="detail-page-heading justify-start tender-record-heading">
         <Link
           to="/vendor/tenders"
           aria-label="Back to tenders"
@@ -434,76 +441,34 @@ const VendorTenderDetail = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Main details */}
-        <div className="lg:col-span-2 space-y-4">
-          <div className="card">
-            <h2 className="text-base font-semibold text-gray-900 mb-4">
-              Tender Details
-            </h2>
-            <dl className="grid grid-cols-2 gap-3 text-sm">
-              <div>
-                <dt className="text-gray-500">Product</dt>
-                <dd className="font-medium">{tender.productName}</dd>
-              </div>
-              <div>
-                <dt className="text-gray-500">Category</dt>
-                <dd className="font-medium">{tender.category}</dd>
-              </div>
-              <div>
-                <dt className="text-gray-500">Required Quantity</dt>
-                <dd className="font-medium">
-                  {tender.quantity?.toLocaleString()} {tender.unit}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-gray-500">Delivery Location</dt>
-                <dd className="font-medium">{tender.deliveryLocation}</dd>
-              </div>
-              <div>
-                <dt className="text-gray-500">Delivery Deadline</dt>
-                <dd className="font-medium">
-                  {formatDate(tender.deliveryDeadline)}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-gray-500">Currency</dt>
-                <dd className="font-medium">{tender.currency}</dd>
-              </div>
-            </dl>
-          </div>
-          <div className="card">
-            <h3 className="text-sm font-semibold text-gray-900 mb-2">
-              Description
-            </h3>
-            <p className="text-sm text-gray-600 whitespace-pre-wrap">
-              {tender.description}
-            </p>
-            {tender.specifications && (
-              <>
-                <h3 className="text-sm font-semibold text-gray-900 mt-4 mb-2">
-                  Specifications
-                </h3>
-                <p className="text-sm text-gray-600 whitespace-pre-wrap">
-                  {tender.specifications}
-                </p>
-              </>
-            )}
-            {tender.termsAndConditions && (
-              <>
-                <h3 className="text-sm font-semibold text-gray-900 mt-4 mb-2">
-                  Terms & Conditions
-                </h3>
-                <p className="text-sm text-gray-600 whitespace-pre-wrap">
-                  {tender.termsAndConditions}
-                </p>
-              </>
-            )}
-          </div>
+      <TenderSummary tender={tender} />
+      <div className="tender-layout">
+        <div className="tender-main">
+          <RecordTabs
+            activeTab={activeTab}
+            onChange={setActiveTab}
+            label="Tender information"
+            tabs={[
+              {
+                id: "details",
+                label: "Overview",
+                content: <TenderContent tender={tender} />,
+              },
+              {
+                id: "requirements",
+                label: "Specifications",
+                content: <TenderContent tender={tender} view="requirements" />,
+              },
+              {
+                id: "terms",
+                label: "Terms & conditions",
+                content: <TenderContent tender={tender} view="terms" />,
+              },
+            ]}
+          />
         </div>
-
         {/* Sidebar */}
-        <div className="space-y-4">
+        <aside className="tender-aside">
           {/* Countdown */}
           <div className="card">
             <h2 className="text-sm font-semibold text-gray-900 mb-3">
@@ -600,7 +565,8 @@ const VendorTenderDetail = () => {
               </p>
             )}
           </div>
-        </div>
+          <TenderTimeline tender={tender} />
+        </aside>
       </div>
 
       <Modal

@@ -1,6 +1,12 @@
 import { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { tenderAPI, bidAPI, awardAPI } from "../../services/api";
+import RecordTabs from "../../components/common/RecordTabs";
+import {
+  TenderSummary,
+  TenderContent,
+  TenderTimeline,
+} from "../../components/common/TenderInformation";
 import StatusBadge from "../../components/common/StatusBadge";
 import Modal from "../../components/common/Modal";
 import ConfirmDialog from "../../components/common/ConfirmDialog";
@@ -159,9 +165,9 @@ const TenderDetail = () => {
     ["DRAFT", "CANCELLED"].includes(tender.status) && bids.length === 0;
 
   return (
-    <div className="max-w-6xl mx-auto">
+    <div className="record-page tender-record-page">
       {/* Header */}
-      <div className="detail-page-heading">
+      <div className="detail-page-heading tender-record-heading">
         <div className="flex items-center gap-3">
           <Link
             to="/admin/tenders"
@@ -190,7 +196,7 @@ const TenderDetail = () => {
               }
               className="btn-secondary flex items-center gap-1"
             >
-              <StopCircleIcon className="h-4 w-4" /> End Bidding
+              <StopCircleIcon className="h-4 w-4" /> End bidding
             </button>
           )}
           {canCancel && (
@@ -200,7 +206,7 @@ const TenderDetail = () => {
               }
               className="btn-danger flex items-center gap-1"
             >
-              <XCircleIcon className="h-4 w-4" /> Cancel
+              <XCircleIcon className="h-4 w-4" /> Cancel tender
             </button>
           )}
           {canDelete && (
@@ -216,320 +222,197 @@ const TenderDetail = () => {
         </div>
       </div>
 
-      {/* Tabs */}
+      <TenderSummary tender={tender} />
       <div
-        className="detail-tabs"
-        role="tablist"
-        aria-label="Tender information"
+        className={`tender-layout ${activeTab === "bids" ? "tender-layout-wide" : ""}`}
       >
-        {["details", "bids"].map((t) => (
-          <button
-            key={t}
-            role="tab"
-            aria-selected={activeTab === t}
-            onClick={() => setActiveTab(t)}
-            className={`px-4 py-2 text-sm font-medium transition-colors capitalize ${
-              activeTab === t
-                ? "border-b-2 border-blue-700 text-blue-700"
-                : "text-gray-500 hover:text-gray-700"
-            }`}
-          >
-            {t === "bids" ? `Bids (${bids.length})` : t}
-          </button>
-        ))}
+        <div className="tender-main">
+          <RecordTabs
+            activeTab={activeTab}
+            onChange={setActiveTab}
+            label="Tender information"
+            tabs={[
+              {
+                id: "details",
+                label: "Overview",
+                content: <TenderContent tender={tender} showReferenceRate />,
+              },
+              {
+                id: "requirements",
+                label: "Specifications",
+                content: <TenderContent tender={tender} view="requirements" />,
+              },
+              {
+                id: "terms",
+                label: "Terms & conditions",
+                content: <TenderContent tender={tender} view="terms" />,
+              },
+              {
+                id: "bids",
+                label: "Vendor bids",
+                count: bids.length,
+                content: (
+                  <div>
+                    {canAward && bids.length > 0 && (
+                      <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-4 flex items-center justify-between">
+                        <p className="text-sm text-blue-700">
+                          <strong>Bidding is closed.</strong> Review and select
+                          a winning vendor.
+                        </p>
+                      </div>
+                    )}
+                    {bids.length === 0 ? (
+                      <EmptyState
+                        title="No bids yet"
+                        description="No vendors have submitted bids for this tender."
+                      />
+                    ) : (
+                      <div className="card overflow-hidden p-0">
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-sm">
+                            <thead className="bg-gray-50 border-b border-gray-200">
+                              <tr>
+                                <th className="text-left px-4 py-3 text-gray-600 font-medium">
+                                  <SortButton
+                                    field="companyName"
+                                    label="Vendor"
+                                  />
+                                </th>
+                                <th className="text-right px-4 py-3 text-gray-600 font-medium">
+                                  <SortButton
+                                    field="unitPrice"
+                                    label="Unit Price"
+                                  />
+                                </th>
+                                <th className="text-right px-4 py-3 text-gray-600 font-medium">
+                                  VAT
+                                </th>
+                                <th className="text-right px-4 py-3 text-gray-600 font-medium">
+                                  Delivery
+                                </th>
+                                <th className="text-right px-4 py-3 text-gray-600 font-medium">
+                                  <SortButton
+                                    field="totalAmount"
+                                    label="Total"
+                                  />
+                                </th>
+                                <th className="text-right px-4 py-3 text-gray-600 font-medium">
+                                  <SortButton
+                                    field="deliveryTime"
+                                    label="Delivery Time"
+                                  />
+                                </th>
+                                <th className="text-center px-4 py-3 text-gray-600 font-medium">
+                                  Status
+                                </th>
+                                {canAward && (
+                                  <th className="text-center px-4 py-3 text-gray-600 font-medium">
+                                    Award
+                                  </th>
+                                )}
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-gray-100">
+                              {sortedBids.map((bid) => {
+                                const isLowest = bid._id === lowestBidId;
+                                return (
+                                  <tr
+                                    key={bid._id}
+                                    className={`hover:bg-gray-50 transition-colors ${isLowest ? "bg-emerald-50" : ""}`}
+                                  >
+                                    <td className="px-4 py-3">
+                                      <p className="font-medium text-gray-900">
+                                        {bid.vendorProfile?.companyName ||
+                                          bid.vendorId?.name ||
+                                          "—"}
+                                      </p>
+                                      <p className="text-xs text-gray-400">
+                                        {bid.vendorId?.email}
+                                      </p>
+                                      {isLowest && (
+                                        <span className="text-xs text-emerald-600 font-semibold">
+                                          ★ Lowest Price
+                                        </span>
+                                      )}
+                                    </td>
+                                    <td className="px-4 py-3 text-right font-mono">
+                                      {formatCurrency(
+                                        bid.unitPrice,
+                                        tender.currency,
+                                      )}
+                                    </td>
+                                    <td className="px-4 py-3 text-right font-mono">
+                                      {formatCurrency(bid.vat, tender.currency)}
+                                    </td>
+                                    <td className="px-4 py-3 text-right font-mono">
+                                      {formatCurrency(
+                                        bid.deliveryCharge,
+                                        tender.currency,
+                                      )}
+                                    </td>
+                                    <td className="px-4 py-3 text-right font-semibold font-mono">
+                                      {formatCurrency(
+                                        bid.totalAmount,
+                                        tender.currency,
+                                      )}
+                                    </td>
+                                    <td className="px-4 py-3 text-right">
+                                      {bid.deliveryTime} days
+                                    </td>
+                                    <td className="px-4 py-3 text-center">
+                                      <StatusBadge
+                                        status={bid.status}
+                                        type="bid"
+                                      />
+                                    </td>
+                                    {canAward && (
+                                      <td className="px-4 py-3 text-center">
+                                        <button
+                                          onClick={() =>
+                                            setAwardModal({
+                                              open: true,
+                                              bid,
+                                              loading: false,
+                                            })
+                                          }
+                                          className="btn-success flex items-center gap-1 text-xs mx-auto"
+                                        >
+                                          <TrophyIcon className="h-3 w-3" />{" "}
+                                          Award
+                                        </button>
+                                      </td>
+                                    )}
+                                  </tr>
+                                );
+                              })}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ),
+              },
+            ]}
+          />
+        </div>
+        <aside className="tender-aside" hidden={activeTab === "bids"}>
+          <TenderTimeline tender={tender} />
+          {award && (
+            <section className="award-summary">
+              <TrophyIcon />
+              <p className="page-eyebrow">TENDER AWARDED</p>
+              <h2>
+                {award.vendorProfile?.companyName || award.vendorId?.name}
+              </h2>
+              <strong>
+                {formatCurrency(award.awardAmount, tender.currency)}
+              </strong>
+              <p>Awarded {formatDate(award.awardedAt)}</p>
+            </section>
+          )}
+        </aside>
       </div>
-
-      {/* Details Tab */}
-      {activeTab === "details" && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 space-y-4">
-            <div className="card">
-              <h2 className="text-base font-semibold text-gray-900 mb-4">
-                Tender Details
-              </h2>
-              <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
-                <div>
-                  <dt className="text-gray-500">Product</dt>
-                  <dd className="font-medium text-gray-900">
-                    {tender.productName}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-gray-500">Category</dt>
-                  <dd className="font-medium">{tender.category}</dd>
-                </div>
-                <div>
-                  <dt className="text-gray-500">Quantity</dt>
-                  <dd className="font-medium">
-                    {tender.quantity?.toLocaleString()} {tender.unit}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-gray-500">Currency</dt>
-                  <dd className="font-medium">{tender.currency}</dd>
-                </div>
-                <div>
-                  <dt className="text-gray-500">Delivery Location</dt>
-                  <dd className="font-medium">{tender.deliveryLocation}</dd>
-                </div>
-                <div>
-                  <dt className="text-gray-500">Delivery Deadline</dt>
-                  <dd className="font-medium">
-                    {formatDate(tender.deliveryDeadline)}
-                  </dd>
-                </div>
-                {tender.referenceRate && (
-                  <div>
-                    <dt className="text-gray-500">Reference Rate</dt>
-                    <dd className="font-medium">
-                      {formatCurrency(tender.referenceRate, tender.currency)}
-                    </dd>
-                  </div>
-                )}
-                <div>
-                  <dt className="text-gray-500">Tax Included</dt>
-                  <dd className="font-medium">
-                    {tender.taxIncluded ? "Yes" : "No"}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-gray-500">Delivery Charges Included</dt>
-                  <dd className="font-medium">
-                    {tender.deliveryChargesIncluded ? "Yes" : "No"}
-                  </dd>
-                </div>
-              </dl>
-            </div>
-            <div className="card">
-              <h3 className="text-sm font-semibold text-gray-900 mb-2">
-                Description
-              </h3>
-              <p className="text-sm text-gray-600 whitespace-pre-wrap">
-                {tender.description}
-              </p>
-              {tender.specifications && (
-                <>
-                  <h3 className="text-sm font-semibold text-gray-900 mt-4 mb-2">
-                    Specifications
-                  </h3>
-                  <p className="text-sm text-gray-600 whitespace-pre-wrap">
-                    {tender.specifications}
-                  </p>
-                </>
-              )}
-              {tender.termsAndConditions && (
-                <>
-                  <h3 className="text-sm font-semibold text-gray-900 mt-4 mb-2">
-                    Terms & Conditions
-                  </h3>
-                  <p className="text-sm text-gray-600 whitespace-pre-wrap">
-                    {tender.termsAndConditions}
-                  </p>
-                </>
-              )}
-            </div>
-          </div>
-          <div className="space-y-4">
-            <div className="card">
-              <h2 className="text-base font-semibold text-gray-900 mb-4">
-                Timeline
-              </h2>
-              <div className="space-y-3 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Created</span>
-                  <span className="font-medium">
-                    {formatDate(tender.createdAt)}
-                  </span>
-                </div>
-                {tender.publishedAt && (
-                  <div className="flex justify-between">
-                    <span className="text-gray-500">Published</span>
-                    <span className="font-medium">
-                      {formatDate(tender.publishedAt)}
-                    </span>
-                  </div>
-                )}
-                {tender.biddingStartDate && (
-                  <div className="flex justify-between">
-                    <span className="text-gray-500">Bidding Opens</span>
-                    <span className="font-medium">
-                      {formatDateTime(tender.biddingStartDate)}
-                    </span>
-                  </div>
-                )}
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Bidding Closes</span>
-                  <span className="font-medium text-red-600">
-                    {formatDateTime(tender.biddingEndDate)}
-                  </span>
-                </div>
-                {tender.closedAt && (
-                  <div className="flex justify-between">
-                    <span className="text-gray-500">Closed At</span>
-                    <span className="font-medium">
-                      {formatDateTime(tender.closedAt)}
-                    </span>
-                  </div>
-                )}
-              </div>
-            </div>
-            {award && (
-              <div className="card border-emerald-200 bg-emerald-50">
-                <div className="flex items-center gap-2 mb-3">
-                  <TrophyIcon className="h-5 w-5 text-emerald-600" />
-                  <h2 className="text-base font-semibold text-emerald-800">
-                    Award
-                  </h2>
-                </div>
-                <div className="space-y-2 text-sm">
-                  <div>
-                    <span className="text-gray-500">Vendor: </span>
-                    <span className="font-semibold">
-                      {award.vendorProfile?.companyName || award.vendorId?.name}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="text-gray-500">Amount: </span>
-                    <span className="font-semibold text-emerald-700">
-                      {formatCurrency(award.awardAmount, tender.currency)}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="text-gray-500">Awarded: </span>
-                    <span className="font-medium">
-                      {formatDate(award.awardedAt)}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Bids Tab */}
-      {activeTab === "bids" && (
-        <div>
-          {canAward && bids.length > 0 && (
-            <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-4 flex items-center justify-between">
-              <p className="text-sm text-blue-700">
-                <strong>Bidding is closed.</strong> Review and select a winning
-                vendor.
-              </p>
-            </div>
-          )}
-          {bids.length === 0 ? (
-            <EmptyState
-              title="No bids yet"
-              description="No vendors have submitted bids for this tender."
-            />
-          ) : (
-            <div className="card overflow-hidden p-0">
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead className="bg-gray-50 border-b border-gray-200">
-                    <tr>
-                      <th className="text-left px-4 py-3 text-gray-600 font-medium">
-                        <SortButton field="companyName" label="Vendor" />
-                      </th>
-                      <th className="text-right px-4 py-3 text-gray-600 font-medium">
-                        <SortButton field="unitPrice" label="Unit Price" />
-                      </th>
-                      <th className="text-right px-4 py-3 text-gray-600 font-medium">
-                        VAT
-                      </th>
-                      <th className="text-right px-4 py-3 text-gray-600 font-medium">
-                        Delivery
-                      </th>
-                      <th className="text-right px-4 py-3 text-gray-600 font-medium">
-                        <SortButton field="totalAmount" label="Total" />
-                      </th>
-                      <th className="text-right px-4 py-3 text-gray-600 font-medium">
-                        <SortButton
-                          field="deliveryTime"
-                          label="Delivery Time"
-                        />
-                      </th>
-                      <th className="text-center px-4 py-3 text-gray-600 font-medium">
-                        Status
-                      </th>
-                      {canAward && (
-                        <th className="text-center px-4 py-3 text-gray-600 font-medium">
-                          Award
-                        </th>
-                      )}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-100">
-                    {sortedBids.map((bid) => {
-                      const isLowest = bid._id === lowestBidId;
-                      return (
-                        <tr
-                          key={bid._id}
-                          className={`hover:bg-gray-50 transition-colors ${isLowest ? "bg-emerald-50" : ""}`}
-                        >
-                          <td className="px-4 py-3">
-                            <p className="font-medium text-gray-900">
-                              {bid.vendorProfile?.companyName ||
-                                bid.vendorId?.name ||
-                                "—"}
-                            </p>
-                            <p className="text-xs text-gray-400">
-                              {bid.vendorId?.email}
-                            </p>
-                            {isLowest && (
-                              <span className="text-xs text-emerald-600 font-semibold">
-                                ★ Lowest Price
-                              </span>
-                            )}
-                          </td>
-                          <td className="px-4 py-3 text-right font-mono">
-                            {formatCurrency(bid.unitPrice, tender.currency)}
-                          </td>
-                          <td className="px-4 py-3 text-right font-mono">
-                            {formatCurrency(bid.vat, tender.currency)}
-                          </td>
-                          <td className="px-4 py-3 text-right font-mono">
-                            {formatCurrency(
-                              bid.deliveryCharge,
-                              tender.currency,
-                            )}
-                          </td>
-                          <td className="px-4 py-3 text-right font-semibold font-mono">
-                            {formatCurrency(bid.totalAmount, tender.currency)}
-                          </td>
-                          <td className="px-4 py-3 text-right">
-                            {bid.deliveryTime} days
-                          </td>
-                          <td className="px-4 py-3 text-center">
-                            <StatusBadge status={bid.status} type="bid" />
-                          </td>
-                          {canAward && (
-                            <td className="px-4 py-3 text-center">
-                              <button
-                                onClick={() =>
-                                  setAwardModal({
-                                    open: true,
-                                    bid,
-                                    loading: false,
-                                  })
-                                }
-                                className="btn-success flex items-center gap-1 text-xs mx-auto"
-                              >
-                                <TrophyIcon className="h-3 w-3" /> Award
-                              </button>
-                            </td>
-                          )}
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
 
       {/* Award Confirmation Modal */}
       <Modal
@@ -601,7 +484,7 @@ const TenderDetail = () => {
         onConfirm={handleConfirmAction}
         title={
           confirm.type === "close"
-            ? "End Bidding"
+            ? "End bidding"
             : confirm.type === "delete"
               ? "Delete Tender"
               : "Cancel Tender"
@@ -615,7 +498,7 @@ const TenderDetail = () => {
         }
         confirmText={
           confirm.type === "close"
-            ? "End Bidding Now"
+            ? "End bidding Now"
             : confirm.type === "delete"
               ? "Delete Tender"
               : "Cancel Tender"
