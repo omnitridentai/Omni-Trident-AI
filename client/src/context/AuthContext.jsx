@@ -1,8 +1,14 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { authAPI } from '../services/api';
-import toast from 'react-hot-toast';
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+} from "react";
+import { authAPI } from "../services/api";
+import toast from "react-hot-toast";
 
-const AuthContext = createContext(null);
+export const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
@@ -10,8 +16,8 @@ export const AuthProvider = ({ children }) => {
 
   // Load user from storage on mount
   useEffect(() => {
-    const token = localStorage.getItem('token');
-    const storedUser = localStorage.getItem('user');
+    const token = localStorage.getItem("token");
+    const storedUser = localStorage.getItem("user");
     if (token && storedUser) {
       try {
         setUser(JSON.parse(storedUser));
@@ -25,8 +31,8 @@ export const AuthProvider = ({ children }) => {
   const adminLogin = async (email, password) => {
     const res = await authAPI.adminLogin({ email, password });
     const { token, user: userData } = res.data.data;
-    localStorage.setItem('token', token);
-    localStorage.setItem('user', JSON.stringify(userData));
+    localStorage.setItem("token", token);
+    localStorage.setItem("user", JSON.stringify(userData));
     setUser(userData);
     return userData;
   };
@@ -34,8 +40,8 @@ export const AuthProvider = ({ children }) => {
   const vendorLogin = async (email, password) => {
     const res = await authAPI.vendorLogin({ email, password });
     const { token, user: userData } = res.data.data;
-    localStorage.setItem('token', token);
-    localStorage.setItem('user', JSON.stringify(userData));
+    localStorage.setItem("token", token);
+    localStorage.setItem("user", JSON.stringify(userData));
     setUser(userData);
     return userData;
   };
@@ -43,9 +49,11 @@ export const AuthProvider = ({ children }) => {
   const logout = useCallback(async () => {
     try {
       await authAPI.logout();
-    } catch { /* silent */ }
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
+    } catch {
+      /* silent */
+    }
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
     setUser(null);
   }, []);
 
@@ -53,7 +61,7 @@ export const AuthProvider = ({ children }) => {
     try {
       const res = await authAPI.getMe();
       const updated = res.data.data;
-      localStorage.setItem('user', JSON.stringify(updated));
+      localStorage.setItem("user", JSON.stringify(updated));
       setUser(updated);
       return updated;
     } catch {
@@ -61,15 +69,24 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const isAdmin = user?.role === 'ADMIN';
-  const isVendor = user?.role === 'VENDOR';
-  const isApprovedVendor = isVendor && user?.approvalStatus === 'APPROVED';
+  const isAdmin = user?.role === "ADMIN";
+  const isVendor = user?.role === "VENDOR";
+  const isApprovedVendor = isVendor && user?.approvalStatus === "APPROVED";
 
   return (
-    <AuthContext.Provider value={{
-      user, loading, isAdmin, isVendor, isApprovedVendor,
-      adminLogin, vendorLogin, logout, refreshUser,
-    }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        loading,
+        isAdmin,
+        isVendor,
+        isApprovedVendor,
+        adminLogin,
+        vendorLogin,
+        logout,
+        refreshUser,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );
@@ -77,6 +94,6 @@ export const AuthProvider = ({ children }) => {
 
 export const useAuth = () => {
   const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error('useAuth must be used inside AuthProvider');
+  if (!ctx) throw new Error("useAuth must be used inside AuthProvider");
   return ctx;
 };

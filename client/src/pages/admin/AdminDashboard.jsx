@@ -1,125 +1,338 @@
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { tenderAPI } from '../../services/api';
-import DashboardCard from '../../components/common/DashboardCard';
-import { ProcurementBanner } from '../../components/common/HospitalBrand';
-import StatusBadge from '../../components/common/StatusBadge';
-import { PageLoader } from '../../components/common/LoadingSpinner';
-import { formatDateTime, truncate } from '../../utils/helpers';
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { tenderAPI, vendorAPI } from "../../services/api";
+import DashboardCard from "../../components/common/DashboardCard";
+import PageHeader from "../../components/common/PageHeader";
+import StatusBadge from "../../components/common/StatusBadge";
+import EmptyState from "../../components/common/EmptyState";
+import { PageLoader } from "../../components/common/LoadingSpinner";
+import { formatDate, formatRelative } from "../../utils/helpers";
 import {
-  UserGroupIcon, DocumentTextIcon, ClipboardDocumentCheckIcon,
-  TrophyIcon, ShieldExclamationIcon, ChartBarIcon,
-} from '@heroicons/react/24/outline';
+  PlusIcon,
+  DocumentTextIcon,
+  UserGroupIcon,
+  ClipboardDocumentListIcon,
+  TrophyIcon,
+  ClockIcon,
+  CheckCircleIcon,
+  ExclamationCircleIcon,
+  ArrowPathIcon,
+} from "@heroicons/react/24/outline";
 
-const AdminDashboard = () => {
+const ACTION_LABELS = {
+  VENDOR_REGISTERED: "Vendor registration received",
+  VENDOR_APPROVED: "Vendor approved",
+  VENDOR_REJECTED: "Vendor declined",
+  VENDOR_SUSPENDED: "Vendor suspended",
+  VENDOR_DELETED: "Vendor removed",
+  TENDER_CREATED: "Tender created",
+  TENDER_PUBLISHED: "Tender published",
+  TENDER_CLOSED: "Bidding closed",
+  BID_SUBMITTED: "New bid received",
+  TENDER_AWARDED: "Tender awarded",
+  TENDER_CANCELLED: "Tender cancelled",
+};
+
+export default function AdminDashboard() {
   const [stats, setStats] = useState(null);
   const [activity, setActivity] = useState([]);
+  const [tenders, setTenders] = useState([]);
+  const [vendors, setVendors] = useState([]);
   const [loading, setLoading] = useState(true);
-
+  const [failed, setFailed] = useState(false);
+  const load = async () => {
+    setLoading(true);
+    setFailed(false);
+    const results = await Promise.allSettled([
+      tenderAPI.getAdminStats(),
+      tenderAPI.getRecentActivity(),
+      tenderAPI.getAll({ limit: 5 }),
+      vendorAPI.getAll({ status: "PENDING", limit: 3 }),
+    ]);
+    setFailed(results.some((r) => r.status === "rejected"));
+    const data = (index) =>
+      results[index].status === "fulfilled"
+        ? results[index].value.data.data
+        : null;
+    setStats(data(0));
+    setActivity(
+      (data(1) || []).filter((log) => ACTION_LABELS[log.action]).slice(0, 6),
+    );
+    setTenders(data(2) || []);
+    setVendors(data(3) || []);
+    setLoading(false);
+  };
   useEffect(() => {
-    const load = async () => {
-      try {
-        const [statsRes, activityRes] = await Promise.all([
-          tenderAPI.getAdminStats(),
-          tenderAPI.getRecentActivity(),
-        ]);
-        setStats(statsRes.data.data);
-        setActivity(activityRes.data.data || []);
-      } catch { /* silent */ }
-      finally { setLoading(false); }
-    };
     load();
   }, []);
-
   if (loading) return <PageLoader />;
-
-  const ACTION_LABELS = {
-    VENDOR_REGISTERED: 'Vendor Registered',
-    VENDOR_APPROVED: 'Vendor Approved',
-    VENDOR_REJECTED: 'Vendor Rejected',
-    TENDER_CREATED: 'Tender Created',
-    TENDER_PUBLISHED: 'Tender Published',
-    TENDER_CLOSED: 'Tender Closed',
-    BID_SUBMITTED: 'Bid Submitted',
-    TENDER_AWARDED: 'Tender Awarded',
-    TENDER_CANCELLED: 'Tender Cancelled',
-    USER_LOGIN: 'User Login',
-  };
-
+  const stages = [
+    {
+      label: "Open for bidding",
+      count: stats?.activeTenders || 0,
+      className: "stage-open",
+      to: "/admin/tenders?status=OPEN",
+    },
+    {
+      label: "Ready for review",
+      count: stats?.closedTenders || 0,
+      className: "stage-review",
+      to: "/admin/tenders?status=CLOSED",
+    },
+    {
+      label: "Awarded",
+      count: stats?.awardedTenders || 0,
+      className: "stage-awarded",
+      to: "/admin/awards",
+    },
+  ];
+  const total = stages.reduce((sum, stage) => sum + stage.count, 0);
   return (
-    <div>
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Admin Dashboard</h1>
-        <p className="text-gray-500 text-sm mt-1">HAMS Hospital Nepal — Procurement Overview</p>
-      </div>
-
-      <ProcurementBanner admin />
-
-      {/* Stats */}
-      <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 mb-8">
-        <DashboardCard title="Total Vendors" value={stats?.totalVendors} icon={<UserGroupIcon className="h-5 w-5" />} color="blue" />
-        <DashboardCard title="Pending Approval" value={stats?.pendingVendors} icon={<ShieldExclamationIcon className="h-5 w-5" />} color="yellow" />
-        <DashboardCard title="Active Tenders" value={stats?.activeTenders} icon={<DocumentTextIcon className="h-5 w-5" />} color="green" />
-        <DashboardCard title="Closed Tenders" value={stats?.closedTenders} icon={<ClipboardDocumentCheckIcon className="h-5 w-5" />} color="gray" />
-        <DashboardCard title="Total Bids" value={stats?.totalBids} icon={<ChartBarIcon className="h-5 w-5" />} color="purple" />
-        <DashboardCard title="Awarded" value={stats?.awardedTenders} icon={<TrophyIcon className="h-5 w-5" />} color="green" />
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Quick Actions */}
-        <div className="card">
-          <h2 className="text-base font-semibold text-gray-900 mb-4">Quick Actions</h2>
-          <div className="grid grid-cols-2 gap-3">
-            <Link to="/admin/tenders/create" className="flex flex-col items-center justify-center gap-2 p-4 rounded-xl border-2 border-dashed border-blue-200 hover:border-blue-400 hover:bg-blue-50 transition-colors text-center">
-              <DocumentTextIcon className="h-6 w-6 text-blue-600" />
-              <span className="text-sm font-medium text-blue-700">Create Tender</span>
-            </Link>
-            <Link to="/admin/vendors?status=PENDING" className="flex flex-col items-center justify-center gap-2 p-4 rounded-xl border-2 border-dashed border-yellow-200 hover:border-yellow-400 hover:bg-yellow-50 transition-colors text-center">
-              <ShieldExclamationIcon className="h-6 w-6 text-yellow-600" />
-              <span className="text-sm font-medium text-yellow-700">Review Vendors</span>
-              {stats?.pendingVendors > 0 && (
-                <span className="text-xs bg-yellow-500 text-white rounded-full px-2">{stats.pendingVendors} pending</span>
-              )}
-            </Link>
-            <Link to="/admin/tenders?status=CLOSED" className="flex flex-col items-center justify-center gap-2 p-4 rounded-xl border-2 border-dashed border-gray-200 hover:border-gray-400 hover:bg-gray-50 transition-colors text-center">
-              <ClipboardDocumentCheckIcon className="h-6 w-6 text-gray-500" />
-              <span className="text-sm font-medium text-gray-700">Review Bids</span>
-            </Link>
-            <Link to="/admin/awards" className="flex flex-col items-center justify-center gap-2 p-4 rounded-xl border-2 border-dashed border-emerald-200 hover:border-emerald-400 hover:bg-emerald-50 transition-colors text-center">
-              <TrophyIcon className="h-6 w-6 text-emerald-600" />
-              <span className="text-sm font-medium text-emerald-700">View Awards</span>
-            </Link>
-          </div>
+    <div className="overview-page">
+      <PageHeader
+        eyebrow="YOUR WORKSPACE"
+        title="Procurement overview"
+        description="A clear view of your tenders, vendors and decisions ahead."
+      >
+        <Link to="/admin/tenders/create" className="btn-primary">
+          <PlusIcon />
+          Create tender
+        </Link>
+      </PageHeader>
+      {failed && (
+        <div role="alert" className="workspace-alert">
+          <ExclamationCircleIcon />
+          <span>Some information could not be loaded.</span>
+          <button type="button" onClick={load}>
+            <ArrowPathIcon />
+            Try again
+          </button>
         </div>
-
-        {/* Recent Activity */}
-        <div className="card overflow-hidden">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-semibold text-gray-900">Recent Activity</h2>
-          </div>
-          <div className="space-y-3 max-h-64 overflow-y-auto">
-            {activity.length === 0 && (
-              <p className="text-sm text-gray-400 text-center py-6">No recent activity.</p>
-            )}
-            {activity.map((log) => (
-              <div key={log._id} className="flex items-start gap-3 py-2 border-b border-gray-50 last:border-0">
-                <div className="h-8 w-8 rounded-full bg-blue-100 flex-shrink-0 flex items-center justify-center text-blue-600 text-xs font-semibold">
-                  {log.userId?.name?.charAt(0) || 'S'}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-gray-700">
-                    {ACTION_LABELS[log.action] || log.action}
-                  </p>
-                  <p className="text-xs text-gray-400 truncate">{truncate(log.description, 60)}</p>
-                  <p className="text-xs text-gray-400 mt-0.5">{formatDateTime(log.timestamp)}</p>
-                </div>
+      )}
+      <div className="metrics-grid">
+        <DashboardCard
+          title="Active tenders"
+          value={stats?.activeTenders}
+          subtitle="Currently accepting bids"
+          icon={<DocumentTextIcon />}
+          to="/admin/tenders?status=OPEN"
+        />
+        <DashboardCard
+          title="Bids received"
+          value={stats?.totalBids}
+          subtitle="Across all procurement tenders"
+          icon={<ClipboardDocumentListIcon />}
+          to="/admin/tenders"
+        />
+        <DashboardCard
+          title="Registered vendors"
+          value={stats?.totalVendors}
+          subtitle="Your supplier network"
+          icon={<UserGroupIcon />}
+          to="/admin/vendors"
+        />
+        <DashboardCard
+          title="Tenders awarded"
+          value={stats?.awardedTenders}
+          subtitle="Completed award decisions"
+          icon={<TrophyIcon />}
+          to="/admin/awards"
+        />
+      </div>
+      <div className="overview-columns">
+        <div className="overview-primary">
+          <section className="panel">
+            <div className="panel-heading">
+              <div>
+                <h2>Tender pipeline</h2>
+                <p>From open bidding to award.</p>
               </div>
-            ))}
-          </div>
+              <Link to="/admin/tenders" className="text-link">
+                All tenders
+              </Link>
+            </div>
+            <div className="pipeline-content">
+              <div className="pipeline-total">
+                <strong>{total}</strong>
+                <span>published tenders tracked</span>
+              </div>
+              <div className="pipeline-bar" aria-hidden="true">
+                {total ? (
+                  stages
+                    .filter((s) => s.count > 0)
+                    .map((stage) => (
+                      <span
+                        key={stage.label}
+                        className={stage.className}
+                        style={{ flex: stage.count }}
+                      />
+                    ))
+                ) : (
+                  <span className="stage-empty" />
+                )}
+              </div>
+              <div className="pipeline-legend">
+                {stages.map((stage) => (
+                  <Link to={stage.to} key={stage.label}>
+                    <span className={`legend-marker ${stage.className}`} />
+                    <span>{stage.label}</span>
+                    <strong>{stage.count}</strong>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+          <section className="panel">
+            <div className="panel-heading">
+              <div>
+                <h2>Recent tenders</h2>
+                <p>The latest procurement activity.</p>
+              </div>
+              <Link to="/admin/tenders" className="text-link">
+                View all
+              </Link>
+            </div>
+            {tenders.length ? (
+              <div className="table-scroll">
+                <table className="workspace-table responsive-table">
+                  <thead>
+                    <tr>
+                      <th>Tender</th>
+                      <th>Status</th>
+                      <th>Closing date</th>
+                      <th className="table-link-heading">Details</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {tenders.map((tender) => (
+                      <tr key={tender._id}>
+                        <td data-label="Tender">
+                          <Link
+                            className="record-link"
+                            to={`/admin/tenders/${tender._id}`}
+                          >
+                            <span className="record-reference">
+                              {tender.referenceNumber}
+                            </span>
+                            <strong>{tender.title}</strong>
+                            <span>{tender.category}</span>
+                          </Link>
+                        </td>
+                        <td data-label="Status">
+                          <StatusBadge status={tender.status} type="tender" />
+                        </td>
+                        <td data-label="Closing date" className="date-cell">
+                          {formatDate(tender.biddingEndDate)}
+                        </td>
+                        <td data-label="Details">
+                          <Link
+                            className="table-action"
+                            to={`/admin/tenders/${tender._id}`}
+                          >
+                            View tender
+                          </Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <EmptyState
+                title="No tenders yet"
+                description="Create a tender to invite your supplier network to bid."
+                action={
+                  <Link to="/admin/tenders/create" className="btn-secondary">
+                    Create first tender
+                  </Link>
+                }
+              />
+            )}
+          </section>
+        </div>
+        <div className="overview-secondary">
+          <section className="panel review-panel">
+            <div className="panel-heading">
+              <div>
+                <div className="section-title-line">
+                  <h2>Vendor approvals</h2>
+                  {stats?.pendingVendors > 0 && (
+                    <span className="count-label">{stats.pendingVendors}</span>
+                  )}
+                </div>
+                <p>Registration and payment reviews.</p>
+              </div>
+              <ClockIcon className="panel-heading-icon" />
+            </div>
+            {vendors.length ? (
+              <div className="review-list">
+                {vendors.map((vendor) => (
+                  <Link
+                    key={vendor._id}
+                    to={`/admin/vendors/${vendor._id}`}
+                    className="review-item"
+                  >
+                    <span className="company-avatar">
+                      {vendor.companyName?.slice(0, 2).toUpperCase()}
+                    </span>
+                    <span className="review-copy">
+                      <strong>{vendor.companyName}</strong>
+                      <span>
+                        {vendor.payment?.method
+                          ? "Payment & documents to review"
+                          : "Company documents to review"}
+                      </span>
+                    </span>
+                    <span className="review-label">Review</span>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <div className="review-clear">
+                <CheckCircleIcon />
+                <strong>All caught up</strong>
+                <p>No vendor registrations are waiting for review.</p>
+              </div>
+            )}
+            <Link
+              to="/admin/vendors?status=PENDING"
+              className="panel-footer-link"
+            >
+              Open review queue
+            </Link>
+          </section>
+          <section className="panel">
+            <div className="panel-heading">
+              <div>
+                <h2>Activity feed</h2>
+                <p>Recent updates in your workspace.</p>
+              </div>
+            </div>
+            <div className="activity-feed">
+              {activity.length ? (
+                activity.map((log) => (
+                  <div key={log._id} className="activity-entry">
+                    <span className="activity-marker">
+                      <span />
+                    </span>
+                    <div>
+                      <strong>{ACTION_LABELS[log.action]}</strong>
+                      <p>{log.description}</p>
+                      <time dateTime={log.timestamp}>
+                        {formatRelative(log.timestamp)}
+                      </time>
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <p className="activity-empty">
+                  Workspace updates will appear here.
+                </p>
+              )}
+            </div>
+          </section>
         </div>
       </div>
     </div>
   );
-};
-
-export default AdminDashboard;
+}
