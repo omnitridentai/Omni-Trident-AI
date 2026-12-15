@@ -4,11 +4,11 @@ const Tender = require('../models/Tender');
 const { TENDER_STATUS } = require('../models/Tender');
 const VendorProfile = require('../models/VendorProfile');
 const Award = require('../models/Award');
-const User = require('../models/User');
 const { successResponse, errorResponse, paginatedResponse } = require('../utils/apiResponse');
 const { createAuditLog } = require('../utils/auditLogger');
 const { createNotification, notifyAdmins, NOTIFICATION_TYPES } = require('../utils/notificationService');
 const { AUDIT_ACTIONS } = require('../models/AuditLog');
+const { createBidWithAdminEmails } = require('../utils/bidSubmission');
 
 // @desc    Submit a bid for a tender
 // @route   POST /api/tenders/:tenderId/bids
@@ -62,7 +62,7 @@ const submitBid = async (req, res) => {
     const subtotal = parsedUnitPrice * parsedQuantity;
     const totalAmount = subtotal + parsedVat + parsedDeliveryCharge;
 
-    const bid = await Bid.create({
+    const { bid, admins } = await createBidWithAdminEmails({
       tenderId,
       vendorId: req.user._id,
       unitPrice: parsedUnitPrice,
@@ -80,10 +80,9 @@ const submitBid = async (req, res) => {
       supportingDocument: supportingDocument || { name: '', fileUrl: '' },
       status: BID_STATUS.SUBMITTED,
       submittedAt: new Date(),
-    });
+    }, tender, vendorProfile, req.user);
 
     // Notify admins about new bid
-    const admins = await User.find({ role: 'ADMIN', status: 'ACTIVE' });
     await notifyAdmins(
       admins.map((a) => a._id),
       {

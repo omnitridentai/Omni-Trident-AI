@@ -128,6 +128,14 @@ OTP verification, registration decisions, and tender emails all use the backend'
 configured sender, independently of the admin's login email. Legacy queued messages
 also use the current sender when delivered.
 
+Each successful new bid also queues a private email to active admin accounts and
+any comma-separated `ADMIN_NOTIFICATION_EMAIL` recipients. Addresses are normalized
+and deduplicated. The email includes the company/vendor, tender reference, Nepal-time
+submission timestamp, and admin tender link; pricing and documents require admin login.
+Bid and email jobs commit in one transaction, and SMTP failures retry through the
+existing email worker. Rejected/duplicate submissions and bid edits do not send this
+new-bid announcement. No additional SMTP environment variables are required.
+
 Zoho backend environment variables (never add these to the frontend or commit passwords):
 
 ```env
