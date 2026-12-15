@@ -213,7 +213,7 @@ export default function PortalLayout({ role }) {
               Contact the HAMS procurement team for help with{" "}
               {admin ? "your workspace" : "tenders and registration"}.
             </p>
-            <a href="mailto:admin@hams.com.np">Contact procurement</a>
+            <a href="mailto:hamsadmin@gmail.com">Contact procurement</a>
           </div>
           <div className="sidebar-footnote">
             <span className="hospital-mark">H</span>

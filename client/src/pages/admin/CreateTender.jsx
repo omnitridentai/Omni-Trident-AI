@@ -438,6 +438,7 @@ const CreateTender = () => {
             <p className="text-xs text-gray-400 mt-2">
               If bidding start date is not set, the tender will be open to bids
               as soon as it is published.
+              {' '}Publishing also emails all active, approved vendors with the tender details and bidding deadline.
             </p>
           </div>
 

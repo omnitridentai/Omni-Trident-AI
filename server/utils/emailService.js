@@ -33,14 +33,18 @@ const flushEmailQueue = async () => {
       );
       if (!job) break;
       try {
-        await sendEmail({ to: job.to, subject: job.subject, text: job.text });
+        await sendEmail({
+          to: job.to, subject: job.subject, text: job.text,
+          ...(job.from ? { from: job.from } : {}),
+          ...(job.replyTo ? { replyTo: job.replyTo } : {}),
+        });
         await EmailJob.updateOne({ _id: job._id }, { $set: { sentAt: new Date() } });
       } catch {
-        console.error('Registration email delivery deferred; automatic retry scheduled.');
+        console.error('Email delivery deferred; automatic retry scheduled.');
         await EmailJob.updateOne({ _id: job._id }, { $set: { nextAttemptAt: new Date(Date.now() + Math.min(60, 2 ** Math.min(job.attempts, 6)) * 60000) } });
       }
     }
-  } catch { console.error('Could not process registration email queue; will retry.'); }
+  } catch { console.error('Could not process email queue; will retry.'); }
   finally { processing = false; }
 };
 

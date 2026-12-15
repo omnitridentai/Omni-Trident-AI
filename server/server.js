@@ -39,6 +39,9 @@ app.use(
     origin: function (origin, callback) {
       // Allow requests with no origin (like mobile apps or curl requests)
       if (!origin) return callback(null, true);
+
+      // Allow the production portal's custom domain.
+      if (origin === 'https://tender.hamsgroup.com.np') return callback(null, true);
       
       // Allow localhost for development
       if (origin.includes('localhost')) return callback(null, true);

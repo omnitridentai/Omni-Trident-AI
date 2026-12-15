@@ -7,6 +7,8 @@ const { successResponse, errorResponse, paginatedResponse } = require('../utils/
 const { createAuditLog } = require('../utils/auditLogger');
 const { createNotification, notifyVendors, NOTIFICATION_TYPES } = require('../utils/notificationService');
 const { AUDIT_ACTIONS } = require('../models/AuditLog');
+const { publishWithEmails } = require('../utils/tenderPublication');
+const emailService = require('../utils/emailService');
 
 // @desc    Create tender (admin)
 // @route   POST /api/tenders
@@ -213,32 +215,7 @@ const updateTender = async (req, res) => {
 // @access  Admin
 const publishTender = async (req, res) => {
   try {
-    const tender = await Tender.findById(req.params.id);
-    if (!tender) {
-      return errorResponse(res, 'Tender not found.', 404);
-    }
-
-    if (tender.status !== TENDER_STATUS.DRAFT) {
-      return errorResponse(res, 'Only draft tenders can be published.', 400);
-    }
-
-    if (tender.biddingEndDate <= new Date()) {
-      return errorResponse(res, 'Cannot publish tender: Bidding end date has already passed.', 400);
-    }
-
-    tender.status = TENDER_STATUS.PUBLISHED;
-    tender.publishedAt = new Date();
-
-    // If bidding start date is now or past, mark as OPEN
-    if (!tender.biddingStartDate || tender.biddingStartDate <= new Date()) {
-      tender.status = TENDER_STATUS.OPEN;
-    }
-
-    await tender.save();
-
-    // Notify all approved vendors
-    const approvedVendors = await VendorProfile.find({ approvalStatus: 'APPROVED' }).select('userId');
-    const vendorIds = approvedVendors.map((v) => v.userId);
+    const { tender, vendorIds } = await publishWithEmails(req.params.id, req.user);
     await notifyVendors(vendorIds, {
       title: 'New Tender Available',
       message: `A new tender has been published: ${tender.title} (${tender.referenceNumber}). Bidding closes on ${tender.biddingEndDate.toLocaleDateString()}.`,
@@ -255,9 +232,11 @@ const publishTender = async (req, res) => {
       ipAddress: req.ip,
     });
 
+    await emailService.flushEmailQueue();
+
     return successResponse(res, 'Tender published successfully.', tender);
   } catch (err) {
-    return errorResponse(res, 'Server error publishing tender.', 500);
+    return errorResponse(res, err.statusCode ? err.message : 'Server error publishing tender.', err.statusCode || 500);
   }
 };
 

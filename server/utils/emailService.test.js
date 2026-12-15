@@ -39,3 +39,21 @@ test('rejected SMTP recipients count as failed delivery', async (t) => {
   t.mock.method(nodemailer, 'createTransport', () => ({ sendMail: async () => ({ rejected: ['vendor@example.com'] }) }));
   await assert.rejects(sendEmail({ to: 'vendor@example.com', subject: 'Test', text: 'Test' }), /rejected/);
 });
+
+test('tender jobs retain their admin sender and reply address during delivery', async (t) => {
+  setup(t);
+  let sent;
+  t.mock.method(nodemailer, 'createTransport', () => ({ sendMail: async (message) => {
+    sent = message; return { rejected: [] };
+  } }));
+  let read = false;
+  t.mock.method(EmailJob, 'findOneAndUpdate', async () => {
+    if (read) return null;
+    read = true;
+    return { _id: 'job', from: 'HAMS <hamsadmin@gmail.com>', replyTo: 'hamsadmin@gmail.com', to: 'vendor@example.com', subject: 'New tender', text: 'Details' };
+  });
+  t.mock.method(EmailJob, 'updateOne', async () => ({}));
+  await flushEmailQueue();
+  assert.equal(sent.from, 'HAMS <hamsadmin@gmail.com>');
+  assert.equal(sent.replyTo, 'hamsadmin@gmail.com');
+});

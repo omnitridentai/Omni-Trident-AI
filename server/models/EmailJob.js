@@ -1,6 +1,8 @@
 const mongoose = require('mongoose');
 
 const schema = new mongoose.Schema({
+  from: String,
+  replyTo: String,
   to: { type: String, required: true },
   subject: { type: String, required: true },
   text: { type: String, required: true },

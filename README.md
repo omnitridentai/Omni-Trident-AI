@@ -118,28 +118,30 @@ backend at `http://localhost:5000`.
 
 ---
 
-## 👤 Demo Credentials
+## Reset Accounts
 
-> ⚠️ **DEVELOPMENT/DEMO ONLY — Change in production immediately!**
+Tender publication emails every active, approved vendor individually with the tender
+details, Nepal-time bidding deadline, and vendor portal link. Drafts do not send email.
+Publication and email jobs are committed together; failed delivery stays queued for retry
+by the email worker. Existing deployments must be redeployed to enable this behavior.
+For announcements from `hamsadmin@gmail.com`, set the backend's `SMTP_USER` to that
+address, `SMTP_PASS` to its Google App Password, and `MAIL_FROM` to
+`HAMS Hospital Procurement <hamsadmin@gmail.com>` (or authorize that sender with the
+SMTP provider). The normal admin login password is not an SMTP App Password.
+Keep `CLIENT_URL=https://tender.hamsgroup.com.np` for correct email links.
 
-### Admin
-```
-Email:    admin@hams.com.np
-Password: Admin@123
-```
+`npm run seed` updates the admin credentials and replaces vendor accounts/profiles,
+tenders, bids, awards, and related notifications in one transaction.
+It keeps audit logs and email history, and leaves one approved test vendor with no tenders.
+MongoDB must support transactions (replica set or Atlas).
 
-### Vendor (Approved — can bid)
-```
-Email:    abc.medical@gmail.com
-Password: Vendor@123
-```
+Set `SEED_ADMIN_PASSWORD` and `SEED_VENDOR_PASSWORD` in the root `.env` before running.
+Quote environment values containing `#`. Passwords are hashed and never printed.
 
-### Other Vendors
-```
-Email:    xyz.suppliers@gmail.com   Password: Vendor@123  (Approved)
-Email:    health.nepal@gmail.com    Password: Vendor@123  (Approved)
-Email:    nepalmed@gmail.com        Password: Vendor@123  (Pending)
-```
+- Admin: `hamsadmin@gmail.com`
+- Approved vendor: `ghimireishan664@gmail.com`
+
+The vendor business details are test placeholders; update them before real procurement.
 
 ---
 
@@ -155,7 +157,7 @@ Email:    nepalmed@gmail.com        Password: Vendor@123  (Pending)
 
 ### Vendor Workflow
 1. Register at `/vendor/register`
-2. Wait for admin approval (email: admin@hams.com.np)
+2. Wait for admin approval (email: hamsadmin@gmail.com)
 3. Login once approved
 4. Browse **Open Tenders**
 5. View tender details → Submit Bid
