@@ -9,14 +9,12 @@ function publicationError(message, statusCode) {
   return Object.assign(new Error(message), { statusCode });
 }
 
-function tenderEmail(tender, vendor, admin) {
+function tenderEmail(tender, vendor) {
   const baseUrl = (process.env.CLIENT_URL || 'https://tender.hamsgroup.com.np').replace(/\/$/, '');
   const deadline = new Intl.DateTimeFormat('en-GB', {
     dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Kathmandu',
   }).format(tender.biddingEndDate);
   return {
-    from: `HAMS Hospital Procurement <${admin.email}>`,
-    replyTo: admin.email,
     to: vendor.email,
     subject: `New HAMS tender: ${tender.title} (${tender.referenceNumber})`,
     text: `Dear ${vendor.name},\n\nHAMS Hospital has published a new tender.\n\nTitle: ${tender.title}\nReference: ${tender.referenceNumber}\nProduct: ${tender.productName}\nCategory: ${tender.category}\nQuantity: ${tender.quantity} ${tender.unit}\nBidding deadline: ${deadline} (Nepal time)\n\nView the tender and submit your bid:\n${baseUrl}/vendor/tenders/${tender._id}\n\nPlease sign in with your registered vendor account.\n\nHAMS Hospital Procurement`,
@@ -26,7 +24,7 @@ function tenderEmail(tender, vendor, admin) {
 // Commit publication and one private email per eligible vendor together.
 // Reading the draft inside the transaction also prevents concurrent publishes
 // from queuing the same announcement twice.
-async function publishWithEmails(tenderId, admin) {
+async function publishWithEmails(tenderId) {
   return mongoose.connection.transaction(async (session) => {
     const tender = await Tender.findById(tenderId).session(session);
     if (!tender) throw publicationError('Tender not found.', 404);
@@ -47,7 +45,7 @@ async function publishWithEmails(tenderId, admin) {
     tender.publishedAt = now;
     await tender.save({ session });
     if (vendors.length) {
-      await EmailJob.create(vendors.map((vendor) => tenderEmail(tender, vendor, admin)), { session });
+      await EmailJob.create(vendors.map((vendor) => tenderEmail(tender, vendor)), { session });
     }
     return { tender, vendorIds: vendors.map((vendor) => vendor._id) };
   });

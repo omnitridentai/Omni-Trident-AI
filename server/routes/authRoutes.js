@@ -1,10 +1,12 @@
 const express = require('express');
 const router = express.Router();
 const { adminLogin, vendorLogin, vendorRegister, logout, getMe } = require('../controllers/authController');
-const { protect } = require('../middleware/auth');
+const { protect, adminOnly } = require('../middleware/auth');
 const { sendOtp, verifyOtp } = require('../controllers/emailVerificationController');
+const { previewOnly, emailPreflight } = require('../controllers/emailPreflightController');
 
 router.post('/admin/login', adminLogin);
+router.post('/admin/email-preflight', previewOnly, ...adminOnly, emailPreflight);
 router.post('/vendor/login', vendorLogin);
 router.post('/vendor/register', vendorRegister);
 router.post('/vendor/send-otp', sendOtp);

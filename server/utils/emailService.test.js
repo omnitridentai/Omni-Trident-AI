@@ -2,10 +2,10 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const nodemailer = require('nodemailer');
 const EmailJob = require('../models/EmailJob');
-const { sendEmail, flushEmailQueue } = require('./emailService');
+const { sendEmail, verifyEmailConfiguration, flushEmailQueue } = require('./emailService');
 
 const setup = (t) => {
-  for (const [key, value] of Object.entries({ SMTP_HOST: 'smtp.example.com', SMTP_PORT: '465', SMTP_USER: 'test@example.com', SMTP_PASS: 'test-only', MAIL_FROM: 'test@example.com' })) {
+  for (const [key, value] of Object.entries({ SMTP_HOST: 'smtp.zoho.com', SMTP_PORT: '465', SMTP_USER: 'procurement@hamsgroup.com.np', SMTP_PASS: 'test-only', MAIL_FROM: 'HAMS Hospital Procurement <procurement@hamsgroup.com.np>', MAIL_REPLY_TO: 'procurement@hamsgroup.com.np' })) {
     const before = process.env[key]; process.env[key] = value;
     t.after(() => { if (before === undefined) delete process.env[key]; else process.env[key] = before; });
   }
@@ -36,7 +36,7 @@ test('SMTP acceptance marks the queued message sent', async (t) => {
   t.mock.method(EmailJob, 'findOneAndUpdate', async () => { if (read) return null; read = true; return { _id: 'job', to: 'vendor@example.com', subject: 'Test', text: 'Test' }; });
   const updates = t.mock.method(EmailJob, 'updateOne', async () => ({}));
   await flushEmailQueue();
-  assert.equal(sent.to, 'vendor@example.com'); assert.equal(sent.from, 'test@example.com');
+  assert.equal(sent.to, 'vendor@example.com'); assert.equal(sent.from, process.env.MAIL_FROM);
   assert.ok(updates.mock.calls[0].arguments[1].$set.sentAt instanceof Date);
   assert.equal(updates.mock.calls[0].arguments[1].$unset.lastError, 1);
 });
@@ -47,7 +47,7 @@ test('rejected SMTP recipients count as failed delivery', async (t) => {
   await assert.rejects(sendEmail({ to: 'vendor@example.com', subject: 'Test', text: 'Test' }), /rejected/);
 });
 
-test('tender jobs retain their admin sender and reply address during delivery', async (t) => {
+test('legacy tender jobs use the configured Zoho sender instead of the old admin Gmail', async (t) => {
   setup(t);
   let sent;
   t.mock.method(nodemailer, 'createTransport', () => ({ sendMail: async (message) => {
@@ -61,6 +61,51 @@ test('tender jobs retain their admin sender and reply address during delivery', 
   });
   t.mock.method(EmailJob, 'updateOne', async () => ({}));
   await flushEmailQueue();
-  assert.equal(sent.from, 'HAMS <hamsadmin@gmail.com>');
-  assert.equal(sent.replyTo, 'hamsadmin@gmail.com');
+  assert.equal(sent.from, process.env.MAIL_FROM);
+  assert.equal(sent.replyTo, 'procurement@hamsgroup.com.np');
+});
+
+test('direct messages cannot override the configured sender or reply address', async (t) => {
+  setup(t);
+  let sent;
+  t.mock.method(nodemailer, 'createTransport', () => ({ sendMail: async (message) => {
+    sent = message; return { rejected: [] };
+  } }));
+  await sendEmail({ to: 'vendor@example.com', from: 'old@gmail.com', replyTo: 'old@gmail.com', subject: 'Test', text: 'Test' });
+  assert.equal(sent.from, process.env.MAIL_FROM);
+  assert.equal(sent.replyTo, process.env.SMTP_USER);
+});
+
+test('preflight verifies Zoho authentication over SSL without sending any messages', async (t) => {
+  setup(t);
+  let verified = false, closed = false;
+  t.mock.method(nodemailer, 'createTransport', (options) => {
+    assert.equal(options.host, 'smtp.zoho.com');
+    assert.equal(options.port, 465);
+    assert.equal(options.secure, true);
+    assert.deepEqual(options.auth, { user: 'procurement@hamsgroup.com.np', pass: 'test-only' });
+    return { verify: async () => { verified = true; }, close: () => { closed = true; } };
+  });
+  await verifyEmailConfiguration();
+  assert.equal(verified, true);
+  assert.equal(closed, true);
+});
+
+test('missing App Password prevents SMTP connection and authentication', async (t) => {
+  setup(t);
+  process.env.SMTP_PASS = '';
+  const connect = t.mock.method(nodemailer, 'createTransport', () => { throw new Error('Should not connect'); });
+  await assert.rejects(verifyEmailConfiguration(), /not configured/);
+  assert.equal(connect.mock.callCount(), 0);
+});
+
+test('preflight reports SMTP authentication failure and closes the connection', async (t) => {
+  setup(t);
+  let closed = false;
+  t.mock.method(nodemailer, 'createTransport', () => ({
+    verify: async () => { throw Object.assign(new Error('Authentication failed'), { code: 'EAUTH' }); },
+    close: () => { closed = true; },
+  }));
+  await assert.rejects(verifyEmailConfiguration(), { code: 'EAUTH' });
+  assert.equal(closed, true);
 });

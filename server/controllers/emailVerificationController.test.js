@@ -1,6 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const crypto = require('crypto');
+const nodemailer = require('nodemailer');
 const User = require('../models/User');
 const Verification = require('../models/EmailVerification');
 const RateLimit = require('../models/OtpRateLimit');
@@ -48,6 +49,26 @@ test('OTP cannot send without email configuration or when email/IP rate limit is
   await sendOtp(request({ email: 'vendor@example.com' }), res);
   assert.equal(res.code, 429);
   assert.equal(send.mock.callCount(), 0);
+});
+
+test('registration OTP reaches the shared SMTP service with the configured Zoho sender', async (t) => {
+  setup(t);
+  for (const [key, value] of Object.entries({ SMTP_HOST: 'smtp.zoho.com', SMTP_PORT: '465', SMTP_USER: 'procurement@hamsgroup.com.np', SMTP_PASS: 'test-only', MAIL_FROM: 'HAMS Hospital Procurement <procurement@hamsgroup.com.np>', MAIL_REPLY_TO: 'procurement@hamsgroup.com.np' })) {
+    const before = process.env[key]; process.env[key] = value;
+    t.after(() => { if (before === undefined) delete process.env[key]; else process.env[key] = before; });
+  }
+  t.mock.method(Verification, 'findOneAndUpdate', async () => ({}));
+  let sent;
+  t.mock.method(nodemailer, 'createTransport', () => ({ sendMail: async (message) => {
+    sent = message; return { rejected: [] };
+  } }));
+  const res = response();
+  await sendOtp(request({ email: 'vendor@example.com' }), res);
+  assert.equal(res.code, 200);
+  assert.equal(sent.from, process.env.MAIL_FROM);
+  assert.equal(sent.replyTo, 'procurement@hamsgroup.com.np');
+  assert.equal(sent.to, 'vendor@example.com');
+  assert.match(sent.subject, /verification code/);
 });
 
 test('resending inside cooldown does not send another message', async (t) => {

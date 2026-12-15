@@ -7,7 +7,6 @@ const User = require('../models/User');
 const EmailJob = require('../models/EmailJob');
 const { publishWithEmails, tenderEmail } = require('./tenderPublication');
 
-const admin = { email: 'hamsadmin@gmail.com' };
 const fixture = () => ({
   _id: 'tender-id', title: 'Surgical Gloves', referenceNumber: 'HAMS-001',
   productName: 'Gloves', category: 'Surgical Supplies', quantity: 100, unit: 'Box',
@@ -37,7 +36,7 @@ test('publishing queues a private email for every active approved vendor in the 
   const vendors = [{ _id: 'vendor-1', name: 'One', email: 'one@example.com' }, { _id: 'vendor-2', name: 'Two', email: 'two@example.com' }];
   const { session, queue } = setup(t, tender, vendors);
   const save = t.mock.method(tender, 'save', async (options) => assert.equal(options.session, session));
-  const result = await publishWithEmails(tender._id, admin);
+  const result = await publishWithEmails(tender._id);
   assert.equal(result.tender.status, 'OPEN');
   assert.ok(result.tender.publishedAt instanceof Date);
   assert.equal(save.mock.callCount(), 1);
@@ -45,8 +44,8 @@ test('publishing queues a private email for every active approved vendor in the 
   assert.deepEqual(jobs.map((job) => job.to), vendors.map((vendor) => vendor.email));
   assert.deepEqual(result.vendorIds, ['vendor-1', 'vendor-2']);
   for (const job of jobs) {
-    assert.equal(job.from, 'HAMS Hospital Procurement <hamsadmin@gmail.com>');
-    assert.equal(job.replyTo, admin.email);
+    assert.equal(job.from, undefined);
+    assert.equal(job.replyTo, undefined);
     assert.match(job.text, /\/vendor\/tenders\/tender-id/);
     assert.match(job.text, /Nepal time/);
   }
@@ -56,7 +55,7 @@ test('publishing queues a private email for every active approved vendor in the 
 test('scheduled tender is published and no vendors is a valid empty mailing list', async (t) => {
   const tender = fixture(); tender.biddingStartDate = new Date(Date.now() + 3600000);
   const { queue } = setup(t, tender);
-  const result = await publishWithEmails(tender._id, admin);
+  const result = await publishWithEmails(tender._id);
   assert.equal(result.tender.status, 'PUBLISHED');
   assert.equal(queue.mock.callCount(), 0);
 });
@@ -64,7 +63,7 @@ test('scheduled tender is published and no vendors is a valid empty mailing list
 test('repeat publication and expired tenders cannot queue announcements', async (t) => {
   for (const tender of [{ ...fixture(), status: 'OPEN' }, { ...fixture(), biddingEndDate: new Date(0) }]) {
     const { queue, profiles } = setup(t, tender);
-    await assert.rejects(publishWithEmails(tender._id, admin), { statusCode: 400 });
+    await assert.rejects(publishWithEmails(tender._id), { statusCode: 400 });
     assert.equal(queue.mock.callCount(), 0);
     assert.equal(profiles.mock.callCount(), 0);
     t.mock.restoreAll();
@@ -73,14 +72,14 @@ test('repeat publication and expired tenders cannot queue announcements', async 
 
 test('missing tender cannot publish', async (t) => {
   setup(t, null);
-  await assert.rejects(publishWithEmails('missing', admin), { statusCode: 404 });
+  await assert.rejects(publishWithEmails('missing'), { statusCode: 404 });
 });
 
 test('queue failure propagates out of the transaction so publication rolls back', async (t) => {
   const tender = fixture();
   setup(t, tender, [{ _id: 'vendor-1', name: 'One', email: 'one@example.com' }]);
   t.mock.method(EmailJob, 'create', async () => { throw new Error('Queue unavailable'); });
-  await assert.rejects(publishWithEmails(tender._id, admin), /Queue unavailable/);
+  await assert.rejects(publishWithEmails(tender._id), /Queue unavailable/);
 });
 
 test('email includes the Nepal deadline and configured portal URL', (t) => {
@@ -88,7 +87,7 @@ test('email includes the Nepal deadline and configured portal URL', (t) => {
   process.env.CLIENT_URL = 'https://tender.hamsgroup.com.np/';
   t.after(() => { if (before === undefined) delete process.env.CLIENT_URL; else process.env.CLIENT_URL = before; });
   const tender = fixture(); tender.biddingEndDate = new Date('2026-12-20T06:15:00Z');
-  const email = tenderEmail(tender, { name: 'Vendor', email: 'vendor@example.com' }, admin);
+  const email = tenderEmail(tender, { name: 'Vendor', email: 'vendor@example.com' });
   assert.match(email.text, /20 December 2026 at 12:00/);
   assert.match(email.text, /https:\/\/tender.hamsgroup.com.np\/vendor\/tenders\/tender-id/);
 });

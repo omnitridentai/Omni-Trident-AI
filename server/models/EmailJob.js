@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 
 const schema = new mongoose.Schema({
+  // Legacy metadata only; delivery uses the current server-side mail sender.
   from: String,
   replyTo: String,
   to: { type: String, required: true },

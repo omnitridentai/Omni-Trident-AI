@@ -124,11 +124,49 @@ Tender publication emails every active, approved vendor individually with the te
 details, Nepal-time bidding deadline, and vendor portal link. Drafts do not send email.
 Publication and email jobs are committed together; failed delivery stays queued for retry
 by the email worker. Existing deployments must be redeployed to enable this behavior.
-For announcements from `hamsadmin@gmail.com`, set the backend's `SMTP_USER` to that
-address, `SMTP_PASS` to its Google App Password, and `MAIL_FROM` to
-`HAMS Hospital Procurement <hamsadmin@gmail.com>` (or authorize that sender with the
-SMTP provider). The normal admin login password is not an SMTP App Password.
+OTP verification, registration decisions, and tender emails all use the backend's
+configured sender, independently of the admin's login email. Legacy queued messages
+also use the current sender when delivered.
+
+Zoho backend environment variables (never add these to the frontend or commit passwords):
+
+```env
+SMTP_HOST=smtp.zoho.com
+SMTP_PORT=465
+SMTP_USER=procurement@hamsgroup.com.np
+SMTP_PASS=
+MAIL_FROM="HAMS Hospital Procurement <procurement@hamsgroup.com.np>"
+MAIL_REPLY_TO=procurement@hamsgroup.com.np
+```
+
+Set `SMTP_PASS` privately to the Zoho App Password. Port 465 uses SSL/TLS with
+SMTP authentication. Use the datacenter-specific host shown in the Zoho account.
 Keep `CLIENT_URL=https://tender.hamsgroup.com.np` for correct email links.
+
+Before deploying to production, run from `server/` with the intended SMTP environment:
+
+```bash
+npm run email:verify
+npm run email:verify -- --to ghimireishan664@gmail.com
+```
+
+The first command verifies the TLS connection and SMTP authentication without sending.
+The second verifies authentication, then sends one clearly labelled delivery test
+through the same sender used by OTP and tender emails. It does not access the database,
+create a real OTP/tender, or drain queued emails. Confirm actual mailbox receipt,
+sender address, and SPF/DKIM/DMARC results before production deployment; SMTP acceptance
+alone does not prove inbox delivery. In Vercel, set these variables on the backend
+project only. Local `.env` changes do not change Vercel's environment.
+
+If the App Password is stored only in Vercel, test a backend Preview deployment
+before promoting to Production. Set the SMTP variables above in the Preview scope
+and `EMAIL_TEST_RECIPIENT` to one authorized test recipient. After authenticating
+as an admin against the Preview backend, POST `/api/auth/admin/email-preflight`
+with `{ "sendTest": false }` to verify TLS/SMTP authentication, then
+`{ "sendTest": true }` to send the delivery test. This admin-only endpoint returns
+404 outside Vercel Preview, never returns SMTP credentials, and sends only to the
+server-configured recipient. Preview startup does not drain the email queue.
+Use a dedicated test database for other Preview workflows.
 
 `npm run seed` updates the admin credentials and replaces vendor accounts/profiles,
 tenders, bids, awards, and related notifications in one transaction.

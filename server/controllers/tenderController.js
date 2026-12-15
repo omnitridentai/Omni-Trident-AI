@@ -215,7 +215,7 @@ const updateTender = async (req, res) => {
 // @access  Admin
 const publishTender = async (req, res) => {
   try {
-    const { tender, vendorIds } = await publishWithEmails(req.params.id, req.user);
+    const { tender, vendorIds } = await publishWithEmails(req.params.id);
     await notifyVendors(vendorIds, {
       title: 'New Tender Available',
       message: `A new tender has been published: ${tender.title} (${tender.referenceNumber}). Bidding closes on ${tender.biddingEndDate.toLocaleDateString()}.`,

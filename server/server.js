@@ -22,7 +22,10 @@ const awardRoutes = require('./routes/awardRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
 
 // Connect to MongoDB
-connectDB().then(() => require('./utils/emailService').startEmailWorker());
+connectDB().then(() => {
+  // Preview SMTP checks must not automatically drain production email jobs.
+  if (process.env.VERCEL_ENV !== 'preview') require('./utils/emailService').startEmailWorker();
+});
 
 const app = express();
 
