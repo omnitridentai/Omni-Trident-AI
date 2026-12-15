@@ -38,10 +38,20 @@ const flushEmailQueue = async () => {
           ...(job.from ? { from: job.from } : {}),
           ...(job.replyTo ? { replyTo: job.replyTo } : {}),
         });
-        await EmailJob.updateOne({ _id: job._id }, { $set: { sentAt: new Date() } });
-      } catch {
-        console.error('Email delivery deferred; automatic retry scheduled.');
-        await EmailJob.updateOne({ _id: job._id }, { $set: { nextAttemptAt: new Date(Date.now() + Math.min(60, 2 ** Math.min(job.attempts, 6)) * 60000) } });
+        await EmailJob.updateOne({ _id: job._id }, { $set: { sentAt: new Date() }, $unset: { lastError: 1 } });
+      } catch (error) {
+        // Persist only diagnostic codes, never SMTP messages, passwords, or tokens.
+        const lastError = {
+          code: /^[A-Z0-9_]{1,40}$/.test(error.code || '') ? error.code : 'DELIVERY_FAILED',
+          ...(Number.isInteger(error.responseCode) ? { responseCode: error.responseCode } : {}),
+          ...(/^[A-Z0-9 -]{1,40}$/.test(error.command || '') ? { command: error.command } : {}),
+          attemptedAt: new Date(),
+        };
+        console.error(`Email delivery deferred (${lastError.code}); automatic retry scheduled.`);
+        await EmailJob.updateOne({ _id: job._id }, { $set: {
+          nextAttemptAt: new Date(Date.now() + Math.min(60, 2 ** Math.min(job.attempts, 6)) * 60000),
+          lastError,
+        } });
       }
     }
   } catch { console.error('Could not process email queue; will retry.'); }

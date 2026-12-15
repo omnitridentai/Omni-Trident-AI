@@ -13,13 +13,19 @@ const setup = (t) => {
 
 test('SMTP failures leave durable jobs unsent with a future retry', async (t) => {
   setup(t);
-  t.mock.method(nodemailer, 'createTransport', () => ({ sendMail: async () => { throw new Error('SMTP down'); } }));
+  t.mock.method(nodemailer, 'createTransport', () => ({ sendMail: async () => {
+    throw Object.assign(new Error('Sensitive SMTP server response'), { code: 'EAUTH', responseCode: 535, command: 'AUTH PLAIN' });
+  } }));
   let read = false;
   t.mock.method(EmailJob, 'findOneAndUpdate', async () => { if (read) return null; read = true; return { _id: 'job', to: 'vendor@example.com', subject: 'Test', text: 'Test', attempts: 1 }; });
   const updates = t.mock.method(EmailJob, 'updateOne', async () => ({}));
   await flushEmailQueue();
   const saved = updates.mock.calls[0].arguments[1].$set;
   assert.ok(saved.nextAttemptAt > new Date()); assert.equal(saved.sentAt, undefined);
+  assert.equal(saved.lastError.code, 'EAUTH');
+  assert.equal(saved.lastError.responseCode, 535);
+  assert.equal(saved.lastError.command, 'AUTH PLAIN');
+  assert.ok(!JSON.stringify(saved).includes('Sensitive SMTP server response'));
 });
 
 test('SMTP acceptance marks the queued message sent', async (t) => {
@@ -32,6 +38,7 @@ test('SMTP acceptance marks the queued message sent', async (t) => {
   await flushEmailQueue();
   assert.equal(sent.to, 'vendor@example.com'); assert.equal(sent.from, 'test@example.com');
   assert.ok(updates.mock.calls[0].arguments[1].$set.sentAt instanceof Date);
+  assert.equal(updates.mock.calls[0].arguments[1].$unset.lastError, 1);
 });
 
 test('rejected SMTP recipients count as failed delivery', async (t) => {

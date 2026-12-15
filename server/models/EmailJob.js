@@ -9,6 +9,12 @@ const schema = new mongoose.Schema({
   attempts: { type: Number, default: 0 },
   nextAttemptAt: { type: Date, default: Date.now, index: true },
   sentAt: Date,
+  lastError: {
+    code: String,
+    responseCode: Number,
+    command: String,
+    attemptedAt: Date,
+  },
 }, { timestamps: true });
 
 module.exports = mongoose.model('EmailJob', schema);
