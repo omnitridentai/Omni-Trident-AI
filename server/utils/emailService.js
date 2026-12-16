@@ -58,6 +58,7 @@ const flushEmailQueue = async () => {
       try {
         await sendEmail({
           to: job.to, subject: job.subject, text: job.text,
+          ...(job.html ? { html: job.html } : {}),
         });
         await EmailJob.updateOne({ _id: job._id }, { $set: { sentAt: new Date() }, $unset: { lastError: 1 } });
       } catch (error) {

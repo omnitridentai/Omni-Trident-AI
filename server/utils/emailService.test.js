@@ -47,6 +47,26 @@ test('rejected SMTP recipients count as failed delivery', async (t) => {
   await assert.rejects(sendEmail({ to: 'vendor@example.com', subject: 'Test', text: 'Test' }), /rejected/);
 });
 
+test('queued HTML retains the branded template and plain-text fallback without adding attachments', async (t) => {
+  setup(t);
+  const { verificationEmail } = require('./verificationEmail');
+  const message = verificationEmail('vendor@example.com', '123456');
+  const job = new EmailJob(message);
+  assert.equal(job.html, message.html);
+  let sent;
+  t.mock.method(nodemailer, 'createTransport', () => ({ sendMail: async (mail) => {
+    sent = mail; return { accepted: [mail.to], rejected: [] };
+  } }));
+  let read = false;
+  t.mock.method(EmailJob, 'findOneAndUpdate', async () => { if (read) return null; read = true; return job; });
+  t.mock.method(EmailJob, 'updateOne', async () => ({}));
+  await flushEmailQueue();
+  assert.equal(sent.html, message.html);
+  assert.equal(sent.text, message.text);
+  assert.equal(sent.attachments, undefined);
+  assert.equal(sent.from, process.env.MAIL_FROM);
+});
+
 test('legacy tender jobs use the configured Zoho sender instead of the old admin Gmail', async (t) => {
   setup(t);
   let sent;
