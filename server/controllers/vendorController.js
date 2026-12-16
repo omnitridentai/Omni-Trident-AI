@@ -1,4 +1,5 @@
 const User = require('../models/User');
+const { isFinanceVerified } = require('../utils/paymentReview');
 const mongoose = require('mongoose');
 const EmailJob = require('../models/EmailJob');
 const emailService = require('../utils/emailService');
@@ -71,6 +72,7 @@ const getVendorById = async (req, res) => {
 // @route   PATCH /api/vendors/:id/status
 // @access  Admin
 const updateVendorStatus = async (req, res) => {
+  if (req.user?.role !== 'ADMIN') return errorResponse(res, 'Only the main admin can decide registrations.', 403);
   try {
     const { status, rejectionReason } = req.body;
     const validStatuses = ['PENDING', 'APPROVED', 'REJECTED', 'SUSPENDED'];
@@ -90,14 +92,11 @@ const updateVendorStatus = async (req, res) => {
 
     const previousStatus = vendor.approvalStatus;
     if (previousStatus === status) return successResponse(res, `Vendor status is already ${status}.`, vendor);
-    if (status === 'APPROVED' && vendor.payment?.method && req.body.paymentReviewed !== true) return errorResponse(res, 'Confirm that you reviewed the payment and company documents before approval.', 400);
+    if (status === 'APPROVED' && req.body.documentsReviewed !== true) return errorResponse(res, 'Confirm that you reviewed the company information and documents before approval.', 400);
+    if (status === 'APPROVED' && vendor.payment?.method && !isFinanceVerified(vendor.payment)) return errorResponse(res, 'Finance must verify the payment against hospital records before approval.', 400);
     if (status === 'APPROVED' && vendor.payment?.method && !vendor.payment.screenshot?.size) return errorResponse(res, 'A payment screenshot is required before approval.', 400);
     vendor.approvalStatus = status;
-    if (vendor.payment?.method && ['APPROVED', 'REJECTED'].includes(status)) {
-      vendor.payment.status = status === 'APPROVED' ? 'VERIFIED' : 'DECLINED';
-      vendor.payment.reviewedAt = new Date();
-      vendor.payment.reviewedBy = req.user._id;
-    }
+    // Registration decisions never overwrite the independent finance review.
 
     if (status === 'REJECTED') {
       vendor.rejectionReason = rejectionReason;
@@ -180,6 +179,7 @@ const updateVendorStatus = async (req, res) => {
 // @route   PUT /api/vendors/:id
 // @access  Vendor (own profile)
 const updateVendorProfile = async (req, res) => {
+  if (!['ADMIN', 'VENDOR'].includes(req.user?.role)) return errorResponse(res, 'Access denied.', 403);
   try {
     const vendor = await VendorProfile.findById(req.params.id);
     if (!vendor) {

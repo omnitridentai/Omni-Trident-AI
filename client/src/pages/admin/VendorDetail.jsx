@@ -8,6 +8,7 @@ import { PageLoader } from "../../components/common/LoadingSpinner";
 import { formatDate } from "../../utils/helpers";
 import { ArrowLeftIcon, ArrowPathIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
+import { paymentReviewLabel, isFinanceVerified } from "../../utils/paymentReview";
 
 export default function VendorDetail() {
   const { id } = useParams();
@@ -73,7 +74,7 @@ export default function VendorDetail() {
               <div>
                 <strong>Registration awaiting review</strong>
                 <p>
-                  Review company documents and verify payment before making a
+                  Review company documents and check finance verification before making a
                   decision.
                 </p>
               </div>
@@ -93,6 +94,12 @@ export default function VendorDetail() {
               </div>
             </div>
           )}
+          {vendor.payment?.method && <div className="card mt-4 mb-4">
+            <strong className={isFinanceVerified(vendor.payment) ? "text-emerald-700" : "text-amber-700"}>{paymentReviewLabel(vendor.payment)}</strong>
+            {vendor.payment.reviewerName && <p className="text-sm text-gray-600 mt-1">Reviewed by {vendor.payment.reviewerName}</p>}
+            {vendor.payment.remark && <p className="text-sm text-gray-600 mt-1 whitespace-pre-wrap">Finance remark: {vendor.payment.remark}</p>}
+            <button type="button" className="text-blue-700 underline text-sm mt-2" onClick={() => setActiveTab("payment")}>View payment review</button>
+          </div>}
           <CompanyRecord
             vendor={vendor}
             activeTab={activeTab}

@@ -36,6 +36,8 @@ api.interceptors.response.use(
 
 // ─── Auth ────────────────────────────────────────────────────────────────────
 export const authAPI = {
+  getFinanceAccount: () => api.get('/auth/finance-account'),
+  saveFinanceAccount: (data) => api.put('/auth/finance-account', data),
   adminLogin: (data) => api.post('/auth/admin/login', data),
   vendorLogin: (data) => api.post('/auth/vendor/login', data),
   vendorRegister: (data) => api.post('/auth/vendor/register', data),
@@ -47,6 +49,9 @@ export const authAPI = {
 
 // ─── Vendors ─────────────────────────────────────────────────────────────────
 export const vendorAPI = {
+  getPayments: (params) => api.get('/vendors/payments', { params }),
+  getPayment: (id) => api.get(`/vendors/payments/${id}`),
+  reviewPayment: (id, data) => api.patch(`/vendors/${id}/payment-review`, data),
   getAll: (params) => api.get('/vendors', { params }),
   getById: (id) => api.get(`/vendors/${id}`),
   getMyProfile: () => api.get('/vendors/me'),

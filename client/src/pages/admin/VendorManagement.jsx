@@ -14,6 +14,7 @@ import { PageLoader } from "../../components/common/LoadingSpinner";
 import LoadingSpinner from "../../components/common/LoadingSpinner";
 import { formatDate, getErrorMessage } from "../../utils/helpers";
 import toast from "react-hot-toast";
+import { isFinanceVerified, paymentReviewLabel } from "../../utils/paymentReview";
 import {
   MagnifyingGlassIcon,
   FunnelIcon,
@@ -28,7 +29,7 @@ const VendorManagement = () => {
   const [vendors, setVendors] = useState([]);
   const [pagination, setPagination] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [paymentReviewed, setPaymentReviewed] = useState(false);
+  const [documentsReviewed, setDocumentsReviewed] = useState(false);
   const [filters, setFilters] = useState({
     search: "",
     status: searchParams.get("status") || "",
@@ -72,7 +73,7 @@ const VendorManagement = () => {
       await vendorAPI.updateStatus(action.vendor._id, {
         status,
         rejectionReason: action.reason,
-        paymentReviewed,
+        documentsReviewed,
       });
       toast.success(`Vendor ${action.type}d successfully.`);
       setAction({
@@ -90,7 +91,7 @@ const VendorManagement = () => {
   };
 
   const openAction = (type, vendor) => {
-    setPaymentReviewed(false);
+    setDocumentsReviewed(false);
     setAction({ open: true, type, vendor, reason: "", loading: false });
   };
 
@@ -99,7 +100,7 @@ const VendorManagement = () => {
       <PageHeader
         eyebrow="SUPPLIER NETWORK"
         title="Vendor directory"
-        description="Review registrations, verify payments and manage your supplier network."
+        description="Review registrations, check finance verification and manage your supplier network."
       />
 
       {/* Filters */}
@@ -226,9 +227,7 @@ const VendorManagement = () => {
                           {v.payment?.method && (
                             <p className="text-xs text-gray-500 mt-1">
                               Payment:{" "}
-                              {v.payment.status === "PENDING"
-                                ? "Awaiting review"
-                                : v.payment.status}
+                              {paymentReviewLabel(v.payment)}
                             </p>
                           )}
                         </td>
@@ -356,24 +355,23 @@ const VendorManagement = () => {
               />
             </div>
           )}
-          {["approve", "activate"].includes(action.type) &&
-            action.vendor?.payment?.method && (
+          {["approve", "activate"].includes(action.type) && (
               <div className="mb-4 text-sm space-y-3">
                 <Link
                   className="text-blue-700 underline"
                   to={`/admin/vendors/${action.vendor._id}`}
                 >
-                  Review payment screenshot and company documents
+                  Review company documents and finance status
                 </Link>
+                {action.vendor?.payment?.method && <p className={isFinanceVerified(action.vendor.payment) ? "text-emerald-700" : "text-amber-700"}>{paymentReviewLabel(action.vendor.payment)}</p>}
                 <label className="flex gap-2">
                   <input
                     type="checkbox"
                     className="mt-1"
-                    checked={paymentReviewed}
-                    onChange={(e) => setPaymentReviewed(e.target.checked)}
+                    checked={documentsReviewed}
+                    onChange={(e) => setDocumentsReviewed(e.target.checked)}
                   />
-                  I reviewed the documents and verified payment against hospital
-                  records.
+                  I have reviewed the company information and documents.
                 </label>
               </div>
             )}
@@ -404,8 +402,7 @@ const VendorManagement = () => {
                 action.loading ||
                 (action.type === "reject" && !action.reason.trim()) ||
                 (["approve", "activate"].includes(action.type) &&
-                  action.vendor?.payment?.method &&
-                  !paymentReviewed)
+                  (!documentsReviewed || (Boolean(action.vendor?.payment?.method) && !isFinanceVerified(action.vendor.payment))))
               }
             >
               {action.loading ? <LoadingSpinner size="sm" /> : "Confirm"}

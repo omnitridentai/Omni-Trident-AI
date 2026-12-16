@@ -4,7 +4,7 @@ const { getMyBids, updateBid, getBidById } = require('../controllers/bidControll
 const { protect, authorize } = require('../middleware/auth');
 
 router.get('/my', protect, authorize('VENDOR'), getMyBids);
-router.get('/:id', protect, getBidById);
+router.get('/:id', protect, authorize('ADMIN', 'VENDOR'), getBidById);
 router.put('/:id', protect, authorize('VENDOR'), updateBid);
 
 module.exports = router;

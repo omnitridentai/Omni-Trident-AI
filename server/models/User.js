@@ -27,7 +27,7 @@ const userSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ['ADMIN', 'VENDOR'],
+      enum: ['ADMIN', 'FINANCE', 'VENDOR'],
       required: true,
     },
     status: {
@@ -41,6 +41,9 @@ const userSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+// Only one finance login is managed by the administrator.
+userSchema.index({ role: 1 }, { unique: true, partialFilterExpression: { role: 'FINANCE' } });
 
 // Hash password before saving
 userSchema.pre('save', async function () {

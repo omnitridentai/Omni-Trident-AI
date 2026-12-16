@@ -38,7 +38,7 @@ const adminLogin = async (req, res) => {
       return errorResponse(res, 'Email and password are required.', 400);
     }
 
-    const user = await User.findOne({ email: email.toLowerCase(), role: 'ADMIN' }).select('+password');
+    const user = await User.findOne({ email: email.trim().toLowerCase(), role: { $in: ['ADMIN', 'FINANCE'] } }).select('+password');
 
     if (!user || !(await user.comparePassword(password))) {
       return errorResponse(res, 'Invalid credentials.', 401);
@@ -59,7 +59,7 @@ const adminLogin = async (req, res) => {
       action: AUDIT_ACTIONS.USER_LOGIN,
       entityType: 'User',
       entityId: user._id,
-      description: `Admin ${user.email} logged in`,
+      description: `${user.role} ${user.email} logged in`,
       ipAddress: req.ip,
     });
 

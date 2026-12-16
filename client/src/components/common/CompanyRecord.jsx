@@ -193,7 +193,7 @@ export default function CompanyRecord({
   if (admin)
     tabs.push({
       id: "payment",
-      label: "Payment review",
+      label: "Payment & decision",
       content: <VendorPaymentReview vendor={vendor} onUpdated={onUpdated} />,
     });
   return (

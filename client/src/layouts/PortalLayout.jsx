@@ -31,6 +31,7 @@ const adminItems = [
   { path: "tenders", label: "Tenders", icon: DocumentTextIcon },
   { path: "vendors", label: "Vendor directory", icon: UserGroupIcon },
   { path: "awards", label: "Award history", icon: TrophyIcon },
+  { path: "finance-user", label: "Finance user", icon: UserGroupIcon },
 ];
 const vendorItems = [
   { path: "dashboard", label: "Overview", icon: Squares2X2Icon },
@@ -44,8 +45,11 @@ export default function PortalLayout({ role }) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const admin = role === "ADMIN";
-  const base = admin ? "/admin" : "/vendor";
-  const items = admin ? adminItems : vendorItems;
+  const finance = role === "FINANCE";
+  const staff = admin || finance;
+  const roleLabel = finance ? "Finance" : admin ? "Administrator" : "Vendor account";
+  const base = finance ? "/finance" : admin ? "/admin" : "/vendor";
+  const items = finance ? [{ path: "payments", label: "Payment reviews", icon: ClipboardDocumentListIcon }] : admin ? adminItems : vendorItems;
   const current = pathname.includes("/notifications")
     ? "Notifications"
     : items.find((item) => pathname.startsWith(`${base}/${item.path}`))
@@ -57,7 +61,7 @@ export default function PortalLayout({ role }) {
   const sidebarRef = useRef(null);
   const menuButtonRef = useRef(null);
   const name =
-    user?.companyName || user?.name || (admin ? "Administrator" : "Vendor");
+    user?.companyName || user?.name || roleLabel;
   const initials = name
     .split(/\s+/)
     .slice(0, 2)
@@ -138,7 +142,7 @@ export default function PortalLayout({ role }) {
     }
   };
   return (
-    <div className={`portal-shell ${admin ? "portal-admin" : "portal-vendor"}`}>
+    <div className={`portal-shell ${staff ? "portal-admin" : "portal-vendor"}`}>
       <a className="skip-to-content" href="#workspace-content">
         Skip to content
       </a>
@@ -152,7 +156,7 @@ export default function PortalLayout({ role }) {
       <aside
         ref={sidebarRef}
         className={`portal-sidebar ${sidebarOpen ? "is-open" : ""}`}
-        aria-label={`${admin ? "Administrator" : "Vendor"} navigation`}
+        aria-label={`${roleLabel} navigation`}
         {...(sidebarOpen ? { role: "dialog", "aria-modal": true } : {})}
       >
         <div className="workspace-brand">
@@ -172,9 +176,9 @@ export default function PortalLayout({ role }) {
           </span>
           <div>
             <strong>
-              {admin ? "Procurement workspace" : "Vendor workspace"}
+              {finance ? "Finance workspace" : admin ? "Procurement workspace" : "Vendor workspace"}
             </strong>
-            <span>{admin ? "Administration" : "HAMS partner portal"}</span>
+            <span>{finance ? "Payment verification" : admin ? "Administration" : "HAMS partner portal"}</span>
           </div>
         </div>
         <div className="nav-section-caption">Workspace</div>
@@ -211,7 +215,7 @@ export default function PortalLayout({ role }) {
             <strong>Need a hand?</strong>
             <p>
               Contact the HAMS procurement team for help with{" "}
-              {admin ? "your workspace" : "tenders and registration"}.
+              {staff ? "your workspace" : "tenders and registration"}.
             </p>
             <a href="mailto:hamsadmin@gmail.com">Contact procurement</a>
           </div>
@@ -239,7 +243,7 @@ export default function PortalLayout({ role }) {
               <Bars3Icon />
             </button>
             <span className="topbar-workspace">
-              {admin ? "Administration" : "Vendor portal"}
+              {finance ? "Finance" : admin ? "Administration" : "Vendor portal"}
             </span>
             <ChevronRightIcon className="breadcrumb-chevron" />
             <span className="topbar-current">{current}</span>
@@ -267,7 +271,7 @@ export default function PortalLayout({ role }) {
                 <span className="account-avatar">{initials}</span>
                 <span className="account-label">
                   <strong>{name}</strong>
-                  <small>{admin ? "Administrator" : "Vendor account"}</small>
+                  <small>{roleLabel}</small>
                 </span>
                 <ChevronDownIcon />
               </button>
@@ -277,7 +281,7 @@ export default function PortalLayout({ role }) {
                     <strong>{name}</strong>
                     <span>{user?.email}</span>
                   </div>
-                  {!admin && (
+                  {!staff && (
                     <Link to="/vendor/profile">
                       <BuildingOffice2Icon />
                       Company profile

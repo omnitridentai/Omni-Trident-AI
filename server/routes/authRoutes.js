@@ -5,6 +5,10 @@ const { protect, adminOnly } = require('../middleware/auth');
 const { sendOtp, verifyOtp } = require('../controllers/emailVerificationController');
 const { previewOnly, emailPreflight } = require('../controllers/emailPreflightController');
 
+const { getFinanceAccount, saveFinanceAccount } = require('../controllers/financeAccountController');
+
+router.get('/finance-account', ...adminOnly, getFinanceAccount);
+router.put('/finance-account', ...adminOnly, saveFinanceAccount);
 router.post('/admin/login', adminLogin);
 router.post('/admin/email-preflight', previewOnly, ...adminOnly, emailPreflight);
 router.post('/vendor/login', vendorLogin);

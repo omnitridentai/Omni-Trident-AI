@@ -29,6 +29,11 @@ import VendorProfile from './pages/vendor/VendorProfile';
 // Shared
 import NotificationsPage from './pages/NotificationsPage';
 import LoadingSpinner from './components/common/LoadingSpinner';
+import { homeForRole } from './utils/authRoutes';
+import PortalLayout from './layouts/PortalLayout';
+import FinanceAccount from './pages/admin/FinanceAccount';
+import Payments from './pages/finance/Payments';
+import PaymentDetail from './pages/finance/PaymentDetail';
 
 // ─── Protected Routes ─────────────────────────────────────────────────────────
 const ProtectedRoute = ({ children, role }) => {
@@ -44,7 +49,7 @@ const ProtectedRoute = ({ children, role }) => {
 
   if (!user) return <Navigate to="/login" replace />;
   if (role && user.role !== role) {
-    return <Navigate to={user.role === 'ADMIN' ? '/admin/dashboard' : '/vendor/dashboard'} replace />;
+    return <Navigate to={homeForRole(user.role)} replace />;
   }
 
   return children;
@@ -56,8 +61,8 @@ const AppRoutes = () => {
   return (
     <Routes>
       {/* Public */}
-      <Route path="/login" element={user ? <Navigate to={user.role === 'ADMIN' ? '/admin/dashboard' : '/vendor/dashboard'} replace /> : <LoginPage />} />
-      <Route path="/vendor/register" element={user ? <Navigate to="/vendor/dashboard" replace /> : <RegisterPage />} />
+      <Route path="/login" element={user ? <Navigate to={homeForRole(user.role)} replace /> : <LoginPage />} />
+      <Route path="/vendor/register" element={user ? <Navigate to={homeForRole(user.role)} replace /> : <RegisterPage />} />
 
       {/* Admin Routes */}
       <Route
@@ -73,6 +78,14 @@ const AppRoutes = () => {
         <Route path="vendors" element={<VendorManagement />} />
         <Route path="vendors/:id" element={<VendorDetail />} />
         <Route path="awards" element={<AwardsPage />} />
+        <Route path="notifications" element={<NotificationsPage />} />
+        <Route path="finance-user" element={<FinanceAccount />} />
+      </Route>
+
+      <Route path="/finance" element={<ProtectedRoute role="FINANCE"><PortalLayout role="FINANCE" /></ProtectedRoute>}>
+        <Route index element={<Navigate to="/finance/payments" replace />} />
+        <Route path="payments" element={<Payments />} />
+        <Route path="payments/:id" element={<PaymentDetail />} />
         <Route path="notifications" element={<NotificationsPage />} />
       </Route>
 

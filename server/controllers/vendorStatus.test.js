@@ -11,7 +11,7 @@ const emailService = require('../utils/emailService');
 const id = '507f1f77bcf86cd799439011';
 const adminId = '507f1f77bcf86cd799439012';
 const response = () => ({ statusCode: 200, status(code) { this.statusCode = code; return this; }, json(body) { this.body = body; return this; } });
-const request = (status, rejectionReason = '') => ({ params: { id }, body: { status, rejectionReason }, user: { _id: adminId, email: 'admin@example.com' } });
+const request = (status, rejectionReason = '') => ({ params: { id }, body: { status, rejectionReason, documentsReviewed: true }, user: { role: 'ADMIN', _id: adminId, email: 'admin@example.com' } });
 
 const fixture = () => VendorProfile.hydrate({
   _id: id, userId: adminId, companyName: 'Test Vendor', approvalStatus: 'PENDING', panNumber: '123456789',
@@ -69,7 +69,7 @@ test('rejection without a reason and invalid status cannot delete files', async 
   assert.equal(find.mock.callCount(), 0);
 });
 
-test('new payment registrations require explicit payment review before approval', async (t) => {
+test('admin cannot bypass finance verification with the old payment checkbox', async (t) => {
   const vendor = fixture();
   vendor.payment = { method: 'ESEWA', amount: 5000, status: 'PENDING', screenshot: { name: 'payment.png', size: 20 } };
   t.mock.method(VendorProfile, 'findById', async () => vendor);
@@ -77,6 +77,11 @@ test('new payment registrations require explicit payment review before approval'
   let res = response();
   await updateVendorStatus(request('APPROVED'), res);
   assert.equal(res.statusCode, 400); assert.equal(save.mock.callCount(), 0);
+  vendor.payment.status = 'VERIFIED'; vendor.payment.reviewedByRole = 'ADMIN'; vendor.payment.reviewedBy = adminId;
+  res = response();
+  await updateVendorStatus({ ...request('APPROVED'), body: { status: 'APPROVED', documentsReviewed: true, paymentReviewed: true } }, res);
+  assert.equal(res.statusCode, 400); assert.equal(save.mock.callCount(), 0);
+  vendor.payment.reviewedByRole = 'FINANCE';
   vendor.payment.screenshot.size = undefined;
   res = response();
   const req = request('APPROVED'); req.body.paymentReviewed = true;
@@ -84,7 +89,7 @@ test('new payment registrations require explicit payment review before approval'
   assert.equal(res.statusCode, 400); assert.equal(save.mock.callCount(), 0);
 });
 
-test('approval and decline save payment review with a decision email; original password is never emailed', async (t) => {
+test('admin decisions retain the independent finance review and queue decision emails', async (t) => {
   const session = {};
   t.mock.method(mongoose.connection, 'transaction', async (fn) => fn(session));
   t.mock.method(Notification, 'create', async () => ({}));
@@ -93,18 +98,33 @@ test('approval and decline save payment review with a decision email; original p
   const queue = t.mock.method(EmailJob, 'create', async (jobs, options) => { assert.equal(options.session, session); return jobs; });
   for (const status of ['APPROVED', 'REJECTED']) {
     const vendor = fixture(); vendor.email = 'vendor@example.com'; vendor.contactPerson = 'Test Vendor';
-    vendor.payment = { method: 'ESEWA', amount: 5000, status: 'PENDING', screenshot: { name: 'payment.png', size: 20 } };
+    vendor.payment = { method: 'ESEWA', amount: 5000, status: 'VERIFIED', reviewedBy: adminId, reviewedByRole: 'FINANCE', reviewerName: 'Finance User', remark: 'Matched hospital records', reviewedAt: new Date('2026-12-01'), screenshot: { name: 'payment.png', size: 20 } };
     t.mock.method(VendorProfile, 'findById', async () => vendor);
     t.mock.method(vendor, 'save', async (options) => { assert.equal(options.session, session); return vendor; });
     const req = request(status, 'Payment could not be confirmed'); req.body.paymentReviewed = true;
     const res = response();
     await updateVendorStatus(req, res);
     assert.equal(res.statusCode, 200);
-    assert.equal(vendor.payment.status, status === 'APPROVED' ? 'VERIFIED' : 'DECLINED');
+    assert.equal(vendor.payment.status, 'VERIFIED');
+    assert.equal(vendor.payment.reviewedByRole, 'FINANCE');
+    assert.equal(vendor.payment.remark, 'Matched hospital records');
+    assert.equal(vendor.payment.reviewedAt.toISOString(), '2026-12-01T00:00:00.000Z');
     assert.ok(vendor.payment.screenshot.size, 'payment evidence retained after rejection');
     const job = queue.mock.calls.at(-1).arguments[0][0];
     assert.equal(job.to, 'vendor@example.com');
     assert.match(job.text, status === 'APPROVED' ? /password you created during registration/ : /Payment could not be confirmed/);
     assert.ok(!job.text.includes('Admin@123'));
   }
+});
+
+test('finance verification cannot replace main admin confirmation of the company review', async (t) => {
+  const vendor = fixture();
+  vendor.payment = { method: 'ESEWA', amount: 5000, status: 'VERIFIED', reviewedBy: adminId, reviewedByRole: 'FINANCE', screenshot: { size: 20 } };
+  t.mock.method(VendorProfile, 'findById', async () => vendor);
+  const save = t.mock.method(vendor, 'save', async () => vendor);
+  const req = request('APPROVED'); req.body.documentsReviewed = false;
+  const res = response(); await updateVendorStatus(req, res);
+  assert.equal(res.statusCode, 400);
+  assert.match(res.body.message, /company information/);
+  assert.equal(save.mock.callCount(), 0);
 });

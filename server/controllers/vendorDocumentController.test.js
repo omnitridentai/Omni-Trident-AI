@@ -31,7 +31,7 @@ test('only admins and the owning vendor can retrieve stored certificates and rep
   await getVendorDocument({ params: { id, documentKey: 'panCertificate' }, user: { role: 'VENDOR', _id: id } }, denied);
   assert.equal(denied.code, 403);
   assert.equal(reads, 1, 'does not fetch binary contents for a different vendor');
-  for (const [role, userId, documentKey] of [['VENDOR', ownerId, 'companyRegistration'], ['ADMIN', id, 'companyRegistration'], ['VENDOR', ownerId, 'panCertificate'], ['ADMIN', id, 'audit-0'], ['ADMIN', id, 'payment-screenshot'], ['VENDOR', ownerId, 'payment-screenshot']]) {
+  for (const [role, userId, documentKey] of [['FINANCE', id, 'payment-screenshot'], ['VENDOR', ownerId, 'companyRegistration'], ['ADMIN', id, 'companyRegistration'], ['VENDOR', ownerId, 'panCertificate'], ['ADMIN', id, 'audit-0'], ['ADMIN', id, 'payment-screenshot'], ['VENDOR', ownerId, 'payment-screenshot']]) {
     const res = response();
     await getVendorDocument({ params: { id, documentKey }, user: { role, _id: userId } }, res);
     assert.equal(res.code, 200);

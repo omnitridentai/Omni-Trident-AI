@@ -7,6 +7,7 @@ import { EyeIcon, EyeSlashIcon } from '@heroicons/react/24/outline';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import { AuthPage } from '../../components/common/HospitalBrand';
 import logoImage from '../../../Img/logo.jpg';
+import { homeForRole } from '../../utils/authRoutes';
 
 const LoginPage = () => {
   const { adminLogin, vendorLogin } = useAuth();
@@ -25,9 +26,9 @@ const LoginPage = () => {
     setLoading(true);
     try {
       if (role === 'admin') {
-        await adminLogin(form.email, form.password);
-        toast.success('Welcome back, Admin!');
-        navigate('/admin/dashboard', { replace: true });
+        const user = await adminLogin(form.email, form.password);
+        toast.success(`Welcome back, ${user.name}!`);
+        navigate(homeForRole(user.role), { replace: true });
       } else {
         const user = await vendorLogin(form.email, form.password);
         toast.success(`Welcome, ${user.companyName || user.name}!`);
@@ -72,7 +73,7 @@ const LoginPage = () => {
                 role === 'admin' ? 'role-tab-active' : 'text-gray-500 hover:text-gray-700'
               }`}
             >
-              Admin Login
+              Admin / Finance
             </button>
           </div>
 
@@ -116,7 +117,7 @@ const LoginPage = () => {
             </div>
 
             <button type="submit" disabled={loading} className="btn-primary w-full mt-2">
-              {loading ? <LoadingSpinner size="sm" /> : `Sign In as ${role === 'admin' ? 'Admin' : 'Vendor'}`}
+              {loading ? <LoadingSpinner size="sm" /> : role === 'admin' ? 'Sign In as Admin / Finance' : 'Sign In as Vendor'}
             </button>
           </form>
 

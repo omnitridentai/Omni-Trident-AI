@@ -4,6 +4,7 @@ const { errorResponse } = require('../utils/apiResponse');
 
 const getVendorDocument = async (req, res) => {
   const { id, documentKey } = req.params;
+  if (req.user.role === 'FINANCE' && documentKey !== 'payment-screenshot') return errorResponse(res, 'Finance can access payment proof only.', 403);
   const certificate = ['companyRegistration', 'panCertificate', 'vatCertificate', 'eximCertificate'].includes(documentKey);
   const audit = /^audit-[0-2]$/.test(documentKey);
   const payment = documentKey === 'payment-screenshot';
@@ -12,7 +13,7 @@ const getVendorDocument = async (req, res) => {
     // Check ownership before fetching binary contents.
     const owner = await VendorProfile.findById(id).select('userId');
     if (!owner) return errorResponse(res, 'Vendor not found.', 404);
-    if (req.user.role !== 'ADMIN' && owner.userId.toString() !== req.user._id.toString()) return errorResponse(res, 'Access denied.', 403);
+    if (!['ADMIN', 'FINANCE'].includes(req.user.role) && owner.userId.toString() !== req.user._id.toString()) return errorResponse(res, 'Access denied.', 403);
     const path = certificate ? `documents.${documentKey}` : 'annualTurnover';
     const filePath = payment ? 'payment.screenshot' : certificate ? path : `${path}.auditReport`;
     const vendor = await VendorProfile.findById(id).select(`${filePath}.name ${filePath}.contentType +${filePath}.data`);

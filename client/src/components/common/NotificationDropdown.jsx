@@ -14,7 +14,7 @@ const NotificationDropdown = ({ role }) => {
   const ref = useRef(null);
   const navigate = useNavigate();
 
-  const basePath = role === "ADMIN" ? "/admin" : "/vendor";
+  const basePath = role === "FINANCE" ? "/finance" : role === "ADMIN" ? "/admin" : "/vendor";
 
   const fetchNotifications = async () => {
     try {

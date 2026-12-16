@@ -138,6 +138,10 @@ const vendorProfileSchema = new mongoose.Schema(
       submittedAt: Date,
       reviewedAt: Date,
       reviewedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+      reviewedByRole: { type: String, enum: ['ADMIN', 'FINANCE'] },
+      reviewerName: { type: String, default: '' },
+      reviewerEmail: { type: String, default: '' },
+      remark: { type: String, maxlength: 2000, default: '' },
     },
     approvalStatus: {
       type: String,

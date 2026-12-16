@@ -200,12 +200,36 @@ The vendor business details are test placeholders; update them before real procu
 ## 🔄 User Workflows
 
 ### Admin Workflow
-1. Login at `/login` → Admin tab
+1. Login at `/login` → Admin / Finance tab
 2. Go to **Tender Management** → Create Tender
 3. Fill tender details → Publish Tender
-4. Go to **Vendor Management** → Approve pending vendors
+4. Go to **Vendor Management** → Review company information and documents. Check the independent finance verification before approving pending vendors.
 5. After bidding deadline → View Bids for a tender
 6. Compare bids → Award to selected vendor
+
+### Finance Workflow
+
+The main admin manages the separate finance login under **Finance user**
+(`/admin/finance-user`). Create the account with a name, email and password;
+existing finance login details and account status can be updated there. An empty
+password on an existing account keeps the current password. The portal manages
+one finance account, separate from the existing main admin.
+
+Finance signs in using the **Admin / Finance** tab and opens **Payment reviews**
+(`/finance/payments`). The finance user can view payment proof (PDF or image),
+check **I have verified payment against hospital records**, and save an optional
+remark (up to 2,000 characters). An unchecked review can be saved as awaiting
+verification. The main admin sees the saved finance status, reviewer, review time
+and remark, and can refresh the record to see the latest review.
+
+Only finance can update payment verification. Only the main admin can review
+company documents and approve or decline registration. Registrations with payment
+proof require both finance verification and the main admin's company review
+confirmation before approval. Admin decisions preserve the independent finance
+record. Finance cannot access company documents, tender/bid management or vendor
+profile updates. Payment reviews lock after approval or rejection; suspended
+registrations can be reviewed before reactivation. Previously approved accounts
+remain approved; legacy admin payment checks are not labelled as finance checks.
 
 ### Vendor Workflow
 1. Register at `/vendor/register`

@@ -23,9 +23,9 @@ router.get('/vendor-stats', protect, authorize('VENDOR'), getVendorStats);
 router.get('/activity', ...adminOnly, getRecentActivity);
 
 // Tender CRUD
-router.get('/', protect, getTenders);
+router.get('/', protect, authorize('ADMIN', 'VENDOR'), getTenders);
 router.post('/', ...adminOnly, createTender);
-router.get('/:id', protect, getTenderById);
+router.get('/:id', protect, authorize('ADMIN', 'VENDOR'), getTenderById);
 router.put('/:id', ...adminOnly, updateTender);
 router.delete('/:id', ...adminOnly, deleteTender);
 
@@ -36,10 +36,10 @@ router.patch('/:id/cancel', ...adminOnly, cancelTender);
 
 // Bid routes (nested under tender)
 router.post('/:tenderId/bids', protect, authorize('VENDOR'), submitBid);
-router.get('/:tenderId/bids', protect, getBidsForTender);
+router.get('/:tenderId/bids', protect, authorize('ADMIN', 'VENDOR'), getBidsForTender);
 
 // Award routes (nested under tender)
 router.post('/:tenderId/award', ...adminOnly, awardTender);
-router.get('/:tenderId/award', protect, getAward);
+router.get('/:tenderId/award', protect, authorize('ADMIN', 'VENDOR'), getAward);
 
 module.exports = router;
