@@ -6,42 +6,53 @@ import FieldTable from "./FieldTable";
 
 const StoredDocument = ({ vendorId, documentKey, file }) => {
   const [url, setUrl] = useState("");
-  const [busy, setBusy] = useState(false);
-  useEffect(
-    () => () => {
-      if (url) URL.revokeObjectURL(url);
-    },
-    [url],
-  );
-  const preview = async () => {
-    setBusy(true);
-    try {
-      const res = await vendorAPI.getDocument(vendorId, documentKey);
-      setUrl(URL.createObjectURL(res.data));
-    } catch {
-      toast.error("Could not load document preview.");
-    } finally {
-      setBusy(false);
+  const [busy, setBusy] = useState(Boolean(file?.size));
+  const [failed, setFailed] = useState(false);
+  const [retry, setRetry] = useState(0);
+  useEffect(() => {
+    let active = true;
+    let previewUrl = "";
+    setUrl("");
+    setFailed(false);
+    setBusy(Boolean(file?.size));
+    if (file?.size) {
+      const loadPreview = async () => {
+        try {
+          const res = await vendorAPI.getDocument(vendorId, documentKey);
+          if (!active) return;
+          previewUrl = URL.createObjectURL(res.data);
+          setUrl(previewUrl);
+        } catch {
+          if (active) setFailed(true);
+        } finally {
+          if (active) setBusy(false);
+        }
+      };
+      loadPreview();
     }
-  };
+    return () => {
+      active = false;
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [vendorId, documentKey, file?.size, retry]);
   return (
     <div>
       <Download vendorId={vendorId} documentKey={documentKey} file={file} />
-      {file?.size && !url ? (
-        <button
-          type="button"
-          className="block mt-2 text-sm text-blue-700 underline"
-          disabled={busy}
-          onClick={preview}
-        >
-          {busy ? "Loading preview…" : "Show preview"}
-        </button>
-      ) : null}
+      {busy && <p role="status" className="mt-2 text-sm text-gray-500">Loading preview…</p>}
+      {failed && (
+        <p className="mt-2 text-sm text-gray-500">
+          Could not load document preview.{" "}
+          <button type="button" className="text-blue-700 underline" onClick={() => setRetry((value) => value + 1)}>
+            Retry preview
+          </button>
+        </p>
+      )}
       {url && (
         <DocumentPreview
           url={url}
           name={file.name}
           contentType={file.contentType}
+          inline
         />
       )}
     </div>
