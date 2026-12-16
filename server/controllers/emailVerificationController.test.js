@@ -32,7 +32,7 @@ test('OTP sends to normalized email and stores only a keyed digest, never return
   assert.equal(sent.to, 'vendor@example.com');
   assert.ok(sent.html.includes(`>${code}</p>`));
   assert.match(sent.html, /Verify your email address/);
-  assert.ok(Buffer.isBuffer(sent.attachments[0].content));
+  assert.equal(sent.attachments, undefined);
   assert.equal(stored.codeHash, crypto.createHmac('sha256', process.env.JWT_SECRET).update(`vendor@example.com:${code}`).digest('hex'));
   assert.ok(stored.expiresAt > new Date());
   assert.ok(!JSON.stringify(res.body).includes(code));
@@ -72,9 +72,9 @@ test('registration OTP reaches the shared SMTP service with the configured Zoho 
   assert.equal(sent.replyTo, 'procurement@hamsgroup.com.np');
   assert.equal(sent.to, 'vendor@example.com');
   assert.match(sent.subject, /verification code/);
-  assert.match(sent.html, /cid:hams-logo@hamsgroup\.com\.np/);
+  assert.match(sent.html, /https:\/\/tender\.hamsgroup\.com\.np\/email\/hams-logo\.jpg/);
   assert.match(sent.html, /#065d9d/);
-  assert.equal(sent.attachments[0].contentDisposition, 'inline');
+  assert.equal(sent.attachments, undefined);
 });
 
 test('resending inside cooldown does not send another message', async (t) => {

@@ -1,8 +1,4 @@
-const fs = require('node:fs');
-const path = require('node:path');
-
-const logo = fs.readFileSync(path.join(__dirname, '../assets/hams-logo.jpg'));
-const LOGO_CID = 'hams-logo@hamsgroup.com.np';
+const LOGO_URL = 'https://tender.hamsgroup.com.np/email/hams-logo.jpg';
 
 function verificationEmail(to, code) {
   if (typeof code !== 'string' || !/^\d{6}$/.test(code)) throw new Error('Invalid verification code.');
@@ -10,10 +6,6 @@ function verificationEmail(to, code) {
     to,
     subject: 'Your HAMS email verification code',
     text: `Your HAMS vendor registration verification code is ${code}.\n\nIt expires in 10 minutes. Do not share this code.\nIf you did not request this, you can ignore this email.\n\nHAMS Hospital Procurement\nprocurement@hamsgroup.com.np\nhttps://tender.hamsgroup.com.np`,
-    attachments: [{
-      filename: 'hams-logo.jpg', content: logo, contentType: 'image/jpeg',
-      contentDisposition: 'inline', cid: LOGO_CID,
-    }],
     html: `<!doctype html>
 <html lang="en">
 <head>
@@ -42,7 +34,7 @@ function verificationEmail(to, code) {
         <tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="88%" height="8" bgcolor="#065d9d" style="font-size:0;line-height:8px;">&nbsp;</td><td height="8" bgcolor="#ed1c24" style="font-size:0;line-height:8px;">&nbsp;</td></tr></table></td></tr>
         <tr><td class="content" style="padding:28px 32px;">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-            <tr><td width="96" valign="middle" style="padding-right:16px;"><img class="brand-logo" src="cid:${LOGO_CID}" alt="HAMS Hospital, since 1997" width="80" height="80" style="display:block;width:80px;height:80px;border:0;"></td>
+            <tr><td width="96" valign="middle" style="padding-right:16px;"><img class="brand-logo" src="${LOGO_URL}" alt="HAMS Hospital, since 1997" width="80" height="80" style="display:block;width:80px;height:80px;border:0;"></td>
             <td valign="middle" style="border-left:1px solid #b6cde0;padding-left:18px;"><div class="brand-name" style="font-size:27px;font-weight:bold;line-height:1.2;"><span style="color:#ed1c24;">HAMS</span> <span style="color:#065d9d;">HOSPITAL</span></div><div class="brand-tagline" style="font-size:14px;line-height:1.5;color:#15334b;padding-top:5px;">Evidence Based Medicine</div></td></tr>
           </table>
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;border-top:1px solid #cbdbe8;"><tr><td align="center" style="padding-top:20px;"><span style="display:inline-block;padding:10px 16px;border-radius:7px;background-color:#065d9d;color:#ffffff;font-size:12px;font-weight:bold;letter-spacing:1px;">PROCUREMENT &amp; TENDER PORTAL</span></td></tr></table>
