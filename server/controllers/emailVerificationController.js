@@ -3,6 +3,7 @@ const User = require('../models/User');
 const EmailVerification = require('../models/EmailVerification');
 const OtpRateLimit = require('../models/OtpRateLimit');
 const emailService = require('../utils/emailService');
+const { verificationEmail } = require('../utils/verificationEmail');
 const { successResponse, errorResponse } = require('../utils/apiResponse');
 
 const normalizeEmail = (email) => typeof email === 'string' ? email.trim().toLowerCase() : '';
@@ -41,7 +42,7 @@ const sendOtp = async (req, res) => {
       throw err;
     }
     try {
-      await emailService.sendEmail({ to: email, subject: 'Your HAMS email verification code', text: `Your HAMS vendor registration verification code is ${code}.\n\nIt expires in 10 minutes. Do not share this code.\nIf you did not request this, you can ignore this email.` });
+      await emailService.sendEmail(verificationEmail(email, code));
     } catch {
       await EmailVerification.deleteOne({ email, codeHash });
       return errorResponse(res, 'Could not send the verification email. Please try again or contact HAMS Hospital.', 503);

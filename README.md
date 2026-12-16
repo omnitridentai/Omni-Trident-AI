@@ -128,6 +128,11 @@ OTP verification, registration decisions, and tender emails all use the backend'
 configured sender, independently of the admin's login email. Legacy queued messages
 also use the current sender when delivered.
 
+Registration OTP messages include a responsive HAMS blue/red HTML template,
+the real verification code and 10-minute expiry, plus a plain-text alternative.
+The hospital logo is bundled in `server/assets/hams-logo.jpg` and embedded as an
+inline CID attachment; no external logo request or new environment variable is required.
+
 Each successful new bid also queues a private email to active admin accounts and
 any comma-separated `ADMIN_NOTIFICATION_EMAIL` recipients. Addresses are normalized
 and deduplicated. The email includes the company/vendor, tender reference, Nepal-time
