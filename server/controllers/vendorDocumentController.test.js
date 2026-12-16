@@ -11,6 +11,7 @@ test('certificate binary stays excluded in ordinary vendor queries', () => {
   const query = VendorProfile.findOne();
   query._applyPaths();
   const fields = query._fieldsForExec();
+  assert.equal(fields['documents.companyRegistration.data'], 0);
   assert.equal(fields['documents.panCertificate.data'], 0);
   assert.equal(fields['annualTurnover.auditReport.data'], 0);
   assert.equal(fields['payment.screenshot.data'], 0);
@@ -24,13 +25,13 @@ test('only admins and the owning vendor can retrieve stored certificates and rep
     if (fields === 'userId') return Promise.resolve({ userId: ownerId });
     const projected = fields.replace(/\+/g, '').split(' ');
     assert.ok(!projected.some((key) => projected.some((other) => other !== key && other.startsWith(`${key}.`))), 'no MongoDB parent/child projection collision');
-    return Promise.resolve({ documents: { panCertificate: { data: binary, name: 'pan.pdf', contentType: 'application/pdf' } }, annualTurnover: [{ auditReport: { data: binary, name: 'audit.pdf', contentType: 'application/pdf' } }], payment: { screenshot: { data: binary, name: 'payment.png', contentType: 'image/png' } } });
+    return Promise.resolve({ documents: { companyRegistration: { data: binary, name: 'registration.pdf', contentType: 'application/pdf' }, panCertificate: { data: binary, name: 'pan.pdf', contentType: 'application/pdf' } }, annualTurnover: [{ auditReport: { data: binary, name: 'audit.pdf', contentType: 'application/pdf' } }], payment: { screenshot: { data: binary, name: 'payment.png', contentType: 'image/png' } } });
   } }));
   const denied = response();
   await getVendorDocument({ params: { id, documentKey: 'panCertificate' }, user: { role: 'VENDOR', _id: id } }, denied);
   assert.equal(denied.code, 403);
   assert.equal(reads, 1, 'does not fetch binary contents for a different vendor');
-  for (const [role, userId, documentKey] of [['VENDOR', ownerId, 'panCertificate'], ['ADMIN', id, 'audit-0'], ['ADMIN', id, 'payment-screenshot'], ['VENDOR', ownerId, 'payment-screenshot']]) {
+  for (const [role, userId, documentKey] of [['VENDOR', ownerId, 'companyRegistration'], ['ADMIN', id, 'companyRegistration'], ['VENDOR', ownerId, 'panCertificate'], ['ADMIN', id, 'audit-0'], ['ADMIN', id, 'payment-screenshot'], ['VENDOR', ownerId, 'payment-screenshot']]) {
     const res = response();
     await getVendorDocument({ params: { id, documentKey }, user: { role, _id: userId } }, res);
     assert.equal(res.code, 200);

@@ -1,11 +1,11 @@
 const FILE_LIMIT = 500 * 1024;
 
-const parseDocument = (file, label) => {
+const parseDocument = (file, label, { allowImages = false } = {}) => {
   if (!file || typeof file.name !== 'string' || !file.name.trim() || file.name.length > 255 || typeof file.dataUrl !== 'string') {
     throw new Error(`${label}: upload a certificate or report.`);
   }
   const match = /^data:(application\/pdf|image\/jpeg|image\/png);base64,([A-Za-z0-9+/]+={0,2})$/.exec(file.dataUrl);
-  if (!match || match[2].length > Math.ceil(FILE_LIMIT / 3) * 4) throw new Error(`${label}: use a PDF, JPG or PNG file up to 500 KB.`);
+  if (!match || (!allowImages && match[1] !== 'application/pdf') || match[2].length > Math.ceil(FILE_LIMIT / 3) * 4) throw new Error(`${label}: use a ${allowImages ? 'PDF, JPG or PNG' : 'PDF'} file up to 500 KB.`);
   const data = Buffer.from(match[2], 'base64');
   if (!data.length || data.length > FILE_LIMIT || data.toString('base64') !== match[2]) throw new Error(`${label}: use a valid file up to 500 KB.`);
   const contentType = match[1];
@@ -19,7 +19,7 @@ const parseDocument = (file, label) => {
 const parseVendorCompany = (body) => {
   if (typeof body.panNumber !== 'string' || !/^\d{9}$/.test(body.panNumber)) throw new Error('PAN must contain exactly 9 digits.');
   if (typeof body.vatNumber !== 'string' || !/^\d{9}$/.test(body.vatNumber)) throw new Error('VAT number must contain exactly 9 digits.');
-  if (typeof body.eximCode !== 'string' || !/^\d{1,30}$/.test(body.eximCode)) throw new Error('Enter a numeric EXIM code (up to 30 digits).');
+  if (body.eximCode != null && body.eximCode !== '' && (typeof body.eximCode !== 'string' || !/^\d{1,30}$/.test(body.eximCode))) throw new Error('Enter a numeric EXIM code (up to 30 digits).');
   if (body.yearsInBusiness === '' || body.yearsInBusiness === undefined || !Number.isInteger(Number(body.yearsInBusiness)) || Number(body.yearsInBusiness) < 0) throw new Error('Enter a non-negative whole number of years in business.');
   if (!Array.isArray(body.annualTurnover) || body.annualTurnover.length !== 3) throw new Error('Enter turnover details for all three years.');
   const years = new Set();
@@ -34,12 +34,13 @@ const parseVendorCompany = (body) => {
     return { year: row.year, turnover: Number(row.turnover), taxAudit: row.taxAudit, auditReport: parseDocument(row.auditReport, `${label} audit report`) };
   });
   return {
-    panNumber: body.panNumber, vatNumber: body.vatNumber, eximCode: body.eximCode,
+    panNumber: body.panNumber, vatNumber: body.vatNumber, eximCode: body.eximCode || '',
     panVatNumber: body.panNumber,
     documents: {
+      companyRegistration: parseDocument(body.companyRegistration, 'Company registration certificate'),
       panCertificate: parseDocument(body.panCertificate, 'PAN certificate'),
       vatCertificate: parseDocument(body.vatCertificate, 'VAT certificate'),
-      eximCertificate: parseDocument(body.eximCertificate, 'EXIM certificate'),
+      eximCertificate: body.eximCertificate == null ? undefined : parseDocument(body.eximCertificate, 'EXIM certificate'),
     },
     annualTurnover,
   };

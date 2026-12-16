@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { FILE_LIMIT, FILE_TYPES } from '../../utils/companyDetails';
+import { FILE_LIMIT, FILE_TYPES, PAYMENT_FILE_TYPES } from '../../utils/companyDetails';
 import DocumentPreview from './DocumentPreview';
 
 const FISCAL_YEARS = Array.from({ length: 19 }, (_, index) => {
@@ -7,15 +7,15 @@ const FISCAL_YEARS = Array.from({ length: 19 }, (_, index) => {
   return `${start}/${String(start + 1).slice(-2)}`;
 });
 
-export const FileInput = ({ label, id, value, error, onChange, onError, onBusy, imagesOnly = false }) => {
+export const FileInput = ({ label, id, value, error, onChange, onError, onBusy, allowImages = false, required = true }) => {
   const [reading, setReading] = useState(false);
   const inputRef = useRef(null);
   const selectFile = async (event) => {
     const file = event.target.files[0];
     if (!file) return;
-    if (!(imagesOnly ? ['image/jpeg', 'image/png'] : FILE_TYPES).includes(file.type) || file.size > FILE_LIMIT || file.size === 0) {
+    if (!(allowImages ? PAYMENT_FILE_TYPES : FILE_TYPES).includes(file.type) || file.size > FILE_LIMIT || file.size === 0) {
       onChange(null);
-      onError(imagesOnly ? 'Choose a JPG or PNG screenshot up to 500 KB.' : 'Choose a PDF, JPG or PNG file up to 500 KB.');
+      onError(allowImages ? 'Choose a PDF, JPG or PNG payment proof up to 500 KB.' : 'Choose a PDF file up to 500 KB.');
       event.target.value = '';
       return;
     }
@@ -35,13 +35,13 @@ export const FileInput = ({ label, id, value, error, onChange, onError, onBusy, 
   };
   return (
     <div className="min-w-0">
-      <label htmlFor={id} className="form-label">{label}<span className="text-red-500 ml-0.5">*</span></label>
-      <input ref={inputRef} id={id} type="file" accept={imagesOnly ? '.jpg,.jpeg,.png' : '.pdf,.jpg,.jpeg,.png'} onChange={selectFile} disabled={reading}
+      <label htmlFor={id} className="form-label">{label}{required && <span className="text-red-500 ml-0.5">*</span>}</label>
+      <input ref={inputRef} id={id} type="file" accept={allowImages ? '.pdf,.jpg,.jpeg,.png' : '.pdf'} onChange={selectFile} disabled={reading}
         aria-invalid={Boolean(error)} aria-describedby={`${id}-size${error ? ` ${id}-error` : ''}`}
         className="block w-full min-w-0 text-xs text-gray-600 file:mr-2 file:rounded file:border-0 file:bg-blue-50 file:p-2 file:text-blue-700" />
-      <p id={`${id}-size`} className="text-xs text-gray-500 mt-1">Maximum file size: {FILE_LIMIT / 1024} KB.</p>
+      <p id={`${id}-size`} className="text-xs text-gray-500 mt-1">{allowImages ? 'PDF, JPG or PNG' : 'PDF only'}. Maximum file size: {FILE_LIMIT / 1024} KB.</p>
       {value && <div className="flex items-center gap-2 mt-1"><span className="text-xs text-gray-500 break-all">{value.name}</span><button type="button" className="text-xs text-red-600" onClick={() => { onChange(null); inputRef.current.value = ''; }}>Remove</button></div>}
-      {value && !imagesOnly && <DocumentPreview url={value.dataUrl} name={value.name} />}
+      {value && <DocumentPreview url={value.dataUrl} name={value.name} />}
       {reading && <p className="text-xs text-gray-500">Reading file…</p>}
       {error && <p id={`${id}-error`} className="form-error">{error}</p>}
     </div>
@@ -50,11 +50,14 @@ export const FileInput = ({ label, id, value, error, onChange, onError, onBusy, 
 
 export const CompanyCertificates = ({ form, errors, setForm, setErrors, onBusy }) => (
   <div className="sm:col-span-2 space-y-4">
-    <p className="text-xs text-gray-500">Certificates and reports: PDF, JPG or PNG, up to 500 KB per file.</p>
+    <p className="text-xs text-gray-500">Certificates and reports: PDF only, up to 500 KB per file.</p>
+    <FileInput id="companyRegistration" label="Upload Company Registration Certificate" value={form.companyRegistration} error={errors.companyRegistration} onBusy={onBusy}
+      onChange={(file) => setForm((f) => ({ ...f, companyRegistration: file }))}
+      onError={(error) => setErrors((v) => ({ ...v, companyRegistration: error }))} />
     {[
       ['panNumber', 'PAN Number', 'panCertificate', 'Upload PAN', true],
       ['vatNumber', 'VAT Number', 'vatCertificate', 'Upload VAT Certificate', true],
-      ['eximCode', 'EXIM Code', 'eximCertificate', 'Upload EXIM Certificate', true],
+      ['eximCode', 'EXIM Number (Optional)', 'eximCertificate', 'Upload EXIM Certificate (Optional)', false],
     ].map(([name, label, fileKey, fileLabel, required]) => (
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4" key={name}>
         <div>
@@ -64,7 +67,7 @@ export const CompanyCertificates = ({ form, errors, setForm, setErrors, onBusy }
             onChange={(e) => { setForm((f) => ({ ...f, [name]: e.target.value })); setErrors((v) => ({ ...v, [name]: '' })); }} />
           {errors[name] && <p className="form-error">{errors[name]}</p>}
         </div>
-        <FileInput id={fileKey} label={fileLabel} value={form[fileKey]} error={errors[fileKey]} onBusy={onBusy}
+        <FileInput id={fileKey} label={fileLabel} required={required} value={form[fileKey]} error={errors[fileKey]} onBusy={onBusy}
           onChange={(file) => setForm((f) => ({ ...f, [fileKey]: file }))}
           onError={(error) => setErrors((v) => ({ ...v, [fileKey]: error }))} />
       </div>

@@ -17,7 +17,7 @@ const png = { name: 'payment.png', dataUrl: 'data:image/png;base64,iVBORw0KGgoAA
 const body = () => ({
   firstName: 'Test', middleLastName: 'Vendor', email: 'Vendor@Example.com', password: 'TestPassword123!', phone: '9800000000', countryCode: '+977',
   companyName: 'Test Supplies', registrationNumber: 'REG123', panNumber: '123456789', vatNumber: '123456789', eximCode: '12345',
-  yearsInBusiness: '1', panCertificate: pdf, vatCertificate: pdf, eximCertificate: pdf,
+  yearsInBusiness: '1', companyRegistration: pdf, panCertificate: pdf, vatCertificate: pdf, eximCertificate: pdf,
   annualTurnover: ['2082/83', '2081/82', '2080/81'].map((year) => ({ year, turnover: '1', taxAudit: 'Yes', auditReport: pdf })),
   address: 'Test Road', city: 'Kathmandu', district: 'Kathmandu', province: 'Bagmati Province', businessType: 'Supplier', productCategories: ['PPE'],
   verificationToken: 'a'.repeat(64), paymentMethod: 'ESEWA', paymentScreenshot: png,
@@ -33,10 +33,10 @@ const setup = (t) => {
   return session;
 };
 
-test('unverified email, invalid payment method, missing or PDF proof cannot create an account', async (t) => {
+test('unverified email, invalid payment method, missing proof or non-PDF company documents cannot create an account', async (t) => {
   setup(t);
   const create = t.mock.method(User, 'create', async () => []);
-  for (const fields of [{ verificationToken: '' }, { paymentMethod: 'FREE' }, { paymentScreenshot: null }, { paymentScreenshot: pdf }, { productCategories: [] }, { password: 'short' }]) {
+  for (const fields of [{ verificationToken: '' }, { paymentMethod: 'FREE' }, { paymentScreenshot: null }, { companyRegistration: png }, { panCertificate: png }, { companyRegistration: null }, { productCategories: [] }, { password: 'short' }]) {
     const res = response();
     await vendorRegister({ body: { ...body(), ...fields } }, res);
     assert.equal(res.code, 400, JSON.stringify(fields));
@@ -58,20 +58,24 @@ test('expired, mismatched or already consumed verification cannot create an acco
   assert.equal(res.code, 400); assert.equal(create.mock.callCount(), 0);
 });
 
-test('registration saves pending payment and queues vendor/admin emails in the same transaction', async (t) => {
+for (const proof of [png, pdf]) test(`registration saves ${proof.name} payment proof and queues emails in the same transaction`, async (t) => {
   const session = setup(t);
   t.mock.method(Verification, 'findOneAndDelete', async () => ({ verifiedAt: new Date() }));
   t.mock.method(User, 'create', async (docs, options) => { assert.equal(options.session, session); assert.equal(docs[0].email, 'vendor@example.com'); return [{ ...docs[0], _id: 'user' }]; });
   t.mock.method(Vendor, 'create', async (docs, options) => {
     assert.equal(options.session, session);
     const profile = docs[0]; assert.equal(profile.approvalStatus, 'PENDING'); assert.equal(profile.payment.amount, 5000); assert.equal(profile.payment.status, 'PENDING');
-    assert.ok(Buffer.isBuffer(profile.payment.screenshot.data)); assert.equal(profile.payment.screenshot.contentType, 'image/png');
+    assert.ok(Buffer.isBuffer(profile.payment.screenshot.data)); assert.equal(profile.payment.screenshot.contentType, proof === pdf ? 'application/pdf' : 'image/png');
+    assert.ok(Buffer.isBuffer(profile.documents.companyRegistration.data));
+    assert.equal(profile.eximCode, '');
+    assert.equal(profile.documents.eximCertificate, undefined);
     return [{ ...profile, _id: 'profile' }];
   });
   const queue = t.mock.method(EmailJob, 'create', async (jobs, options) => { assert.equal(options.session, session); assert.equal(options.ordered, true, 'multiple email jobs must be written sequentially within a Mongo transaction'); return jobs; });
   const res = response();
-  await vendorRegister({ body: { ...body(), amount: 1 }, ip: '127.0.0.1' }, res);
+  await vendorRegister({ body: { ...body(), amount: 1, paymentScreenshot: proof, eximCode: '', eximCertificate: null }, ip: '127.0.0.1' }, res);
   assert.equal(res.code, 201);
+  assert.match(res.body.message, /Registration Application Submitted/);
   const jobs = queue.mock.calls[0].arguments[0];
   assert.ok(jobs.some((j) => j.to === 'vendor@example.com' && /wait/i.test(j.text)));
   assert.ok(jobs.some((j) => j.to === 'admin@example.com' && j.text.includes('/admin/vendors/profile')));

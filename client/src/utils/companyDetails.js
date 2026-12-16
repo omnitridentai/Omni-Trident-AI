@@ -1,14 +1,20 @@
 export const FILE_LIMIT = 500 * 1024;
-export const FILE_TYPES = ['application/pdf', 'image/jpeg', 'image/png'];
+export const FILE_TYPES = ['application/pdf'];
+export const PAYMENT_FILE_TYPES = [...FILE_TYPES, 'image/jpeg', 'image/png'];
+export const BUSINESS_TYPES = [
+  'Manufacturer', 'Authorized Distributor', 'Importer / Exporter',
+  'Wholesaler / Supplier', 'Retailer', 'Service Provider',
+  'Contractor', 'Consultancy', 'Other',
+];
 
 export const companyErrors = (form) => {
   const errors = {};
+  if (!form.companyRegistration) errors.companyRegistration = 'Upload the company registration certificate.';
   if (!/^\d{9}$/.test(form.panNumber)) errors.panNumber = 'PAN must contain exactly 9 digits.';
   if (!form.panCertificate) errors.panCertificate = 'Upload the PAN certificate.';
   if (!/^\d{9}$/.test(form.vatNumber)) errors.vatNumber = 'VAT number must contain exactly 9 digits.';
   if (!form.vatCertificate) errors.vatCertificate = 'Upload the VAT certificate.';
-  if (!/^[0-9]+$/.test(form.eximCode) || form.eximCode.length > 30) errors.eximCode = 'Enter a numeric EXIM code (up to 30 digits).';
-  if (!form.eximCertificate) errors.eximCertificate = 'Upload the EXIM certificate.';
+  if (form.eximCode && (!/^[0-9]+$/.test(form.eximCode) || form.eximCode.length > 30)) errors.eximCode = 'Enter a numeric EXIM code (up to 30 digits).';
   const years = new Set();
   form.annualTurnover.forEach((row, index) => {
     const key = `annualTurnover.${index}`;

@@ -30,8 +30,7 @@ export default function RegistrationPayment({ form, setForm, errors, setErrors, 
       <p className="text-sm text-gray-600 mt-3">Pay NPR 5,000 and save a screenshot of the successful transaction.</p>
     </section>}
     <div className="rounded-xl border border-dashed border-gray-300 p-4">
-      <FileInput id="payment-screenshot" label="Upload payment screenshot" imagesOnly value={form.paymentScreenshot} error={errors.paymentScreenshot} onBusy={onBusy} onChange={(file) => setForm((f) => ({ ...f, paymentScreenshot: file }))} onError={(error) => setErrors((e) => ({ ...e, paymentScreenshot: error }))} />
-      {form.paymentScreenshot && <img src={form.paymentScreenshot.dataUrl} alt="Your selected payment screenshot" className="mt-4 max-h-56 max-w-full rounded border border-gray-100 object-contain" />}
+      <FileInput id="payment-screenshot" label="Upload payment screenshot / proof" allowImages value={form.paymentScreenshot} error={errors.paymentScreenshot} onBusy={onBusy} onChange={(file) => setForm((f) => ({ ...f, paymentScreenshot: file }))} onError={(error) => setErrors((e) => ({ ...e, paymentScreenshot: error }))} />
     </div>
     <p className="rounded-lg bg-amber-50 p-4 text-sm text-amber-900">Your payment screenshot and company documents will be reviewed by HAMS. Submission does not automatically approve your account. We will email you the decision.</p>
   </div>;

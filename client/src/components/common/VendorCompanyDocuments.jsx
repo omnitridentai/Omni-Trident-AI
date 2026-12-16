@@ -107,6 +107,7 @@ const VendorCompanyDocuments = ({ vendor }) => {
         title="Company certificates"
         description="View or download the documents submitted at registration."
         rows={[
+          ["companyRegistration", "Company registration certificate"],
           ["panCertificate", "PAN certificate"],
           ["vatCertificate", "VAT certificate"],
           ["eximCertificate", "EXIM certificate"],

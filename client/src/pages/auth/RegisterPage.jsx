@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import { AuthPage } from '../../components/common/HospitalBrand';
 import { CompanyCertificates, TurnoverFields } from '../../components/common/CompanyRegistrationFields';
-import { companyErrors } from '../../utils/companyDetails';
+import { BUSINESS_TYPES, companyErrors } from '../../utils/companyDetails';
 import { CheckCircleIcon, EyeIcon, EyeSlashIcon } from '@heroicons/react/24/outline';
 import EmailVerification from '../../components/common/EmailVerification';
 import RegistrationPayment from '../../components/common/RegistrationPayment';
@@ -78,7 +78,7 @@ const RegisterPage = () => {
     firstName: '', middleLastName: '', email: '', phone: '', countryCode: '+977',
     alternatePhone: '', alternateCountryCode: '+977', password: '', confirmPassword: '',
     companyName: '', registrationNumber: '', panNumber: '', vatNumber: '', eximCode: '',
-    panCertificate: null, vatCertificate: null, eximCertificate: null,
+    companyRegistration: null, panCertificate: null, vatCertificate: null, eximCertificate: null,
     annualTurnover: Array.from({ length: 3 }, () => ({ year: '', turnover: '', taxAudit: '', auditReport: null })),
     address: '', city: '', district: '', province: '', website: '',
     businessType: '', yearsInBusiness: '',
@@ -163,7 +163,7 @@ const RegisterPage = () => {
       <AuthPage><main className="registration-success">
         <div className="bg-white rounded-2xl shadow-2xl p-10 max-w-md w-full text-center">
           <CheckCircleIcon className="h-16 w-16 text-emerald-500 mx-auto mb-4" />
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Registration Successful!</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">Registration Application Submitted</h2>
           <p className="text-gray-500 mb-6">
             Your registration and payment screenshot have been submitted. Please wait while HAMS reviews your payment and company documents. A confirmation email will be sent to <strong>{form.email}</strong>, followed by an approval or decline email. Once approved, log in with the password you created.
           </p>
@@ -331,10 +331,10 @@ const RegisterPage = () => {
                     onChange={handleChange}
                     error={errors.province}
                   />
-                  <FormInput 
-                    label="Business Type / Category" 
-                    name="businessType" 
-                    placeholder="Medical Equipment Distributor"
+                  <FormSelect
+                    label="Business Type"
+                    name="businessType"
+                    options={BUSINESS_TYPES}
                     value={form.businessType}
                     onChange={handleChange}
                     error={errors.businessType}

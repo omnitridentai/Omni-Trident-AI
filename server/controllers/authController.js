@@ -171,8 +171,7 @@ const vendorRegister = async (req, res) => {
       contact = parseVendorContact(req.body);
       products = parseVendorProducts(productCategories, req.body.otherProducts);
       company = parseVendorCompany(req.body);
-      paymentScreenshot = parseDocument(req.body.paymentScreenshot, 'Payment screenshot');
-      if (!['image/jpeg', 'image/png'].includes(paymentScreenshot.contentType)) throw new Error('Payment screenshot must be a JPG or PNG image up to 500 KB.');
+      paymentScreenshot = parseDocument(req.body.paymentScreenshot, 'Payment screenshot', { allowImages: true });
     } catch (err) {
       return errorResponse(res, err.message, 400);
     }
@@ -262,7 +261,7 @@ const vendorRegister = async (req, res) => {
 
     return successResponse(
       res,
-      'Registration successful. Your account is pending admin approval. You will be notified once approved.',
+      'Registration Application Submitted. Your account is pending admin approval. You will be notified once approved.',
       { userId: user._id },
       201
     );

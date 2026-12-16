@@ -4,7 +4,7 @@ const { errorResponse } = require('../utils/apiResponse');
 
 const getVendorDocument = async (req, res) => {
   const { id, documentKey } = req.params;
-  const certificate = ['panCertificate', 'vatCertificate', 'eximCertificate'].includes(documentKey);
+  const certificate = ['companyRegistration', 'panCertificate', 'vatCertificate', 'eximCertificate'].includes(documentKey);
   const audit = /^audit-[0-2]$/.test(documentKey);
   const payment = documentKey === 'payment-screenshot';
   if (!mongoose.isValidObjectId(id) || (!certificate && !audit && !payment)) return errorResponse(res, 'Document not found.', 404);
