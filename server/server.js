@@ -45,6 +45,7 @@ app.use(
 
       // Allow the production portal's custom domain.
       if (origin === 'https://tender.hamsgroup.com.np') return callback(null, true);
+      if (origin === 'https://omnitridentai.github.io') return callback(null, true);
       
       // Allow localhost for development
       if (origin.includes('localhost')) return callback(null, true);
