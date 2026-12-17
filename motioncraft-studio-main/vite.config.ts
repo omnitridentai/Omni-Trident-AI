@@ -8,11 +8,32 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { solutions, notes } from "./src/lib/company-content";
+
+const githubPages = process.env["GITHUB_PAGES"] === "true";
 
 export default defineConfig({
+  ...(githubPages ? { vite: { base: "/Omni-Trident-AI/" }, nitro: false } : {}),
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    ...(githubPages
+      ? {
+          prerender: {
+            enabled: true,
+            crawlLinks: false,
+            autoSubfolderIndex: true,
+            failOnError: true,
+            concurrency: 4,
+          },
+          pages: [
+            { path: "/" },
+            { path: "/contact" },
+            ...solutions.map(({ slug }) => ({ path: `/solutions/${slug}` })),
+            ...notes.map(({ slug }) => ({ path: `/perspectives/${slug}` })),
+          ],
+        }
+      : {}),
   },
 });

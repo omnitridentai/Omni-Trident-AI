@@ -1,3 +1,4 @@
+import { SiteAnchor, siteUrl } from "@/lib/site-url";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -61,12 +62,12 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           >
             Try again
           </button>
-          <a
+          <SiteAnchor
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
             Go home
-          </a>
+          </SiteAnchor>
         </div>
       </div>
     </div>
@@ -105,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap",
       },
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "icon", type: "image/png", href: siteUrl("/favicon.png") },
     ],
   }),
   shellComponent: RootShell,
@@ -121,9 +122,9 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body className="antialiased">
-        <a className="ota-skip-link" href="#main-content">
+        <SiteAnchor className="ota-skip-link" href="#main-content">
           Skip to content
-        </a>
+        </SiteAnchor>
         {children}
         <Scripts />
       </body>

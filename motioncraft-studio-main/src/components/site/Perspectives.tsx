@@ -1,3 +1,4 @@
+import { SiteAnchor } from "@/lib/site-url";
 import { ArrowUpRight, Layers, Circle, Boxes } from "lucide-react";
 import { notes } from "@/lib/company-content";
 import { cn } from "@/lib/utils";
@@ -20,7 +21,7 @@ export function Perspectives() {
           const Art = icons[i] || Layers;
           return (
             <Reveal key={note.slug} delay={i * 0.1}>
-              <a href={`/perspectives/${note.slug}`} className="ota-perspective-card group block">
+              <SiteAnchor href={`/perspectives/${note.slug}`} className="ota-perspective-card group block">
                 <div className={`ota-perspective-art ota-perspective-art-${i}`}>
                   <span className="eyebrow">0{i + 1}</span>
                   <Art
@@ -38,7 +39,7 @@ export function Perspectives() {
                   Read perspective
                   <ArrowUpRight className="size-4" />
                 </span>
-              </a>
+              </SiteAnchor>
             </Reveal>
           );
         })}

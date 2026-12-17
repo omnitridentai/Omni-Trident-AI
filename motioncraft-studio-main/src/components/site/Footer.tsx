@@ -1,3 +1,4 @@
+import { SiteAnchor } from "@/lib/site-url";
 import { cn } from "@/lib/utils";
 import { Emblem, Wordmark } from "./Emblem";
 import { Lines, SHELL } from "./ui";
@@ -27,12 +28,12 @@ export function Footer({ home = true }: { home?: boolean }) {
           <ul className="mt-5 space-y-3">
             {LINKS.map((l) => (
               <li key={l.href}>
-                <a
+                <SiteAnchor
                   href={`${home ? "" : "/"}${l.href}`}
                   className="text-sm text-cloud/80 transition-colors hover:text-gold"
                 >
                   {l.label}
-                </a>
+                </SiteAnchor>
               </li>
             ))}
           </ul>
@@ -45,30 +46,30 @@ export function Footer({ home = true }: { home?: boolean }) {
             Moving Life Forward.
           </p>
           <div className="mt-7 flex flex-col items-start gap-3 text-xs text-cloud/70">
-            <a href="mailto:omnitridentai@gmail.com" className="hover:text-gold">
+            <SiteAnchor href="mailto:omnitridentai@gmail.com" className="hover:text-gold">
               omnitridentai@gmail.com
-            </a>
-            <a href="tel:+9779861447517" className="hover:text-gold">
+            </SiteAnchor>
+            <SiteAnchor href="tel:+9779861447517" className="hover:text-gold">
               +977 9861 447 517
-            </a>
+            </SiteAnchor>
             <address className="not-italic">Dhumbarahi–04, Kathmandu, Nepal</address>
             <div className="mt-2 flex gap-5">
-              <a
+              <SiteAnchor
                 href="https://www.linkedin.com/company/omni-trident-ai-pvt-ltd"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-gold"
               >
                 LinkedIn ↗
-              </a>
-              <a
+              </SiteAnchor>
+              <SiteAnchor
                 href="https://www.instagram.com/omnitridentai"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-gold"
               >
                 Instagram ↗
-              </a>
+              </SiteAnchor>
             </div>
           </div>
         </div>
@@ -90,9 +91,9 @@ export function Footer({ home = true }: { home?: boolean }) {
         <span>© 2026 OmniTridentAi Private Limited</span>
         <div className="flex items-center gap-6">
           <span className="eyebrow text-[0.625rem]">Ideas to Impact</span>
-          <a href={home ? "#top" : "/#top"} className="text-cloud/70 hover:text-gold">
+          <SiteAnchor href={home ? "#top" : "/#top"} className="text-cloud/70 hover:text-gold">
             Back to top ↑
-          </a>
+          </SiteAnchor>
         </div>
       </div>
     </footer>

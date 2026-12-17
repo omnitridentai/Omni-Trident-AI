@@ -9,6 +9,7 @@ try {
   playwright = require("C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/playwright");
 }
 const base = process.env.TEST_URL || "http://127.0.0.1:3000";
+const homePath = new URL(base).pathname.replace(/\/$/, "") + "/";
 const browser = await playwright.chromium.launch({ channel: "msedge", headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const errors = [];
@@ -175,7 +176,7 @@ try {
       `Mobile detail fits ${route}`,
     );
     check(
-      (await page.locator('footer a[href="/#solutions"]').count()) === 1,
+      (await page.locator(`footer a[href="${homePath}#solutions"]`).count()) === 1,
       `Detail navigation returns home ${route}`,
     );
   }

@@ -1,5 +1,12 @@
 # MotionCraft Studio
 
+## GitHub Pages
+
+The public website is deployed to https://omnitridentai.github.io/Omni-Trident-AI/.
+Every push to `main` runs `.github/workflows/github-pages.yml`, installs this folder's dependencies, and runs `node scripts/build-pages.mjs`.
+That build prerenders all eight pages into `dist/client`, with repository-prefixed navigation and asset URLs. Only static files are published; no server or secrets are deployed.
+GitHub repository Settings → Pages must use **GitHub Actions** as its source. Deployment progress appears in the repository's Actions tab.
+
 This folder is now the main OmniTridentAi website. The parent folder's default dev/build/start commands delegate here. The previous Next.js implementation remains in the parent as a reference.
 
 ## Integrated changes

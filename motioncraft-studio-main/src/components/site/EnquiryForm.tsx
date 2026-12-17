@@ -1,3 +1,4 @@
+import { SiteAnchor } from "@/lib/site-url";
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowUpRight, Download } from "lucide-react";
 import { solutions, sectors } from "@/lib/company-content";
@@ -103,10 +104,10 @@ export function EnquiryForm() {
           <strong>Your enquiry is ready.</strong>
           <p>Review the draft in your email app and send it to our team.</p>
           <div>
-            <a href={draft.href}>
+            <SiteAnchor href={draft.href}>
               Open email draft
               <ArrowUpRight className="size-4" />
-            </a>
+            </SiteAnchor>
             <button type="button" onClick={download}>
               Save enquiry
               <Download className="size-4" />
@@ -119,8 +120,8 @@ export function EnquiryForm() {
         submit to a server.
       </p>
       <div className="ota-contact-direct">
-        <a href="mailto:omnitridentai@gmail.com">omnitridentai@gmail.com</a>
-        <a href="tel:+9779861447517">+977 9861 447 517</a>
+        <SiteAnchor href="mailto:omnitridentai@gmail.com">omnitridentai@gmail.com</SiteAnchor>
+        <SiteAnchor href="tel:+9779861447517">+977 9861 447 517</SiteAnchor>
         <p>Dhumbarahi–04, Kathmandu, Nepal</p>
       </div>
     </form>

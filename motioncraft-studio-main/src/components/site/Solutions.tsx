@@ -1,3 +1,4 @@
+import { SiteAnchor } from "@/lib/site-url";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Lines, Reveal, SectionLabel, SHELL } from "./ui";
@@ -46,7 +47,7 @@ export function Solutions() {
         {ITEMS.map((item, i) => (
           <li key={item.name}>
             <Reveal delay={i * 0.04}>
-              <a
+              <SiteAnchor
                 href="#contact"
                 className="group relative grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-5 overflow-hidden border-t border-rule py-7 last:border-b lg:grid-cols-12 lg:gap-x-10 lg:py-9"
               >
@@ -63,7 +64,7 @@ export function Solutions() {
                 <span className="relative mr-2 grid size-10 shrink-0 place-items-center justify-self-end rounded-full border border-navy/20 text-navy transition-all duration-500 group-hover:rotate-45 group-hover:border-gold group-hover:bg-gold group-hover:text-navy-deep lg:col-span-1 lg:mr-5 lg:size-12">
                   <ArrowUpRight className="size-4" />
                 </span>
-              </a>
+              </SiteAnchor>
             </Reveal>
           </li>
         ))}

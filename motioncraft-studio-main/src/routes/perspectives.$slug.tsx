@@ -1,3 +1,4 @@
+import { SiteAnchor } from "@/lib/site-url";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { notes } from "@/lib/company-content";
 import { DetailShell } from "@/components/site/DetailShell";
@@ -27,9 +28,9 @@ function Perspective() {
     <DetailShell>
       <header className={cn(SHELL, "py-14 lg:py-24")}>
         <nav className="ota-breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a>
+          <SiteAnchor href="/">Home</SiteAnchor>
           <span>/</span>
-          <a href="/#perspectives">Perspectives</a>
+          <SiteAnchor href="/#perspectives">Perspectives</SiteAnchor>
         </nav>
         <p className="eyebrow mt-14 text-grey">{note.category} / OmniTridentAi</p>
         <h1 className="mt-7 max-w-5xl text-[clamp(2.6rem,6vw,6rem)] leading-[1.03] font-bold tracking-[-0.055em] text-navy">

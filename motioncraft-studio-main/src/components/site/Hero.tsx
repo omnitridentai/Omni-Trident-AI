@@ -1,3 +1,4 @@
+import { SiteAnchor, siteUrl } from "@/lib/site-url";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef, type PointerEvent } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -39,7 +40,7 @@ export function Hero({ ready }: { ready: boolean }) {
       >
         <img
           className="ota-scene-dark"
-          src="/brand/sculpture-dark.webp"
+          src={siteUrl("/brand/sculpture-dark.webp")}
           width={1659}
           height={948}
           alt="OmniTridentAi cloud and gold circuit sculpture within a continuous navy architectural gallery"
@@ -95,10 +96,10 @@ export function Hero({ ready }: { ready: boolean }) {
               <CtaLink href="#solutions" tone="gold">
                 Explore Solutions
               </CtaLink>
-              <a href="#contact" className="inline-flex items-center gap-3 text-sm font-semibold">
+              <SiteAnchor href="#contact" className="inline-flex items-center gap-3 text-sm font-semibold">
                 Let’s build what’s next
                 <ArrowUpRight className="size-4" />
-              </a>
+              </SiteAnchor>
             </div>
             <p className="ota-hero-principles">
               Human-centered <i /> Production-minded <i /> HAMS-backed
@@ -125,12 +126,12 @@ export function Hero({ ready }: { ready: boolean }) {
               <p>{f.label}</p>
             </div>
           ))}
-          <a href="#positioning" className="eyebrow hidden items-center gap-3 lg:flex">
+          <SiteAnchor href="#positioning" className="eyebrow hidden items-center gap-3 lg:flex">
             Scroll
             <span className="grid size-9 place-items-center rounded-full border border-cloud/20">
               <ArrowDown className="size-3.5" />
             </span>
-          </a>
+          </SiteAnchor>
         </div>
       </motion.div>
     </section>

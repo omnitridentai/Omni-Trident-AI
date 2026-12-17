@@ -1,3 +1,4 @@
+import { SiteAnchor } from "@/lib/site-url";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
@@ -46,7 +47,7 @@ export function Nav({ show, home = true }: { show: boolean; home?: boolean }) {
       transition={{ duration: 1, ease: EASE, delay: 0.5 }}
     >
       <div className={cn(SHELL, "flex h-18 items-center justify-between gap-6")}>
-        <a
+        <SiteAnchor
           href={href("#top")}
           className="ota-nav-brand flex items-center gap-3 text-navy"
           aria-label="OmniTridentAi home"
@@ -58,17 +59,17 @@ export function Nav({ show, home = true }: { show: boolean; home?: boolean }) {
               Ideas to Impact
             </span>
           </span>
-        </a>
+        </SiteAnchor>
 
         <DesktopNavigation home={home} />
 
         <div className="flex items-center gap-2">
-          <a
+          <SiteAnchor
             href={href("#contact")}
             className="ota-nav-cta hidden h-10 items-center rounded-full bg-navy px-5 text-sm font-semibold text-cloud transition-colors duration-300 hover:bg-gold hover:text-navy-deep sm:inline-flex"
           >
             Book a consultation
-          </a>
+          </SiteAnchor>
           <button
             type="button"
             className="ota-mobile-trigger grid size-10 place-items-center rounded-full border border-rule text-navy lg:hidden"
@@ -97,14 +98,14 @@ export function Nav({ show, home = true }: { show: boolean; home?: boolean }) {
                 { href: "#perspectives", label: "Perspectives" },
                 { href: "#contact", label: "Book a consultation" },
               ].map((l) => (
-                <a
+                <SiteAnchor
                   key={l.href}
                   href={href(l.href)}
                   onClick={() => setOpen(false)}
                   className="border-b border-rule py-4 text-2xl font-semibold tracking-tight text-navy last:border-0"
                 >
                   {l.label}
-                </a>
+                </SiteAnchor>
               ))}
             </div>
           </motion.nav>

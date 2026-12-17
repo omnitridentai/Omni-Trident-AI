@@ -1,3 +1,4 @@
+import { SiteAnchor } from "@/lib/site-url";
 import { ArrowUpRight } from "lucide-react";
 import { solutions } from "@/lib/company-content";
 import { Reveal } from "./ui";
@@ -8,7 +9,7 @@ export function Capabilities() {
     <div className="ota-capability-links mt-14 grid gap-4 md:grid-cols-3">
       {solutions.map((s) => (
         <Reveal key={s.slug}>
-          <a
+          <SiteAnchor
             href={`/solutions/${s.slug}`}
             className="group flex h-full flex-col border border-rule bg-card p-7 transition-colors hover:border-gold"
           >
@@ -19,7 +20,7 @@ export function Capabilities() {
               Explore capability
               <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-1" />
             </span>
-          </a>
+          </SiteAnchor>
         </Reveal>
       ))}
     </div>

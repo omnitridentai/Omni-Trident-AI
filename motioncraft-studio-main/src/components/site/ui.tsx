@@ -1,3 +1,4 @@
+import { SiteAnchor } from "@/lib/site-url";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import type { PointerEvent, ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
@@ -97,7 +98,7 @@ export function CtaLink({
 }) {
   return (
     <Magnetic>
-      <a
+      <SiteAnchor
         href={href}
         className={cn(
           "group relative inline-flex h-14 items-center gap-4 overflow-hidden rounded-full pr-2 pl-7 text-[0.95rem] font-semibold focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-hidden",
@@ -126,7 +127,7 @@ export function CtaLink({
         >
           <ArrowUpRight className="size-4" />
         </span>
-      </a>
+      </SiteAnchor>
     </Magnetic>
   );
 }

@@ -1,3 +1,4 @@
+import { SiteAnchor } from "@/lib/site-url";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { solutions } from "@/lib/company-content";
 import { DetailShell } from "@/components/site/DetailShell";
@@ -28,9 +29,9 @@ function SolutionDetail() {
     <DetailShell>
       <header className={cn(SHELL, "py-14 lg:py-24")}>
         <nav className="ota-breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a>
+          <SiteAnchor href="/">Home</SiteAnchor>
           <span>/</span>
-          <a href="/#solutions">Solutions</a>
+          <SiteAnchor href="/#solutions">Solutions</SiteAnchor>
           <span>/</span>
           <span>{s.title}</span>
         </nav>

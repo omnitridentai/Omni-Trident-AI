@@ -1,3 +1,4 @@
+import { SiteAnchor } from "@/lib/site-url";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Layers, Newspaper } from "lucide-react";
 import { solutions, sectors, notes } from "@/lib/company-content";
@@ -125,18 +126,18 @@ export function DesktopNavigation({ home }: { home: boolean }) {
       }}
     >
       <nav className="ota-desktop-links" aria-label="Main">
-        <a
+        <SiteAnchor
           className="ota-nav-link"
           href={anchor("architecture")}
           onMouseEnter={() => setActive(null)}
         >
           Architecture
-        </a>
+        </SiteAnchor>
         {trigger("Solutions")}
         {trigger("Sectors")}
-        <a className="ota-nav-link" href={anchor("approach")} onMouseEnter={() => setActive(null)}>
+        <SiteAnchor className="ota-nav-link" href={anchor("approach")} onMouseEnter={() => setActive(null)}>
           Approach
-        </a>
+        </SiteAnchor>
         {trigger("Perspectives")}
       </nav>
       {group && (
@@ -146,7 +147,7 @@ export function DesktopNavigation({ home }: { home: boolean }) {
             <h2>{group.title}</h2>
             <div className="ota-dropdown-links">
               {group.items.map((item, i) => (
-                <a key={item.href} href={item.href} onClick={() => setActive(null)}>
+                <SiteAnchor key={item.href} href={item.href} onClick={() => setActive(null)}>
                   <span className="ota-dropdown-icon">
                     {active === "Perspectives" ? (
                       <Newspaper className="size-5" />
@@ -160,7 +161,7 @@ export function DesktopNavigation({ home }: { home: boolean }) {
                   </span>
                   <ArrowRight className="size-4" />
                   <span className="sr-only">Destination {i + 1}</span>
-                </a>
+                </SiteAnchor>
               ))}
             </div>
           </div>
@@ -172,10 +173,10 @@ export function DesktopNavigation({ home }: { home: boolean }) {
               Impact.
             </h3>
             <p>Intelligence engineered for measurable human progress.</p>
-            <a href={group.all} onClick={() => setActive(null)}>
+            <SiteAnchor href={group.all} onClick={() => setActive(null)}>
               Explore {group.name.toLowerCase()}
               <ArrowRight className="size-4" />
-            </a>
+            </SiteAnchor>
           </aside>
         </div>
       )}
