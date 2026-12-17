@@ -5,20 +5,20 @@ import { Reveal, SectionLabel, SHELL } from "./ui";
 import { EASE } from "./motion";
 
 const TEXT =
-  "Enterprise AI is stuck between two extremes: vendors who speak in opaque jargon, and outsourcing shops that rebrand routine maintenance as intelligence. We build in the space between — deep algorithmic intelligence, delivered with disciplined enterprise execution.";
+  "We turn complex ideas into practical AI and enterprise technology that helps people work smarter and businesses move forward.";
 
 const STATEMENTS = [
   {
     title: "Vision",
-    body: "To become South Asia's most trusted applied AI and enterprise technology partner — building intelligent systems that elevate human capability, institutional resilience and everyday life.",
+    body: "To be South Asia's trusted AI partner, advancing people and businesses.",
   },
   {
     title: "Mission",
-    body: "To engineer, deploy and scale practical AI and cloud platforms that convert bold ideas into measurable outcomes — combining rigorous data science, domain mastery and ethical governance.",
+    body: "Build practical AI and cloud platforms that turn ideas into outcomes.",
   },
   {
     title: "Promise",
-    body: "Every intelligence system we build moves an idea from theoretical potential to verifiable real-world impact — leaving organizations faster, sharper and measurably further forward.",
+    body: "Clear thinking. Reliable execution. Technology that makes a measurable difference.",
   },
 ];
 
