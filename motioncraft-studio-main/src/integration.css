@@ -1,0 +1,931 @@
+/* Additions are scoped so the supplied Lovable sections keep their design. */
+.ota-skip-link {
+  position: fixed;
+  top: -100px;
+  left: 20px;
+  z-index: 110;
+  background: var(--navy);
+  color: var(--cloud);
+  padding: 14px 20px;
+  font-size: 14px;
+}
+.ota-skip-link:focus {
+  top: 15px;
+}
+@font-face {
+  font-family: Inter;
+  src: url("/brand/inter-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+.ota-blue-hero {
+  color: var(--cloud);
+  background: var(--navy);
+  min-height: 900px;
+  display: flex;
+  flex-direction: column;
+  --light-x: 72%;
+  --light-y: 40%;
+}
+.ota-hero-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+}
+.ota-hero-scene img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-width: none;
+}
+.ota-scene-light {
+  display: none;
+}
+.ota-hero-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(90deg, color-mix(in oklch, var(--navy) 30%, transparent), transparent 65%),
+    linear-gradient(
+      0deg,
+      var(--navy-deep),
+      transparent 23%,
+      transparent 90%,
+      color-mix(in oklch, var(--navy) 15%, transparent)
+    );
+}
+.ota-hero-pointer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    ellipse 500px 500px at var(--light-x) var(--light-y),
+    color-mix(in oklch, var(--gold) 4%, transparent),
+    transparent
+  );
+}
+.ota-hero-body {
+  position: relative;
+  flex: 1;
+  padding-top: 165px;
+  padding-bottom: 85px;
+  min-height: 780px;
+}
+.ota-hero-copy {
+  max-width: 650px;
+}
+.ota-hero-announcement {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid color-mix(in oklch, var(--cloud) 20%, transparent);
+  border-radius: 30px;
+  padding: 8px 12px;
+  font-size: 10px;
+  line-height: 1.5;
+  backdrop-filter: blur(8px);
+  background: color-mix(in oklch, var(--cloud) 3%, transparent);
+  margin-bottom: 34px;
+}
+.ota-hero-announcement > span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.ota-hero-endorsement {
+  font-size: 9px;
+  color: color-mix(in oklch, var(--cloud) 74%, transparent);
+  margin-bottom: 26px;
+}
+.ota-hero-title {
+  font-size: clamp(100px, 10.3vw, 160px);
+  font-weight: 700;
+  line-height: 0.93;
+  letter-spacing: -0.07em;
+}
+.ota-hero-description {
+  font-size: 20px;
+  line-height: 1.6;
+  letter-spacing: -0.015em;
+  color: color-mix(in oklch, var(--cloud) 80%, transparent);
+  margin-top: 31px;
+}
+.ota-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-top: 29px;
+}
+.ota-hero-actions .group {
+  font-size: 13px;
+  height: 50px;
+  padding-left: 24px;
+}
+.ota-hero-actions .group > span:last-child {
+  width: 34px;
+  height: 34px;
+}
+.ota-hero-principles {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 6px;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in oklch, var(--cloud) 60%, transparent);
+  margin-top: 28px;
+}
+.ota-hero-principles > i {
+  width: 2px;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+.ota-object-note {
+  position: absolute;
+  right: 40px;
+  bottom: 57px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 7px;
+  line-height: 1.6;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in oklch, var(--cloud) 70%, transparent);
+}
+.ota-object-note > span {
+  width: 35px;
+  height: 1px;
+  background: var(--gold);
+}
+.ota-hero-facts {
+  position: relative;
+  border-top: 1px solid color-mix(in oklch, var(--cloud) 13%, transparent);
+  background: color-mix(in oklch, var(--navy-deep) 20%, transparent);
+  backdrop-filter: blur(8px);
+}
+.ota-hero-fact {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 27px;
+}
+.ota-hero-fact > span {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.ota-hero-fact > p {
+  font-size: 11px;
+  line-height: 1.5;
+  color: color-mix(in oklch, var(--cloud) 65%, transparent);
+  max-width: 220px;
+}
+.ota-blue-hero a:focus-visible,
+.ota-site-nav a:focus-visible,
+.ota-site-nav button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+html[data-hero-theme="light"] .ota-blue-hero {
+  background: var(--cloud);
+  color: var(--navy);
+}
+html[data-hero-theme="light"] .ota-scene-dark {
+  display: none;
+}
+html[data-hero-theme="light"] .ota-scene-light {
+  display: block;
+  width: 75%;
+  left: 25%;
+}
+html[data-hero-theme="light"] .ota-hero-atmosphere {
+  background:
+    linear-gradient(
+      90deg,
+      var(--cloud) 0%,
+      var(--cloud) 25%,
+      color-mix(in oklch, var(--cloud) 85%, transparent) 40%,
+      transparent 75%
+    ),
+    linear-gradient(0deg, var(--cloud), transparent 20%);
+}
+html[data-hero-theme="light"] .ota-hero-endorsement,
+html[data-hero-theme="light"] .ota-hero-description,
+html[data-hero-theme="light"] .ota-hero-principles,
+html[data-hero-theme="light"] .ota-hero-fact > p {
+  color: var(--grey);
+}
+html[data-hero-theme="light"] .ota-hero-announcement,
+html[data-hero-theme="light"] .ota-hero-facts {
+  border-color: var(--rule);
+}
+html[data-hero-theme="light"] .ota-hero-facts {
+  background: color-mix(in oklch, var(--cloud) 85%, transparent);
+}
+html[data-hero-theme="light"] .ota-object-note {
+  color: var(--grey);
+}
+.ota-nav-on-hero .ota-nav-brand,
+.ota-nav-on-hero .ota-nav-link,
+.ota-nav-on-hero .ota-theme-toggle,
+.ota-nav-on-hero .ota-mobile-trigger {
+  color: var(--cloud);
+}
+.ota-nav-on-hero .ota-nav-brand .text-grey {
+  color: color-mix(in oklch, var(--cloud) 60%, transparent);
+}
+.ota-nav-on-hero .ota-nav-cta {
+  background: var(--gold);
+  color: var(--navy-deep);
+}
+.ota-theme-toggle {
+  width: 35px;
+  height: 35px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--navy);
+  cursor: pointer;
+  background: transparent;
+  transition:
+    background 0.2s,
+    rotate 0.4s;
+}
+.ota-theme-toggle:hover {
+  rotate: 18deg;
+  background: color-mix(in oklch, var(--gold) 10%, transparent);
+}
+.ota-nav-on-hero .ota-theme-toggle,
+.ota-nav-on-hero .ota-mobile-trigger {
+  border-color: color-mix(in oklch, var(--cloud) 20%, transparent);
+}
+html[data-hero-theme="light"] .ota-nav-on-hero .ota-nav-brand,
+html[data-hero-theme="light"] .ota-nav-on-hero .ota-nav-link,
+html[data-hero-theme="light"] .ota-nav-on-hero .ota-theme-toggle,
+html[data-hero-theme="light"] .ota-nav-on-hero .ota-mobile-trigger {
+  color: var(--navy);
+}
+html[data-hero-theme="light"] .ota-nav-on-hero .ota-theme-toggle,
+html[data-hero-theme="light"] .ota-nav-on-hero .ota-mobile-trigger {
+  border-color: var(--rule);
+}
+.ota-desktop-navigation {
+  display: none;
+}
+.ota-desktop-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.ota-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--slate);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ota-nav-link > svg {
+  transition: rotate 0.2s;
+  opacity: 0.6;
+}
+.ota-nav-link[aria-expanded="true"] > svg {
+  rotate: 180deg;
+}
+.ota-nav-link:hover {
+  color: var(--gold);
+}
+.ota-dropdown {
+  position: absolute;
+  top: 65px;
+  left: 50%;
+  translate: -50% 0;
+  width: min(840px, calc(100vw - 48px));
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  background: var(--cloud);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  color: var(--navy);
+  box-shadow: 0 25px 70px color-mix(in oklch, var(--navy-deep) 30%, transparent);
+  animation: ota-menu-in 0.25s ease-out;
+}
+.ota-dropdown-main {
+  padding: 28px;
+}
+.ota-dropdown-main > .eyebrow {
+  font-size: 8px;
+}
+.ota-dropdown h2 {
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  margin-top: 10px;
+}
+.ota-dropdown-links {
+  display: grid;
+  gap: 4px;
+  margin-top: 23px;
+}
+.ota-dropdown-links > a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 9px;
+  border-radius: 5px;
+  transition: background 0.2s;
+}
+.ota-dropdown-links > a:hover {
+  background: var(--secondary);
+}
+.ota-dropdown-icon {
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.ota-dropdown-links > a > span:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ota-dropdown-links strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.ota-dropdown-links small {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--grey);
+  max-width: 310px;
+}
+.ota-dropdown-links > a > svg {
+  margin-left: auto;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.ota-dropdown-links > a:hover > svg {
+  opacity: 1;
+}
+.ota-dropdown aside {
+  padding: 32px 25px;
+  background: var(--navy);
+  color: var(--cloud);
+  border-radius: 0 9px 9px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.ota-dropdown aside > .eyebrow {
+  font-size: 8px;
+}
+.ota-dropdown aside h3 {
+  font-size: 50px;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  font-weight: 700;
+  margin-top: 30px;
+}
+.ota-dropdown aside > p:not(.eyebrow) {
+  font-size: 12px;
+  line-height: 1.8;
+  color: color-mix(in oklch, var(--cloud) 70%, transparent);
+  margin-top: 20px;
+}
+.ota-dropdown aside > a {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 28px;
+}
+.ota-dropdown aside > a > svg {
+  flex-shrink: 0;
+}
+@keyframes ota-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) rotateX(-4deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ota-enquiry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  color: var(--cloud);
+}
+.ota-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.ota-enquiry-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.ota-enquiry-form input,
+.ota-enquiry-form select,
+.ota-enquiry-form textarea {
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid color-mix(in oklch, var(--cloud) 25%, transparent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--cloud);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.7;
+  outline-offset: 5px;
+}
+.ota-enquiry-form input::placeholder,
+.ota-enquiry-form textarea::placeholder {
+  color: color-mix(in oklch, var(--cloud) 45%, transparent);
+}
+.ota-enquiry-form option {
+  background: var(--navy);
+  color: var(--cloud);
+}
+.ota-enquiry-form textarea {
+  resize: vertical;
+  min-height: 105px;
+}
+.ota-enquiry-form input:focus-visible,
+.ota-enquiry-form textarea:focus-visible,
+.ota-enquiry-form select:focus-visible {
+  outline: 1px solid var(--gold);
+}
+.ota-form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+}
+.ota-form-actions > p {
+  font-size: 10px;
+  line-height: 1.8;
+  color: color-mix(in oklch, var(--cloud) 60%, transparent);
+  max-width: 220px;
+}
+.ota-form-actions > button,
+.ota-form-draft a {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  white-space: nowrap;
+  border-radius: 30px;
+  background: var(--gold);
+  color: var(--navy-deep);
+  padding: 14px 21px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ota-form-privacy {
+  font-size: 9px;
+  line-height: 1.8;
+  color: color-mix(in oklch, var(--cloud) 50%, transparent);
+}
+.ota-form-draft {
+  border: 1px solid color-mix(in oklch, var(--gold) 50%, transparent);
+  padding: 22px;
+  background: color-mix(in oklch, var(--cloud) 4%, transparent);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.ota-form-draft > p {
+  font-size: 11px;
+  color: color-mix(in oklch, var(--cloud) 70%, transparent);
+  margin-top: 8px;
+}
+.ota-form-draft > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 17px;
+  align-items: center;
+}
+.ota-form-draft button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.ota-contact-direct {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+  border-top: 1px solid color-mix(in oklch, var(--cloud) 15%, transparent);
+  padding-top: 24px;
+}
+.ota-contact-direct > a {
+  font-size: 13px;
+}
+.ota-contact-direct > a:hover {
+  color: var(--gold);
+}
+.ota-contact-direct > p {
+  font-size: 11px;
+  color: color-mix(in oklch, var(--cloud) 60%, transparent);
+}
+.ota-enquiry-form a:focus-visible,
+.ota-enquiry-form button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+.ota-perspective-art {
+  position: relative;
+  height: 230px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--navy);
+}
+.ota-perspective-art > .eyebrow {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  font-size: 9px;
+  color: var(--grey);
+}
+.ota-perspective-art-1 {
+  background: var(--navy);
+  color: var(--gold);
+}
+.ota-perspective-art-2 {
+  background: color-mix(in oklch, var(--gold) 9%, var(--cloud));
+  color: var(--navy);
+}
+.ota-perspective-card h3 {
+  min-height: 112px;
+}
+.ota-detail-page {
+  padding-top: 72px;
+}
+.ota-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--grey);
+}
+.ota-breadcrumb a:hover {
+  color: var(--navy);
+  text-decoration: underline;
+}
+.ota-detail-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 75px;
+  padding-block: 90px;
+  border-top: 1px solid var(--rule);
+}
+.ota-detail-row h2 {
+  font-size: clamp(32px, 4.3vw, 62px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+.ota-detail-row p {
+  font-size: 15px;
+  color: color-mix(in oklch, var(--slate) 75%, transparent);
+  line-height: 1.9;
+  margin-top: 26px;
+  max-width: 700px;
+}
+.ota-article-body {
+  max-width: 800px;
+  margin: auto;
+  padding: 30px 24px 100px;
+}
+.ota-article-body p {
+  font-size: 17px;
+  line-height: 1.95;
+  color: color-mix(in oklch, var(--slate) 80%, transparent);
+  margin-top: 30px;
+}
+.ota-article-body > div:first-child p {
+  font-size: 22px;
+  color: var(--navy);
+}
+@media (min-width: 1024px) {
+  .ota-desktop-navigation {
+    display: block;
+  }
+}
+@media (max-width: 1200px) {
+  .ota-desktop-links {
+    gap: 16px;
+  }
+  .ota-nav-link {
+    font-size: 12px;
+  }
+  .ota-nav-cta {
+    font-size: 11px;
+    padding-inline: 16px;
+  }
+  .ota-hero-body {
+    padding-top: 150px;
+    min-height: 750px;
+  }
+  .ota-hero-title {
+    font-size: 125px;
+  }
+  .ota-hero-description {
+    font-size: 18px;
+  }
+  .ota-blue-hero {
+    min-height: 850px;
+  }
+  .ota-hero-scene .ota-scene-dark {
+    object-position: 58% center;
+  }
+  .ota-object-note {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .ota-hero-body {
+    padding-top: 150px;
+    min-height: 740px;
+  }
+  .ota-hero-title {
+    font-size: 110px;
+  }
+  .ota-hero-copy {
+    max-width: 510px;
+  }
+  .ota-hero-description {
+    font-size: 17px;
+  }
+  .ota-hero-actions {
+    gap: 23px;
+  }
+  .ota-hero-actions > a {
+    font-size: 11px;
+  }
+  .ota-hero-atmosphere {
+    background:
+      linear-gradient(90deg, color-mix(in oklch, var(--navy) 50%, transparent), transparent 90%),
+      linear-gradient(0deg, var(--navy-deep), transparent 30%);
+  }
+  .ota-hero-scene .ota-scene-dark {
+    object-position: 63% center;
+  }
+  .ota-hero-fact > p {
+    font-size: 10px;
+  }
+  .ota-hero-fact > span {
+    font-size: 26px;
+  }
+  .ota-hero-fact {
+    gap: 11px;
+  }
+  .ota-hero-actions .group {
+    font-size: 12px;
+  }
+  .ota-site-nav .ota-nav-cta {
+    font-size: 12px;
+  }
+  .ota-detail-row {
+    gap: 40px;
+  }
+  .ota-perspective-card h3 {
+    min-height: 130px;
+  }
+}
+@media (max-width: 639px) {
+  .ota-blue-hero {
+    min-height: 1070px;
+  }
+  .ota-hero-body {
+    min-height: 910px;
+    flex: none;
+    padding-top: 122px;
+    padding-bottom: 390px;
+  }
+  .ota-hero-copy {
+    max-width: none;
+  }
+  .ota-hero-title {
+    font-size: clamp(82px, 22vw, 115px);
+    line-height: 0.94;
+    letter-spacing: -0.065em;
+  }
+  .ota-hero-announcement {
+    font-size: 8px;
+    padding: 7px 10px;
+    margin-bottom: 27px;
+    gap: 8px;
+  }
+  .ota-hero-endorsement {
+    font-size: 7px;
+    margin-bottom: 23px;
+  }
+  .ota-hero-description {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-top: 25px;
+  }
+  .ota-hero-actions {
+    margin-top: 24px;
+    gap: 17px;
+  }
+  .ota-hero-actions .group {
+    height: 46px;
+    font-size: 10px;
+    padding-left: 17px;
+    padding-right: 5px;
+    gap: 12px;
+  }
+  .ota-hero-actions .group > span:last-child {
+    width: 32px;
+    height: 32px;
+  }
+  .ota-hero-actions > a {
+    font-size: 10px;
+    gap: 7px;
+  }
+  .ota-hero-principles {
+    font-size: 5px;
+    gap: 9px;
+    letter-spacing: 0.07em;
+    margin-top: 23px;
+  }
+  .ota-hero-scene img.ota-scene-dark {
+    width: min(190vw, 900px);
+    height: auto;
+    aspect-ratio: 1659/948;
+    inset: auto auto 145px 50%;
+    translate: -73% 0;
+    object-fit: contain;
+    mask-image: linear-gradient(transparent, #000 20%, #000 85%, transparent);
+  }
+  .ota-hero-atmosphere {
+    background: linear-gradient(
+      var(--navy) 0%,
+      var(--navy) 43%,
+      color-mix(in oklch, var(--navy) 10%, transparent) 65%,
+      transparent 80%,
+      var(--navy-deep) 100%
+    );
+  }
+  .ota-hero-facts {
+    margin-top: auto;
+    backdrop-filter: none;
+    background: var(--navy-deep);
+  }
+  .ota-hero-facts > .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .ota-hero-fact {
+    display: block;
+    padding-block: 22px;
+  }
+  .ota-hero-fact > span {
+    font-size: 25px;
+  }
+  .ota-hero-fact > p {
+    font-size: 8px;
+    line-height: 1.6;
+    margin-top: 10px;
+  }
+  .ota-hero-scene img.ota-scene-light {
+    height: 45%;
+    width: 125%;
+    inset: auto auto 140px -15%;
+    mask-image: linear-gradient(transparent, #000 20%, #000 85%, transparent);
+  }
+  html[data-hero-theme="light"] .ota-hero-atmosphere {
+    background: linear-gradient(
+      var(--cloud) 0%,
+      var(--cloud) 43%,
+      transparent 75%,
+      var(--cloud) 100%
+    );
+  }
+  .ota-site-nav .ota-nav-brand {
+    gap: 10px;
+  }
+  .ota-site-nav .ota-nav-brand > span > .eyebrow {
+    display: none;
+  }
+  .ota-theme-toggle {
+    width: 33px;
+    height: 33px;
+  }
+  .ota-site-nav .ota-mobile-trigger {
+    width: 35px;
+    height: 35px;
+  }
+  .ota-form-row {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .ota-enquiry-form input,
+  .ota-enquiry-form textarea,
+  .ota-enquiry-form select {
+    font-size: 14px;
+  }
+  .ota-form-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .ota-form-actions > p {
+    max-width: 300px;
+  }
+  .ota-form-actions > button {
+    font-size: 12px;
+  }
+  .ota-perspective-art {
+    height: 240px;
+  }
+  .ota-perspective-card h3 {
+    min-height: 0;
+  }
+  .ota-detail-row {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-block: 65px;
+  }
+  .ota-detail-row h2 {
+    font-size: 36px;
+  }
+  .ota-detail-row p {
+    font-size: 14px;
+  }
+  .ota-article-body p {
+    font-size: 15px;
+  }
+  .ota-article-body > div:first-child p {
+    font-size: 19px;
+  }
+}
+@media (max-width: 359px) {
+  .ota-hero-title {
+    font-size: 76px;
+  }
+  .ota-hero-announcement {
+    font-size: 7px;
+  }
+  .ota-hero-actions {
+    gap: 13px;
+  }
+  .ota-hero-actions > a {
+    font-size: 9px;
+  }
+  .ota-hero-actions .group {
+    font-size: 9px;
+    padding-left: 14px;
+    gap: 8px;
+  }
+  .ota-hero-principles {
+    font-size: 4.5px;
+  }
+  .ota-site-nav .ota-nav-brand .text-\[1\.15rem\] {
+    font-size: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ota-dropdown {
+    animation: none;
+  }
+  .ota-hero-scene {
+    transform: none !important;
+  }
+  .ota-hero-pointer {
+    display: none;
+  }
+}

@@ -1,14 +1,20 @@
 {
-  "name": "hams-tender-system",
+  "name": "omnitridentai",
   "version": "1.0.0",
-  "description": "HAMS Hospital Nepal - Tender & Vendor Bidding Management System",
+  "private": true,
   "scripts": {
-    "server": "npm run dev --prefix server",
-    "client": "npm run dev --prefix client",
-    "seed": "npm run seed --prefix server",
-    "install:all": "npm install --prefix server && npm install --prefix client"
+    "dev": "npm --prefix motioncraft-studio-main run dev -- --host 127.0.0.1 --port 3000",
+    "build": "npm --prefix motioncraft-studio-main run build",
+    "start": "npm --prefix motioncraft-studio-main start -- --port 3000",
+    "test": "npm --prefix motioncraft-studio-main run test",
+    "test:smoke": "npm --prefix motioncraft-studio-main run test:smoke",
+    "dev:previous": "next dev --webpack --hostname 127.0.0.1 --port 3003",
+    "build:previous": "next build --webpack"
   },
-  "keywords": ["hospital", "tender", "procurement", "Nepal"],
-  "author": "HAMS Hospital Nepal",
-  "license": "ISC"
+  "dependencies": {
+    "gsap": "3.15.0",
+    "next": "16.5.2",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  }
 }

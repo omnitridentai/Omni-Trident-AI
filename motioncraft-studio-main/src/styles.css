@@ -1,0 +1,261 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "./integration.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-soft: var(--navy-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-cloud: var(--cloud);
+  --color-slate: var(--slate);
+  --color-grey: var(--grey);
+  --color-rule: var(--rule);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", "Inter", ui-sans-serif, sans-serif;
+}
+
+:root {
+  /* OmniTridentAi brand palette (synced with HAMS Group) */
+  --navy: oklch(0.301 0.092 256.4); /* #082D5B */
+  --navy-deep: oklch(0.241 0.07 255.9);
+  --navy-soft: oklch(0.355 0.113 256.8);
+  --gold: oklch(0.767 0.139 91.1); /* #D4AF37 */
+  --gold-soft: oklch(0.852 0.114 93.1);
+  --cloud: oklch(0.979 0.003 264.5); /* #F7F8FA */
+  --slate: oklch(0.243 0.024 248.8); /* #17212B */
+  --grey: oklch(0.579 0.036 251.3); /* #6B7C8F */
+  --rule: oklch(0.93 0.009 258.3);
+
+  --radius: 0.25rem;
+  --background: var(--cloud);
+  --foreground: var(--slate);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--slate);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--slate);
+  --primary: var(--navy);
+  --primary-foreground: var(--cloud);
+  --secondary: oklch(0.955 0.006 258);
+  --secondary-foreground: var(--navy);
+  --muted: oklch(0.955 0.006 258);
+  --muted-foreground: oklch(0.5 0.036 251.3);
+  --accent: var(--gold);
+  --accent-foreground: var(--navy-deep);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: var(--rule);
+  --input: var(--rule);
+  --ring: var(--gold);
+  --chart-1: var(--navy);
+  --chart-2: var(--gold);
+  --chart-3: var(--grey);
+  --chart-4: var(--navy-soft);
+  --chart-5: var(--gold-soft);
+  --sidebar: var(--cloud);
+  --sidebar-foreground: var(--slate);
+  --sidebar-primary: var(--navy);
+  --sidebar-primary-foreground: var(--cloud);
+  --sidebar-accent: oklch(0.955 0.006 258);
+  --sidebar-accent-foreground: var(--navy);
+  --sidebar-border: var(--rule);
+  --sidebar-ring: var(--gold);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  ::selection {
+    background-color: var(--gold);
+    color: var(--navy-deep);
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+}
+
+/* Uppercase sub-tag, +0.18em tracking per the brand book */
+@utility eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Fine architectural gridlines */
+@utility grid-lines {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--grey) 16%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--grey) 16%, transparent) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: radial-gradient(ellipse 95% 85% at 55% 40%, black 25%, transparent 100%);
+}
+
+@utility grid-lines-dark {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--cloud) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--cloud) 7%, transparent) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: radial-gradient(ellipse 95% 85% at 50% 50%, black 20%, transparent 100%);
+}
+
+@utility hero-spot {
+  background: radial-gradient(
+    560px circle at var(--mx, 72%) var(--my, 42%),
+    color-mix(in oklab, var(--gold) 20%, transparent),
+    transparent 70%
+  );
+}
+
+@utility marquee-track {
+  animation: marquee 48s linear infinite;
+}
+
+@utility spin-slow {
+  transform-origin: center;
+  animation: spin 60s linear infinite;
+}
+
+@utility spin-slow-reverse {
+  transform-origin: center;
+  animation: spin 90s linear infinite reverse;
+}
+
+@utility float-a {
+  animation: float 7s ease-in-out infinite;
+}
+
+@utility float-b {
+  animation: float 9s ease-in-out -3s infinite;
+}
+
+.emblem-signal {
+  stroke: var(--cloud);
+  stroke-width: 24;
+  stroke-linecap: round;
+  stroke-dasharray: 0.001 1;
+  animation: emblem-signal 2.8s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+
+@keyframes emblem-signal {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  12%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emblem-signal,
+  .marquee-track,
+  .spin-slow,
+  .spin-slow-reverse,
+  .float-a,
+  .float-b {
+    animation: none;
+  }
+}

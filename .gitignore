@@ -1,8 +1,6 @@
 node_modules/
-.env
-dist/
-build/
+.next/
+tmp/
+test-results/
 *.log
-.DS_Store
-
-.local/
+.env*
