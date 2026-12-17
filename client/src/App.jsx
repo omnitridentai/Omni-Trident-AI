@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider, useAuth } from './context/AuthContext';
 
@@ -110,8 +110,11 @@ const AppRoutes = () => {
   );
 };
 
+// GitHub Pages serves static files; hash routes keep direct links and refreshes working.
+const Router = import.meta.env.MODE === 'github-pages' ? HashRouter : BrowserRouter;
+
 const App = () => (
-  <BrowserRouter>
+  <Router>
     <AuthProvider>
       <AppRoutes />
       <Toaster
@@ -124,7 +127,7 @@ const App = () => (
         }}
       />
     </AuthProvider>
-  </BrowserRouter>
+  </Router>
 );
 
 export default App;

@@ -28,7 +28,8 @@ api.interceptors.response.use(
     if (error.response?.status === 401) {
       localStorage.removeItem('token');
       localStorage.removeItem('user');
-      window.location.href = '/login';
+      window.location.href = import.meta.env.MODE === 'github-pages'
+        ? `${import.meta.env.BASE_URL}#/login` : '/login';
     }
     return Promise.reject(error);
   }

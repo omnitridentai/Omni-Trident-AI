@@ -305,3 +305,5 @@ remain approved; legacy admin payment checks are not labelled as finance checks.
 ---
 
 *Built for HAMS Hospital Nepal Procurement Department*
+
+# Omni-Trident-AI
