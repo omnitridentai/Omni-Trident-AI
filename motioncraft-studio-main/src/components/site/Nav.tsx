@@ -7,13 +7,7 @@ import { Emblem, Wordmark } from "./Emblem";
 import { EASE } from "./motion";
 import { SHELL } from "./ui";
 import { DesktopNavigation } from "./DesktopNavigation";
-
-const LINKS = [
-  { href: "#architecture", label: "Architecture" },
-  { href: "#solutions", label: "Solutions" },
-  { href: "#sectors", label: "Sectors" },
-  { href: "#approach", label: "Approach" },
-];
+import { navigationLinks } from "@/lib/navigation";
 
 export function Nav({ show, home = true }: { show: boolean; home?: boolean }) {
   const { scrollY } = useScroll();
@@ -31,7 +25,6 @@ export function Nav({ show, home = true }: { show: boolean; home?: boolean }) {
     document.addEventListener("keydown", close);
     return () => document.removeEventListener("keydown", close);
   }, [open]);
-  const href = (hash: string) => `${home ? "" : "/"}${hash}`;
 
   return (
     <motion.header
@@ -48,7 +41,7 @@ export function Nav({ show, home = true }: { show: boolean; home?: boolean }) {
     >
       <div className={cn(SHELL, "flex h-18 items-center justify-between gap-6")}>
         <SiteAnchor
-          href={href("#top")}
+          href={home ? "#top" : "/"}
           className="ota-nav-brand flex items-center gap-3 text-navy"
           aria-label="OmniTridentAi home"
         >
@@ -61,18 +54,18 @@ export function Nav({ show, home = true }: { show: boolean; home?: boolean }) {
           </span>
         </SiteAnchor>
 
-        <DesktopNavigation home={home} />
+        <DesktopNavigation />
 
         <div className="flex items-center gap-2">
           <SiteAnchor
-            href={href("#contact")}
+            href="/contact"
             className="ota-nav-cta hidden h-10 items-center rounded-full bg-navy px-5 text-sm font-semibold text-cloud transition-colors duration-300 hover:bg-gold hover:text-navy-deep sm:inline-flex"
           >
             Book a consultation
           </SiteAnchor>
           <button
             type="button"
-            className="ota-mobile-trigger grid size-10 place-items-center rounded-full border border-rule text-navy lg:hidden"
+            className="ota-mobile-trigger grid size-10 place-items-center rounded-full border border-rule text-navy min-[1152px]:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
@@ -86,21 +79,18 @@ export function Nav({ show, home = true }: { show: boolean; home?: boolean }) {
         {open && (
           <motion.nav
             aria-label="Mobile"
-            className="overflow-hidden border-t border-rule bg-background lg:hidden"
+            className="ota-mobile-menu overflow-hidden border-t border-rule bg-background min-[1152px]:hidden"
+            data-lenis-prevent
             initial={{ height: 0 }}
             animate={{ height: "auto" }}
             exit={{ height: 0 }}
             transition={{ duration: 0.5, ease: EASE }}
           >
             <div className={cn(SHELL, "flex flex-col py-4")}>
-              {[
-                ...LINKS,
-                { href: "#perspectives", label: "Perspectives" },
-                { href: "#contact", label: "Book a consultation" },
-              ].map((l) => (
+              {[...navigationLinks, { href: "/contact", label: "Book a consultation" }].map((l) => (
                 <SiteAnchor
                   key={l.href}
-                  href={href(l.href)}
+                  href={l.href}
                   onClick={() => setOpen(false)}
                   className="border-b border-rule py-4 text-2xl font-semibold tracking-tight text-navy last:border-0"
                 >

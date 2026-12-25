@@ -51,7 +51,7 @@ try {
   for (const id of [
     "positioning",
     "architecture",
-    "solutions",
+    "work",
     "sectors",
     "approach",
     "contact",
@@ -68,25 +68,25 @@ try {
   );
   check((await page.locator(".marquee-track").count()) === 1, "Original marquee retained");
   check(
-    (await page.locator("#solutions>ul>li").count()) === 6,
-    "Original six solution rows retained",
+    (await page.locator("#work .ota-project-rail > article").count()) === 5,
+    "All five source projects are available",
   );
   check(
     (await page.locator(".ota-capability-links a").count()) === 3,
     "Three new capability destinations",
   );
-  const solutions = page.getByRole("button", { name: "Solutions", exact: true });
-  await solutions.hover();
+  const workMenu = page.getByRole("button", { name: "Open Work menu", exact: true });
+  await workMenu.hover();
   await page.waitForTimeout(300);
-  check(await page.locator(".ota-dropdown").isVisible(), "Solution dropdown opens");
+  check(await page.locator(".ota-dropdown").isVisible(), "Work dropdown opens");
   await page.mouse.move(650, 240);
   await page.waitForTimeout(250);
   check(await page.locator(".ota-dropdown").isVisible(), "Pointer enters dropdown");
   await page.screenshot({ path: "test-results/navigation-desktop.png" });
   await page.keyboard.press("Escape");
   check((await page.locator(".ota-dropdown").count()) === 0, "Escape closes dropdown");
-  await solutions.focus();
-  await solutions.press("ArrowDown");
+  await workMenu.focus();
+  await workMenu.press("ArrowDown");
   await page.waitForTimeout(100);
   check(
     await page
@@ -98,9 +98,15 @@ try {
   await page.keyboard.press("Escape");
   check((await page.locator(".ota-theme-toggle").count()) === 0, "Theme switch removed");
   check(
-    (await page.locator("#solutions").evaluate((el) => getComputedStyle(el).backgroundColor)) !==
-      "rgb(8, 45, 91)",
-    "Original lower palette retained",
+    await page
+      .locator(".ota-project-stage .ota-project-card")
+      .first()
+      .evaluate(
+        (el) =>
+          getComputedStyle(el).backgroundColor !==
+          getComputedStyle(el.closest("#work")).backgroundColor,
+      ),
+    "Project cards contrast with the navy gallery",
   );
   check((await page.locator("html").getAttribute("data-hero-theme")) === "dark", "Hero stays navy");
   for (const width of [320, 390, 768, 1024, 1440]) {
@@ -160,6 +166,25 @@ try {
   check((await page.locator(".ota-form-draft").count()) === 0, "Edited draft invalidated");
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const route of [
+    "/architecture",
+    "/work",
+    "/sectors",
+    "/approach",
+    "/perspectives",
+    "/work/hams-group",
+    "/work/hams-motors",
+    "/work/qjmotor",
+    "/work/om-surgical-concern",
+    "/work/bhandari-surgical-house",
+    "/sectors/healthcare",
+    "/sectors/enterprise",
+    "/sectors/mobility-spaces",
+    "/sectors/public-sector",
+    "/projects/hams-group",
+    "/projects/hams-motors",
+    "/projects/qjmotor",
+    "/projects/om-surgical-concern",
+    "/projects/bhandari-surgical-house",
     "/solutions/enterprise-ai",
     "/solutions/cloud-platforms",
     "/solutions/domain-intelligence",
@@ -176,7 +201,7 @@ try {
       `Mobile detail fits ${route}`,
     );
     check(
-      (await page.locator(`footer a[href="${homePath}#solutions"]`).count()) === 1,
+      (await page.locator(`footer a[href="${homePath}work"]`).count()) === 1,
       `Detail navigation returns home ${route}`,
     );
   }

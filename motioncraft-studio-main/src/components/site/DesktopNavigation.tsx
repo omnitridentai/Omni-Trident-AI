@@ -1,44 +1,47 @@
 import { SiteAnchor } from "@/lib/site-url";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Layers, Newspaper } from "lucide-react";
-import { solutions, sectors, notes } from "@/lib/company-content";
+import { sectors, notes } from "@/lib/company-content";
+import { projects } from "@/lib/projects";
 
-export function DesktopNavigation({ home }: { home: boolean }) {
+export function DesktopNavigation() {
   const [active, setActive] = useState<string | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const buttons = useRef<Record<string, HTMLButtonElement | null>>({});
-  const anchor = (id: string) => `${home ? "" : "/"}#${id}`;
   const groups = [
     {
-      name: "Solutions",
-      title: "Intelligence, made useful.",
-      items: solutions.map((s) => ({
-        title: s.title,
-        description: s.short,
-        href: `/solutions/${s.slug}`,
+      name: "Work",
+      href: "/work",
+      title: "Ideas, out in the world.",
+      items: projects.map((project) => ({
+        title: project.name,
+        description: project.summary,
+        href: `/work/${project.slug}`,
       })),
-      all: anchor("solutions"),
+      all: "/work",
     },
     {
       name: "Sectors",
+      href: "/sectors",
       title: "Built around your world.",
       items: sectors.map((s) => ({
         title: s.name,
         description: s.label,
-        href: `/contact?interest=${encodeURIComponent(s.name)}`,
+        href: `/sectors/${s.slug}`,
       })),
-      all: anchor("sectors"),
+      all: "/sectors",
     },
     {
       name: "Perspectives",
+      href: "/perspectives",
       title: "Thinking that moves us forward.",
       items: notes.map((n) => ({
         title: n.category,
         description: n.title,
         href: `/perspectives/${n.slug}`,
       })),
-      all: anchor("perspectives"),
+      all: "/perspectives",
     },
   ];
   const group = groups.find((g) => g.name === active);
@@ -73,39 +76,63 @@ export function DesktopNavigation({ home }: { home: boolean }) {
     return () => document.removeEventListener("keydown", dismiss);
   }, [active]);
   function trigger(name: string) {
+    const item = groups.find((group) => group.name === name);
+    if (!item) return null;
     return (
-      <button
-        key={name}
-        ref={(el) => {
-          buttons.current[name] = el;
-        }}
-        type="button"
-        className="ota-nav-link"
-        aria-expanded={active === name}
-        aria-controls="ota-desktop-panel"
-        onPointerEnter={(e) => {
-          if (e.pointerType !== "touch") {
+      <div className="ota-nav-group" key={name}>
+        <SiteAnchor
+          className="ota-nav-link"
+          href={item.href}
+          onPointerEnter={(e) => {
+            if (e.pointerType !== "touch") {
+              cancel();
+              setActive(name);
+            }
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              setActive(name);
+              requestAnimationFrame(() =>
+                root.current?.querySelector<HTMLAnchorElement>(".ota-dropdown-links a")?.focus(),
+              );
+            }
+          }}
+        >
+          {name}
+        </SiteAnchor>
+        <button
+          ref={(el) => {
+            buttons.current[name] = el;
+          }}
+          type="button"
+          className="ota-nav-disclosure"
+          aria-label={`Open ${name} menu`}
+          aria-expanded={active === name}
+          aria-controls="ota-desktop-panel"
+          onPointerEnter={(e) => {
+            if (e.pointerType !== "touch") {
+              cancel();
+              setActive(name);
+            }
+          }}
+          onClick={() => {
             cancel();
             setActive(name);
-          }
-        }}
-        onClick={() => {
-          cancel();
-          setActive(name);
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowDown") {
-            e.preventDefault();
-            setActive(name);
-            requestAnimationFrame(() =>
-              root.current?.querySelector<HTMLAnchorElement>(".ota-dropdown-links a")?.focus(),
-            );
-          }
-        }}
-      >
-        {name}
-        <ChevronDown className="size-3" />
-      </button>
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              setActive(name);
+              requestAnimationFrame(() =>
+                root.current?.querySelector<HTMLAnchorElement>(".ota-dropdown-links a")?.focus(),
+              );
+            }
+          }}
+        >
+          <ChevronDown className="size-3" />
+        </button>
+      </div>
     );
   }
   return (
@@ -128,14 +155,14 @@ export function DesktopNavigation({ home }: { home: boolean }) {
       <nav className="ota-desktop-links" aria-label="Main">
         <SiteAnchor
           className="ota-nav-link"
-          href={anchor("architecture")}
+          href="/architecture"
           onMouseEnter={() => setActive(null)}
         >
           Architecture
         </SiteAnchor>
-        {trigger("Solutions")}
+        {trigger("Work")}
         {trigger("Sectors")}
-        <SiteAnchor className="ota-nav-link" href={anchor("approach")} onMouseEnter={() => setActive(null)}>
+        <SiteAnchor className="ota-nav-link" href="/approach" onMouseEnter={() => setActive(null)}>
           Approach
         </SiteAnchor>
         {trigger("Perspectives")}

@@ -1,26 +1,10 @@
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef } from "react";
 import { cn } from "@/lib/utils";
-import { Reveal, SectionLabel, SHELL } from "./ui";
-import { EASE } from "./motion";
+import { SectionLabel, SHELL } from "./ui";
 
 const TEXT =
   "We turn complex ideas into practical AI and enterprise technology that helps people work smarter and businesses move forward.";
-
-const STATEMENTS = [
-  {
-    title: "Vision",
-    body: "To be South Asia's trusted AI partner, advancing people and businesses.",
-  },
-  {
-    title: "Mission",
-    body: "Build practical AI and cloud platforms that turn ideas into outcomes.",
-  },
-  {
-    title: "Promise",
-    body: "Clear thinking. Reliable execution. Technology that makes a measurable difference.",
-  },
-];
 
 function Word({
   word,
@@ -45,7 +29,7 @@ export function Manifesto() {
   const words = TEXT.split(" ");
 
   return (
-    <section id="positioning" className="bg-background py-28 lg:py-44">
+    <section id="positioning" className="ota-screen-section bg-background">
       <div className={cn(SHELL, "grid gap-12 lg:grid-cols-12")}>
         <div className="lg:col-span-3">
           <SectionLabel index="01">Positioning</SectionLabel>
@@ -63,26 +47,6 @@ export function Manifesto() {
             />
           ))}
         </p>
-      </div>
-
-      <div className={cn(SHELL, "mt-24 grid gap-12 lg:mt-36 lg:grid-cols-12")}>
-        <div className="grid gap-10 md:grid-cols-3 lg:col-span-9 lg:col-start-4">
-          {STATEMENTS.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.12}>
-              <motion.div
-                className="h-px origin-left bg-gold"
-                initial={{ scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.2, ease: EASE, delay: 0.2 + i * 0.12 }}
-              />
-              <h3 className="eyebrow mt-6 text-navy">{s.title}</h3>
-              <p className="mt-4 text-justify text-[0.975rem] leading-relaxed text-slate/80">
-                {s.body}
-              </p>
-            </Reveal>
-          ))}
-        </div>
       </div>
     </section>
   );

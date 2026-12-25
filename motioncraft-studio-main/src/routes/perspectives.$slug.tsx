@@ -30,7 +30,7 @@ function Perspective() {
         <nav className="ota-breadcrumb" aria-label="Breadcrumb">
           <SiteAnchor href="/">Home</SiteAnchor>
           <span>/</span>
-          <SiteAnchor href="/#perspectives">Perspectives</SiteAnchor>
+          <SiteAnchor href="/perspectives">Perspectives</SiteAnchor>
         </nav>
         <p className="eyebrow mt-14 text-grey">{note.category} / OmniTridentAi</p>
         <h1 className="mt-7 max-w-5xl text-[clamp(2.6rem,6vw,6rem)] leading-[1.03] font-bold tracking-[-0.055em] text-navy">
@@ -45,7 +45,7 @@ function Perspective() {
           </Reveal>
         ))}
         <div className="mt-12">
-          <CtaLink href="/#perspectives">All perspectives</CtaLink>
+          <CtaLink href="/perspectives">All perspectives</CtaLink>
         </div>
       </article>
     </DetailShell>

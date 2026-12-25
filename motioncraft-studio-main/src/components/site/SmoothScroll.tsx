@@ -23,6 +23,8 @@ export function SmoothScroll({ enabled }: { enabled: boolean }) {
         const target = document.querySelector<HTMLElement>(hash);
         if (!target) return;
         e.preventDefault();
+        // Lenis already applies the target's CSS scroll-margin. Applying the
+        // header offset again leaves an extra navigation-height gap above it.
         lenis.scrollTo(target, { duration: 1.4 });
         history.replaceState(null, "", hash);
       };

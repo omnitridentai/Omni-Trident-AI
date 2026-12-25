@@ -21,7 +21,6 @@
 .ota-blue-hero {
   color: var(--cloud);
   background: var(--navy);
-  min-height: 900px;
   display: flex;
   flex-direction: column;
   --light-x: 72%;
@@ -73,9 +72,6 @@
 .ota-hero-body {
   position: relative;
   flex: 1;
-  padding-top: 165px;
-  padding-bottom: 85px;
-  min-height: 780px;
 }
 .ota-hero-copy {
   max-width: 650px;
@@ -654,18 +650,11 @@ html[data-hero-theme="light"] .ota-nav-on-hero .ota-mobile-trigger {
     font-size: 11px;
     padding-inline: 16px;
   }
-  .ota-hero-body {
-    padding-top: 150px;
-    min-height: 750px;
-  }
   .ota-hero-title {
     font-size: 125px;
   }
   .ota-hero-description {
     font-size: 18px;
-  }
-  .ota-blue-hero {
-    min-height: 850px;
   }
   .ota-hero-scene .ota-scene-dark {
     object-position: 58% center;
@@ -675,10 +664,6 @@ html[data-hero-theme="light"] .ota-nav-on-hero .ota-mobile-trigger {
   }
 }
 @media (max-width: 1023px) {
-  .ota-hero-body {
-    padding-top: 150px;
-    min-height: 740px;
-  }
   .ota-hero-title {
     font-size: 110px;
   }
@@ -725,15 +710,6 @@ html[data-hero-theme="light"] .ota-nav-on-hero .ota-mobile-trigger {
   }
 }
 @media (max-width: 639px) {
-  .ota-blue-hero {
-    min-height: 1070px;
-  }
-  .ota-hero-body {
-    min-height: 910px;
-    flex: none;
-    padding-top: 122px;
-    padding-bottom: 390px;
-  }
   .ota-hero-copy {
     max-width: none;
   }

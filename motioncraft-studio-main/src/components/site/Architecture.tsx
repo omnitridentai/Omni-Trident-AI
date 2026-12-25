@@ -1,30 +1,18 @@
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+} from "motion/react";
 import { useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { SiteAnchor } from "@/lib/site-url";
 import { Emblem } from "./Emblem";
 import { EASE } from "./motion";
 import { SectionLabel, SHELL } from "./ui";
 
-const STEPS = [
-  {
-    name: "Cloud Infrastructure",
-    line: "Scalable digital architecture built for resilience.",
-    body: "Sovereign-ready cloud platforms, migration and enterprise data infrastructure — engineered for security, scale and longevity.",
-    tags: ["Cloud migration", "Data infrastructure", "Sovereign-ready platforms"],
-  },
-  {
-    name: "Applied AI Models",
-    line: "Intelligence engineered for measurable decisions.",
-    body: "Production-grade models, predictive analytics and intelligent automation — auditable, governed and tied to a clear return.",
-    tags: ["Predictive analytics", "Intelligent automation", "Auditable governance"],
-  },
-  {
-    name: "Operational Domain Proof",
-    line: "Proven intelligence for health, mobility and smart spaces.",
-    body: "Forged inside a diversified multi-industry group and tested against real hospitals, real supply chains and real infrastructure.",
-    tags: ["HAMS Hospital", "HAMS Motors", "HAMS Developers"],
-  },
-];
+import { architecturePillars as STEPS } from "@/lib/site-pages";
 
 export function Architecture() {
   const ref = useRef<HTMLElement>(null);
@@ -38,10 +26,10 @@ export function Architecture() {
 
   return (
     <section id="architecture" ref={ref} className="relative h-[340vh] bg-navy text-cloud">
-      <div className="sticky top-0 flex h-svh flex-col overflow-hidden pt-18">
+      <div className="ota-architecture-pinned ota-pinned-screen sticky top-0 flex flex-col overflow-hidden">
         <div className="grid-lines-dark absolute inset-0" />
-        <div className={cn(SHELL, "relative flex flex-1 flex-col py-8 lg:py-12")}>
-          <div className="flex flex-wrap items-end justify-between gap-6">
+        <div className={cn(SHELL, "ota-architecture-content relative flex flex-1 flex-col")}>
+          <div className="ota-architecture-heading flex items-end justify-between gap-6">
             <div>
               <SectionLabel index="02" dark>
                 Our technology
@@ -57,8 +45,8 @@ export function Architecture() {
             </div>
           </div>
 
-          <div className="grid flex-1 items-center gap-6 lg:grid-cols-2 lg:gap-16">
-            <div className="relative mx-auto aspect-square w-full max-w-[230px] sm:max-w-[300px] lg:max-w-[500px]">
+          <div className="ota-architecture-grid grid flex-1 items-center">
+            <div className="ota-architecture-emblem relative mx-auto aspect-square w-full">
               <motion.svg
                 aria-hidden="true"
                 viewBox="0 0 1000 1000"
@@ -68,13 +56,20 @@ export function Architecture() {
               >
                 <circle cx="500" cy="500" r="430" stroke="var(--cloud)" strokeOpacity="0.1" />
                 <circle cx="500" cy="500" r="490" stroke="var(--cloud)" strokeOpacity="0.06" />
-                <circle cx="500" cy="500" r="430" stroke="var(--gold)" strokeWidth="2" strokeDasharray="300 2402" />
+                <circle
+                  cx="500"
+                  cy="500"
+                  r="430"
+                  stroke="var(--gold)"
+                  strokeWidth="2"
+                  strokeDasharray="300 2402"
+                />
                 <circle cx="930" cy="500" r="7" fill="var(--gold)" />
               </motion.svg>
               <Emblem instant highlight={active} signals className="relative w-full text-cloud" />
             </div>
 
-            <div className="relative min-h-[15rem] lg:min-h-[21rem]">
+            <div className="ota-architecture-detail relative">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={active}
@@ -95,7 +90,10 @@ export function Architecture() {
                   </p>
                   <ul className="mt-6 hidden flex-wrap gap-2 sm:flex">
                     {step?.tags.map((t) => (
-                      <li key={t} className="rounded-full border border-cloud/20 px-4 py-1.5 text-xs font-medium text-cloud/85">
+                      <li
+                        key={t}
+                        className="rounded-full border border-cloud/20 px-4 py-1.5 text-xs font-medium text-cloud/85"
+                      >
                         {t}
                       </li>
                     ))}
@@ -109,6 +107,42 @@ export function Architecture() {
             <motion.div className="h-px origin-left bg-gold" style={{ scaleX: scrollYProgress }} />
           </div>
         </div>
+      </div>
+      <div className={cn(SHELL, "ota-architecture-mobile ota-screen-section")}>
+        <div>
+          <SectionLabel index="02" dark>
+            Our technology
+          </SectionLabel>
+          <h2>
+            The Trident Intelligence Architecture<span className="text-gold">™</span>
+          </h2>
+        </div>
+        <div
+          className="ota-mobile-rail"
+          tabIndex={0}
+          role="region"
+          aria-label="Our architecture. Swipe or use the arrow keys to explore the three prongs."
+        >
+          {STEPS.map((pillar, index) => (
+            <article key={pillar.name} className="ota-architecture-pillar">
+              <div className="ota-architecture-pillar-mark" aria-hidden="true">
+                <Emblem instant highlight={index} className="w-full text-cloud" />
+              </div>
+              <p className="eyebrow text-gold">Prong 0{index + 1}</p>
+              <h3>{pillar.name}</h3>
+              <p className="ota-architecture-pillar-line">{pillar.line}</p>
+              <p>{pillar.body}</p>
+              <ul>
+                {pillar.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+        <p className="ota-rail-hint">
+          Swipe to explore · <SiteAnchor href="/architecture">View the architecture →</SiteAnchor>
+        </p>
       </div>
     </section>
   );

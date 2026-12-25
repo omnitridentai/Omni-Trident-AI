@@ -31,7 +31,7 @@ function SolutionDetail() {
         <nav className="ota-breadcrumb" aria-label="Breadcrumb">
           <SiteAnchor href="/">Home</SiteAnchor>
           <span>/</span>
-          <SiteAnchor href="/#solutions">Solutions</SiteAnchor>
+          <SiteAnchor href="/#capabilities">Capabilities</SiteAnchor>
           <span>/</span>
           <span>{s.title}</span>
         </nav>

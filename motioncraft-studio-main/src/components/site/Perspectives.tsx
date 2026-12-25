@@ -7,7 +7,7 @@ import { Lines, Reveal, SectionLabel, SHELL } from "./ui";
 export function Perspectives() {
   const icons = [Layers, Circle, Boxes];
   return (
-    <section id="perspectives" className="bg-secondary py-28 lg:py-40">
+    <section id="perspectives" className="ota-screen-section bg-secondary">
       <div className={cn(SHELL, "grid gap-10 lg:grid-cols-12")}>
         <div className="lg:col-span-3">
           <SectionLabel index="08">Perspectives</SectionLabel>
@@ -16,12 +16,20 @@ export function Perspectives() {
           <Lines lines={["Thinking that moves", "us forward."]} />
         </h2>
       </div>
-      <div className={cn(SHELL, "mt-16 grid gap-10 md:grid-cols-3")}>
+      <div
+        className={cn(SHELL, "ota-perspective-grid ota-mobile-rail grid gap-10 md:grid-cols-3")}
+        tabIndex={0}
+        role="region"
+        aria-label="Perspectives. On small screens, swipe or use the arrow keys to explore."
+      >
         {notes.map((note, i) => {
           const Art = icons[i] || Layers;
           return (
             <Reveal key={note.slug} delay={i * 0.1}>
-              <SiteAnchor href={`/perspectives/${note.slug}`} className="ota-perspective-card group block">
+              <SiteAnchor
+                href={`/perspectives/${note.slug}`}
+                className="ota-perspective-card group block"
+              >
                 <div className={`ota-perspective-art ota-perspective-art-${i}`}>
                   <span className="eyebrow">0{i + 1}</span>
                   <Art
@@ -44,6 +52,7 @@ export function Perspectives() {
           );
         })}
       </div>
+      <p className={cn(SHELL, "ota-rail-hint")}>Swipe or use arrow keys to explore →</p>
     </section>
   );
 }

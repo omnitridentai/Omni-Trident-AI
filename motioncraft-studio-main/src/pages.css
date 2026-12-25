@@ -1,0 +1,323 @@
+.ota-page-intro {
+  padding-block: clamp(48px, 8vw, 112px);
+  border-bottom: 1px solid var(--rule);
+}
+.ota-page-intro[data-visual="true"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: 80px;
+}
+.ota-page-eyebrow {
+  margin-top: 56px;
+  color: var(--grey);
+}
+.ota-page-intro h1 {
+  margin-top: 24px;
+  max-width: 1080px;
+  font-size: clamp(44px, 7.5vw, 108px);
+  font-weight: 650;
+  letter-spacing: -0.06em;
+  line-height: 1.02;
+  color: var(--navy);
+}
+.ota-page-intro[data-visual="true"] h1 {
+  font-size: clamp(44px, 6vw, 86px);
+}
+.ota-page-description {
+  max-width: 700px;
+  margin-top: 28px;
+  font-size: clamp(16px, 1.8vw, 20px);
+  line-height: 1.7;
+  color: var(--grey);
+}
+.ota-page-intro-actions {
+  margin-top: 32px;
+}
+.ota-page-intro-art {
+  width: 100%;
+  max-width: 360px;
+  justify-self: center;
+}
+.ota-work-list {
+  display: grid;
+  gap: 40px;
+  padding-block: 56px 100px;
+}
+.ota-work-list .ota-project-card {
+  height: auto;
+  min-height: 420px;
+  background: var(--card);
+  border-color: var(--rule);
+  box-shadow: none;
+}
+.ota-work-list .ota-project-preview {
+  height: 360px;
+}
+.ota-page-section {
+  padding-block: 64px 80px;
+}
+.ota-page-process {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 40px;
+}
+.ota-page-process > li {
+  padding: 32px;
+  border: 1px solid var(--rule);
+  background: var(--card);
+}
+.ota-page-step {
+  display: block;
+  color: var(--gold);
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+.ota-page-process h2 {
+  margin-top: 28px;
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-weight: 650;
+  color: var(--navy);
+}
+.ota-page-process p {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--grey);
+}
+.ota-page-values {
+  display: grid;
+  gap: 32px;
+}
+.ota-page-values article {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 32px;
+}
+.ota-page-values h2 {
+  font-size: clamp(28px, 3vw, 42px);
+}
+.ota-page-outro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 32px;
+  padding-block: 64px 96px;
+}
+.ota-page-outro h2 {
+  max-width: 640px;
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  color: var(--navy);
+}
+.ota-page-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+.ota-page-tags li {
+  padding: 10px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 24px;
+  font-size: 12px;
+  color: var(--navy);
+}
+.ota-page-text-link {
+  display: inline-flex;
+  margin-top: 28px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.ota-page-sector-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding-block: 56px 96px;
+}
+.ota-page-sector-card {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding: 40px;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  transition: border-color 0.3s;
+}
+.ota-page-sector-card:hover {
+  border-color: var(--gold);
+}
+.ota-page-sector-icon {
+  width: 56px;
+  height: 56px;
+  color: var(--gold);
+  margin-bottom: 32px;
+}
+.ota-page-sector-card > .eyebrow {
+  color: var(--grey);
+  font-size: 9px;
+}
+.ota-page-sector-card h2 {
+  margin-top: 20px;
+  font-size: clamp(30px, 3.5vw, 48px);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--navy);
+}
+.ota-page-sector-card > p:not(.eyebrow) {
+  margin-block: 20px 28px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--grey);
+}
+.ota-page-sector-card > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: auto;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ota-page-use-cases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+.ota-page-use-cases article {
+  padding: 32px;
+  border: 1px solid var(--rule);
+  background: var(--navy);
+  color: var(--cloud);
+}
+.ota-page-use-cases .eyebrow {
+  color: var(--gold);
+}
+.ota-page-use-cases h2 {
+  margin-top: 36px;
+  font-size: clamp(26px, 2.7vw, 36px);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.ota-page-inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 32px;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+}
+.ota-page-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  padding-block: 56px 96px;
+}
+.ota-page-notes .eyebrow {
+  margin-top: 24px;
+  color: var(--grey);
+  font-size: 9px;
+}
+.ota-page-notes h2 {
+  margin-top: 16px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  color: var(--navy);
+}
+.ota-page-notes p:not(.eyebrow) {
+  margin-top: 20px;
+  color: var(--grey);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.ota-page-notes a > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.ota-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.ota-nav-disclosure {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 34px;
+  color: var(--navy);
+  cursor: pointer;
+}
+.ota-nav-on-hero .ota-nav-disclosure {
+  color: var(--cloud);
+}
+.ota-nav-group .ota-nav-link {
+  padding-block: 14px;
+}
+
+@media (max-width: 899px) {
+  .ota-page-intro[data-visual="true"] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+  .ota-page-intro-art {
+    max-width: 240px;
+  }
+  .ota-page-use-cases,
+  .ota-page-notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ota-work-list .ota-project-card {
+    grid-template-rows: auto auto;
+  }
+  .ota-work-list .ota-project-preview {
+    height: 260px;
+  }
+  .ota-page-eyebrow {
+    margin-top: 40px;
+  }
+}
+@media (max-width: 639px) {
+  .ota-page-intro {
+    padding-block: 40px 48px;
+  }
+  .ota-page-intro h1 {
+    font-size: clamp(40px, 11vw, 64px);
+  }
+  .ota-page-process,
+  .ota-page-sector-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ota-page-process > li,
+  .ota-page-sector-card {
+    padding: 24px;
+  }
+  .ota-work-list {
+    gap: 24px;
+    padding-block: 32px 56px;
+  }
+  .ota-work-list .ota-project-preview {
+    height: 210px;
+  }
+  .ota-page-section,
+  .ota-page-outro {
+    padding-block: 48px;
+  }
+}

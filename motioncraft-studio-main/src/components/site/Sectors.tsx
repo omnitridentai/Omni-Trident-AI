@@ -32,7 +32,7 @@ const SECTORS = [
 
 function Card({ s, i }: { s: (typeof SECTORS)[number]; i: number }) {
   return (
-    <article className="group relative flex w-full shrink-0 flex-col justify-between overflow-hidden rounded-sm border border-rule bg-card p-8 transition-colors duration-500 hover:border-gold md:h-[min(62vh,560px)] md:w-[min(74vw,880px)] lg:p-12">
+    <article className="ota-sector-card group relative flex w-full shrink-0 flex-col justify-between overflow-hidden rounded-sm border border-rule bg-card p-8 transition-colors duration-500 hover:border-gold md:w-[min(74vw,880px)] lg:p-12">
       <span
         aria-hidden="true"
         className="pointer-events-none absolute top-8 right-8 text-[14rem] leading-none font-bold tracking-[-0.08em] text-navy/[0.045] transition-colors duration-500 group-hover:text-gold/20 lg:top-10 lg:right-12 lg:text-[20rem]"
@@ -80,7 +80,7 @@ export function Sectors() {
   }, []);
 
   const heading = (
-    <div className={cn(SHELL, "grid gap-8 lg:grid-cols-12")}>
+    <div className={cn(SHELL, "ota-sector-heading grid gap-8 lg:grid-cols-12")}>
       <div className="lg:col-span-3">
         <SectionLabel index="04">Who we serve</SectionLabel>
       </div>
@@ -93,20 +93,26 @@ export function Sectors() {
   return (
     <section id="sectors" className="bg-secondary">
       {/* Phones: a simple stack */}
-      <div className="py-24 md:hidden">
+      <div className="ota-sector-mobile ota-screen-section md:hidden">
         {heading}
-        <div className={cn(SHELL, "mt-12 flex flex-col gap-5")}>
+        <div
+          className={cn(SHELL, "ota-mobile-rail")}
+          tabIndex={0}
+          role="region"
+          aria-label="Who we serve. Swipe or use the arrow keys to explore sectors."
+        >
           {SECTORS.map((s, i) => (
             <Reveal key={s.name}>
               <Card s={s} i={i} />
             </Reveal>
           ))}
         </div>
+        <p className={cn(SHELL, "ota-rail-hint")}>Swipe or use arrow keys to explore →</p>
       </div>
 
       {/* Larger screens: pinned sideways scroll */}
       <div ref={ref} className="relative hidden h-[360vh] md:block">
-        <div className="sticky top-0 flex h-svh flex-col justify-center gap-10 overflow-hidden pt-18">
+        <div className="ota-pinned-screen ota-sector-screen sticky top-0 flex flex-col justify-center overflow-hidden">
           {heading}
           <motion.div
             ref={track}

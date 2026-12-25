@@ -65,6 +65,7 @@ export const solutions = [
 ];
 export const sectors = [
   {
+    slug: "healthcare",
     name: "Healthcare",
     label: "Intelligence that supports better care.",
     copy: "Connect clinical and operational information so care teams spend less time navigating systems and more time focused on people.",
@@ -77,6 +78,7 @@ export const sectors = [
     icon: "health",
   },
   {
+    slug: "enterprise",
     name: "Enterprise",
     label: "Make complexity work for you.",
     copy: "Give teams a clearer view of their business through connected data, predictive insight, and accountable workflow automation.",
@@ -89,6 +91,7 @@ export const sectors = [
     icon: "enterprise",
   },
   {
+    slug: "mobility-spaces",
     name: "Mobility & spaces",
     label: "Connected assets. Clearer decisions.",
     copy: "Bring operational telemetry, asset intelligence, and customer journeys together across modern mobility and infrastructure.",
@@ -101,6 +104,7 @@ export const sectors = [
     icon: "mobility",
   },
   {
+    slug: "public-sector",
     name: "Public sector",
     label: "Digital progress, built around people.",
     copy: "Design secure, sovereign-ready platforms that help institutions deliver accessible, transparent public services.",

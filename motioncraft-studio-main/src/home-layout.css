@@ -1,0 +1,686 @@
+/* Screen-sized scenes share the space below the fixed navigation. Content can
+   grow on narrow screens and at larger text sizes instead of being clipped. */
+:root {
+  --ota-nav-height: 72px;
+  --ota-scene-height: calc(100svh - var(--ota-nav-height));
+  --ota-section-space: clamp(24px, 5svh, 64px);
+  --ota-section-gap: clamp(20px, 4svh, 48px);
+}
+
+.ota-screen-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--ota-scene-height);
+  gap: var(--ota-section-gap);
+  padding-block: var(--ota-section-space);
+  scroll-margin-top: var(--ota-nav-height);
+}
+
+.ota-rail-hint {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .ota-home .ota-sector-mobile {
+    display: none;
+  }
+}
+
+.ota-mobile-rail:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.ota-enquiry-panel > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 24px;
+  border: 1px solid color-mix(in oklch, var(--gold) 50%, transparent);
+  border-radius: 4px;
+  color: var(--cloud);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.ota-enquiry-panel > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ota-enquiry-panel > summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.ota-enquiry-panel[open] > summary {
+  margin-bottom: 24px;
+}
+
+.ota-home .ota-blue-hero {
+  min-height: 100svh;
+}
+
+.ota-home .ota-hero-body {
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding-top: calc(var(--ota-nav-height) + clamp(20px, 4svh, 48px));
+  padding-bottom: clamp(24px, 4svh, 48px);
+}
+
+.ota-home .ota-hero-title {
+  font-size: clamp(56px, min(10.3vw, 18svh), 160px);
+}
+
+.ota-home .ota-hero-endorsement {
+  margin-bottom: clamp(14px, 2.6svh, 26px);
+}
+
+.ota-home .ota-hero-description {
+  margin-top: clamp(16px, 3svh, 31px);
+  font-size: clamp(16px, 2.4svh, 20px);
+  line-height: 1.5;
+}
+
+.ota-home .ota-hero-actions {
+  margin-top: clamp(18px, 3svh, 29px);
+  flex-wrap: wrap;
+}
+
+.ota-home .ota-hero-principles {
+  margin-top: clamp(14px, 2.8svh, 28px);
+}
+
+.ota-home .ota-object-note {
+  bottom: clamp(24px, 4svh, 48px);
+}
+
+.ota-home .ota-screen-section h2 {
+  font-size: clamp(32px, min(4.6vw, 7svh), 72px);
+}
+
+.ota-home .ota-screen-section > .grid {
+  column-gap: clamp(24px, 4vw, 56px);
+  row-gap: clamp(20px, 3svh, 40px);
+}
+
+.ota-home .ota-approach-steps ol {
+  gap: clamp(24px, 3vw, 40px);
+}
+
+.ota-home #values li > div {
+  padding-block: clamp(14px, 2.8svh, 28px);
+}
+
+.ota-home #voice .bg-card,
+.ota-home #voice .bg-navy {
+  padding: clamp(16px, 2.8svh, 28px);
+}
+
+.ota-home .ota-perspective-art {
+  height: clamp(120px, 22svh, 230px);
+}
+
+.ota-home .ota-perspective-card h3 {
+  min-height: 0;
+  font-size: clamp(22px, min(2.4vw, 4svh), 30px);
+}
+
+.ota-home .ota-perspective-card > p,
+.ota-home .ota-perspective-card > h3,
+.ota-home .ota-perspective-card > span {
+  margin-top: clamp(12px, 2.4svh, 24px);
+}
+
+.ota-pinned-screen {
+  height: 100svh;
+  padding-top: var(--ota-nav-height);
+}
+
+.ota-architecture-content {
+  min-height: 0;
+  gap: clamp(16px, 3svh, 32px);
+  padding-block: clamp(20px, 4svh, 48px);
+}
+
+.ota-architecture-heading > div:first-child {
+  min-width: 0;
+}
+
+.ota-architecture-heading h2 {
+  font-size: clamp(26px, min(3.6vw, 5.5svh), 56px);
+  margin-top: clamp(12px, 2svh, 20px);
+}
+
+.ota-architecture-grid {
+  min-height: 0;
+  gap: clamp(20px, 4vw, 64px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+}
+
+.ota-architecture-emblem {
+  max-width: min(32vw, 48svh, 440px);
+}
+
+.ota-architecture-detail h3 {
+  font-size: clamp(28px, min(4.4vw, 6.8svh), 64px);
+  margin-top: clamp(10px, 2svh, 16px);
+}
+
+.ota-architecture-detail p,
+.ota-architecture-detail ul {
+  margin-top: clamp(12px, 2svh, 24px);
+}
+
+.ota-architecture-detail p.eyebrow {
+  margin-top: 0;
+}
+
+.ota-architecture-detail p.font-medium {
+  font-size: clamp(16px, 2.7svh, 24px);
+}
+
+.ota-sector-screen {
+  gap: clamp(20px, 4svh, 40px);
+  padding-bottom: var(--ota-section-space);
+}
+
+.ota-sector-heading h2 {
+  font-size: clamp(30px, min(4vw, 6svh), 60px);
+}
+
+.ota-sector-card {
+  min-height: 0;
+  height: clamp(280px, 53svh, 560px);
+  padding: clamp(24px, 4svh, 48px);
+}
+
+.ota-sector-card h3 {
+  font-size: clamp(26px, min(3.3vw, 5.2svh), 48px);
+}
+
+.ota-sector-card > div:last-child {
+  margin-top: clamp(20px, 4svh, 48px);
+  padding-top: clamp(16px, 3svh, 32px);
+  gap: clamp(16px, 3vw, 32px);
+}
+
+@media (min-width: 1024px) {
+  .ota-enquiry-panel > summary {
+    display: none;
+  }
+
+  .ota-home #contact .ota-enquiry-form {
+    gap: clamp(12px, 2svh, 25px);
+  }
+
+  .ota-home #contact .ota-enquiry-form label {
+    gap: clamp(6px, 1svh, 10px);
+  }
+
+  .ota-home #contact .ota-enquiry-form input,
+  .ota-home #contact .ota-enquiry-form select,
+  .ota-home #contact .ota-enquiry-form textarea {
+    padding-block: clamp(6px, 1.2svh, 12px);
+  }
+
+  .ota-home #contact .ota-enquiry-form textarea {
+    min-height: 80px;
+  }
+
+  .ota-home #contact .ota-contact-direct {
+    gap: 8px;
+    padding-top: clamp(12px, 2svh, 24px);
+  }
+}
+
+@media (max-width: 767px), (max-width: 1023px) and (max-height: 540px) {
+  .ota-home .ota-blue-hero {
+    min-height: 100svh;
+  }
+
+  .ota-home .ota-hero-body {
+    flex: 1;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+    padding-top: calc(var(--ota-nav-height) + 24px);
+    padding-bottom: clamp(100px, 24svh, 220px);
+  }
+
+  .ota-home .ota-hero-title {
+    font-size: clamp(56px, min(19.5vw, 14svh), 104px);
+  }
+
+  .ota-home .ota-hero-scene img.ota-scene-dark {
+    width: min(185vw, 1100px);
+    height: auto;
+    aspect-ratio: 1659 / 948;
+    inset: auto auto -4svh 50%;
+    translate: -66% 0;
+    object-fit: contain;
+    mask-image: linear-gradient(transparent, #000 25%, #000 90%);
+  }
+
+  .ota-home .ota-hero-atmosphere {
+    background: linear-gradient(
+      var(--navy) 0%,
+      var(--navy) 45%,
+      color-mix(in oklch, var(--navy) 25%, transparent) 72%,
+      transparent 100%
+    );
+  }
+
+  .ota-home .ota-hero-copy {
+    max-width: 100%;
+  }
+
+  .ota-home .ota-hero-actions {
+    gap: 16px 20px;
+  }
+
+  .ota-home .ota-screen-section h2 {
+    font-size: clamp(30px, 6vw, 42px);
+  }
+
+  .ota-home .ota-mobile-rail,
+  .ota-home #approach ol.ota-mobile-rail {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    gap: 20px;
+    min-width: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 24px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) var(--rule);
+    padding-bottom: 12px;
+  }
+
+  .ota-home .ota-mobile-rail > * {
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .ota-home .ota-rail-hint {
+    display: block;
+    font-size: 11px;
+    color: var(--grey);
+    margin-top: -8px;
+  }
+
+  .ota-home #approach ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .ota-home #approach ol h3 {
+    font-size: 18px;
+  }
+
+  .ota-home #approach ol p {
+    font-size: 14px;
+  }
+
+  .ota-home #approach ol p.tabular-nums {
+    font-size: 32px;
+  }
+
+  .ota-architecture-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-content: center;
+  }
+
+  .ota-architecture-emblem {
+    max-width: min(25vw, 18svh, 170px);
+  }
+
+  .ota-architecture-heading {
+    gap: 12px;
+  }
+
+  .ota-architecture-heading h2 {
+    font-size: clamp(24px, 5.2vw, 36px);
+  }
+
+  .ota-architecture-detail h3 {
+    font-size: clamp(26px, 7vw, 40px);
+  }
+
+  .ota-architecture-detail p:not(.eyebrow) {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .ota-sector-mobile {
+    padding-top: var(--ota-section-space);
+  }
+
+  .ota-sector-mobile .ota-sector-card {
+    height: auto;
+    min-height: clamp(300px, 46svh, 460px);
+    padding: 24px;
+  }
+
+  .ota-sector-mobile .ota-sector-card h3 {
+    font-size: 26px;
+  }
+
+  .ota-sector-mobile .ota-sector-card > div:last-child p:not(.eyebrow) {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .ota-sector-mobile .ota-sector-card > div:last-child {
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 740px) {
+  .ota-home .ota-screen-section {
+    padding-block: 24px;
+    gap: 20px;
+  }
+
+  .ota-home #values li > div {
+    padding-block: 12px;
+  }
+
+  .ota-home #values h3 {
+    font-size: 24px;
+  }
+
+  .ota-home #values li p {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .ota-home #contact .ota-enquiry-form {
+    gap: 6px;
+  }
+
+  .ota-home #contact .ota-enquiry-form textarea {
+    height: 80px;
+  }
+
+  .ota-home #contact h2 {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 359px) {
+  .ota-home .ota-screen-section {
+    padding-block: 24px;
+    gap: 18px;
+  }
+
+  .ota-home .ota-screen-section h2,
+  .ota-sector-heading h2 {
+    font-size: 26px;
+  }
+
+  .ota-home .ota-perspective-art {
+    height: 100px;
+  }
+
+  .ota-home .ota-perspective-card h3 {
+    font-size: 22px;
+  }
+
+  .ota-home #voice .bg-card,
+  .ota-home #voice .bg-navy {
+    padding: 14px;
+  }
+
+  .ota-home #voice .text-lg {
+    font-size: 16px;
+  }
+
+  .ota-home #contact > .grid {
+    row-gap: 24px;
+  }
+
+  .ota-home #contact h2,
+  .ota-home #contact h2 + div p {
+    margin-top: 20px;
+  }
+
+  .ota-home #contact h2 + div p {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .ota-home .ota-sector-mobile {
+    padding-block: 16px;
+    gap: 12px;
+  }
+
+  .ota-home .ota-sector-mobile > .ota-sector-heading {
+    row-gap: 8px;
+  }
+
+  .ota-sector-mobile .ota-sector-heading h2 {
+    font-size: 20px;
+  }
+
+  .ota-sector-mobile .ota-sector-card {
+    padding: 12px;
+    min-height: 280px;
+  }
+
+  .ota-sector-mobile .ota-sector-card h3 {
+    margin-top: 8px;
+    font-size: 20px;
+  }
+
+  .ota-sector-mobile .ota-sector-card > div:last-child {
+    gap: 8px;
+    padding-top: 8px;
+    margin-top: 8px;
+  }
+
+  .ota-sector-mobile .ota-sector-card > div:last-child p:not(.eyebrow) {
+    font-size: 13px;
+    line-height: 1.35;
+    margin-top: 4px;
+  }
+}
+
+@media (max-height: 540px) and (min-width: 640px) {
+  .ota-home .ota-hero-body {
+    justify-content: flex-start;
+    padding-top: calc(var(--ota-nav-height) + 16px);
+    padding-bottom: 16px;
+  }
+
+  .ota-home .ota-hero-title {
+    font-size: clamp(40px, 12svh, 64px);
+  }
+
+  .ota-home .ota-hero-copy {
+    max-width: 500px;
+  }
+
+  .ota-home .ota-hero-endorsement,
+  .ota-home .ota-hero-description,
+  .ota-home .ota-hero-actions,
+  .ota-home .ota-hero-principles {
+    margin-block: 10px 0;
+  }
+
+  .ota-home .ota-hero-endorsement {
+    margin-block: 0 10px;
+  }
+
+  .ota-home .ota-hero-scene img.ota-scene-dark {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    translate: none;
+    object-fit: cover;
+  }
+
+  .ota-home .ota-hero-atmosphere {
+    background: linear-gradient(90deg, var(--navy), transparent 90%);
+  }
+
+  .ota-architecture-emblem {
+    max-width: min(20vw, 30svh);
+  }
+
+  .ota-architecture-grid {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  }
+
+  .ota-architecture-content {
+    gap: 12px;
+    padding-block: 16px;
+  }
+
+  .ota-architecture-detail ul {
+    display: none;
+  }
+
+  .ota-architecture-detail h3 {
+    font-size: 26px;
+  }
+
+  .ota-architecture-detail p:not(.eyebrow) {
+    font-size: 13px;
+    line-height: 1.4;
+    margin-top: 8px;
+  }
+
+  .ota-sector-card {
+    height: auto;
+    padding: 20px;
+  }
+
+  .ota-sector-card > div:last-child {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+}
+
+@media (max-height: 540px) and (min-width: 640px) and (max-width: 1023px) {
+  .ota-home .ota-screen-section {
+    padding-block: 16px;
+    gap: 12px;
+  }
+
+  .ota-home .ota-screen-section > .grid,
+  .ota-home .ota-sector-heading {
+    row-gap: 12px;
+  }
+
+  .ota-home .ota-screen-section h2,
+  .ota-home .ota-sector-heading h2 {
+    font-size: 26px;
+  }
+
+  .ota-home .ota-sector-mobile {
+    display: flex;
+  }
+
+  .ota-home .ota-sector-mobile .ota-rail-hint {
+    display: none;
+  }
+
+  .ota-home #sectors > .relative {
+    display: none;
+  }
+
+  .ota-home .ota-perspective-art {
+    height: 60px;
+  }
+
+  .ota-home .ota-perspective-art > svg:not(.absolute) {
+    width: 48px;
+    height: 48px;
+  }
+
+  .ota-home .ota-perspective-card > p,
+  .ota-home .ota-perspective-card > h3,
+  .ota-home .ota-perspective-card > span {
+    margin-top: 8px;
+  }
+
+  .ota-home .ota-perspective-card h3 {
+    font-size: 20px;
+  }
+
+  .ota-home #approach ol > li > div {
+    padding-top: 12px;
+  }
+
+  .ota-home #approach ol h3,
+  .ota-home #approach ol h3 + p {
+    margin-top: 8px;
+  }
+
+  .ota-home .ota-capability-links > div > a {
+    padding: 20px;
+  }
+
+  .ota-home .ota-capability-links h3,
+  .ota-home .ota-capability-links a > span {
+    margin-top: 12px;
+  }
+
+  .ota-home .ota-sector-card {
+    min-height: 150px;
+    padding: 12px;
+  }
+
+  .ota-home .ota-sector-card h3 {
+    margin-top: 8px;
+    font-size: 22px;
+  }
+
+  .ota-home .ota-sector-card > div:last-child {
+    margin-top: 8px;
+    padding-top: 8px;
+    gap: 12px;
+  }
+
+  .ota-home .ota-sector-card > div:last-child p:not(.eyebrow) {
+    font-size: 13px;
+    margin-top: 6px;
+  }
+
+  .ota-home #voice .bg-card,
+  .ota-home #voice .bg-navy {
+    padding: 12px;
+  }
+
+  .ota-home #voice .text-lg {
+    font-size: 16px;
+  }
+
+  .ota-home #contact > .grid {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .ota-home #contact h2,
+  .ota-home #contact h2 + div p {
+    margin-top: 12px;
+  }
+
+  .ota-home #contact h2 + div p {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) and (min-height: 541px) {
+}

@@ -8,7 +8,9 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
-import { solutions, notes } from "./src/lib/company-content";
+import { solutions, notes, sectors } from "./src/lib/company-content";
+import { projects } from "./src/lib/projects";
+import { navigationLinks } from "./src/lib/navigation";
 
 const githubPages = process.env["GITHUB_PAGES"] === "true";
 
@@ -30,8 +32,12 @@ export default defineConfig({
           pages: [
             { path: "/" },
             { path: "/contact" },
+            ...navigationLinks.map(({ href }) => ({ path: href })),
             ...solutions.map(({ slug }) => ({ path: `/solutions/${slug}` })),
             ...notes.map(({ slug }) => ({ path: `/perspectives/${slug}` })),
+            ...projects.map(({ slug }) => ({ path: `/projects/${slug}` })),
+            ...projects.map(({ slug }) => ({ path: `/work/${slug}` })),
+            ...sectors.map(({ slug }) => ({ path: `/sectors/${slug}` })),
           ],
         }
       : {}),

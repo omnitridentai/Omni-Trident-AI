@@ -1,49 +1,59 @@
 import type { ReactNode } from "react";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { SiteAnchor } from "@/lib/site-url";
 import { cn } from "@/lib/utils";
-import { Lines, Reveal, SectionLabel, SHELL } from "./ui";
+import { SectionLabel, SHELL } from "./ui";
 
 export function Contact({ children }: { children?: ReactNode }) {
   return (
-    <section id="contact" className="relative overflow-hidden bg-navy py-28 text-cloud lg:py-40">
-      <div className="grid-lines-dark absolute inset-0" />
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1000 1000"
-        fill="none"
-        className="absolute -right-[30vmin] -bottom-[50vmin] size-[120vmin]"
-      >
-        <circle cx="500" cy="500" r="380" stroke="var(--cloud)" strokeOpacity="0.08" />
-        <circle cx="500" cy="500" r="490" stroke="var(--cloud)" strokeOpacity="0.06" />
-        <g className="spin-slow">
-          <circle cx="500" cy="500" r="380" stroke="var(--gold)" strokeWidth="1.5" strokeDasharray="320 2068" />
-        </g>
-      </svg>
-      <div className={cn(SHELL, "relative grid gap-14 lg:grid-cols-12")}>
-        <div className="lg:col-span-6">
-          <SectionLabel index="08" dark>
-            Executive consultation
+    <section id="contact" className="ota-contact-section" aria-labelledby="contact-title">
+      <div className="grid-lines-dark ota-contact-grid" aria-hidden="true" />
+      <div className={cn(SHELL, "ota-contact-layout")}>
+        <div className="ota-contact-copy">
+          <SectionLabel index="09" dark>
+            Start a conversation
           </SectionLabel>
-          <h2 className="mt-8 text-[clamp(2.6rem,6.4vw,6rem)] leading-[0.94] font-bold tracking-[-0.055em]">
-            <Lines
-              lines={[
-                "Bring the idea.",
-                "We'll engineer",
-                <>
-                  the impact<span className="text-gold">.</span>
-                </>,
-              ]}
-            />
+          <h2 id="contact-title">
+            Bring the idea.
+            <br />
+            We’ll engineer
+            <br />
+            the <span>impact.</span>
           </h2>
-          <Reveal delay={0.2}>
-            <p className="mt-8 max-w-md text-lg leading-relaxed text-cloud/70">
-              Tell us the operational question you are trying to answer. We will come back with a
-              clear view of the intelligence architecture it needs.
+          <p className="ota-contact-intro">
+            Tell us what you’re working on. We’ll help you find a practical path from the first
+            question to a working solution.
+          </p>
+          <div className="ota-contact-channels">
+            <p className="eyebrow">Prefer a direct conversation?</p>
+            <SiteAnchor href="mailto:omnitridentai@gmail.com">
+              <Mail aria-hidden="true" />
+              <span>
+                <small>Email our team</small>omnitridentai@gmail.com
+              </span>
+              <ArrowUpRight aria-hidden="true" />
+            </SiteAnchor>
+            <SiteAnchor href="tel:+9779861447517">
+              <Phone aria-hidden="true" />
+              <span>
+                <small>Give us a call</small>+977 9861 447 517
+              </span>
+              <ArrowUpRight aria-hidden="true" />
+            </SiteAnchor>
+            <p className="ota-contact-location">
+              <MapPin aria-hidden="true" />
+              <span>Dhumbarahi–04, Kathmandu, Nepal</span>
             </p>
-          </Reveal>
+          </div>
         </div>
-        <Reveal className="lg:col-span-5 lg:col-start-8" delay={0.15}>
+        <div className="ota-contact-card">
+          <div className="ota-contact-card-heading">
+            <span className="eyebrow">Your next step</span>
+            <h3 id="enquiry-title">Tell us about your idea.</h3>
+            <p>A little context is all we need to get started.</p>
+          </div>
           {children}
-        </Reveal>
+        </div>
       </div>
     </section>
   );

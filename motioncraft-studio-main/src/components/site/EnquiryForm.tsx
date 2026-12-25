@@ -1,6 +1,6 @@
 import { SiteAnchor } from "@/lib/site-url";
-import { useEffect, useState, type FormEvent } from "react";
-import { ArrowUpRight, Download } from "lucide-react";
+import { useEffect, useId, useState, type FormEvent } from "react";
+import { ArrowUpRight, Check, ChevronDown, Download, ArrowRight } from "lucide-react";
 import { solutions, sectors } from "@/lib/company-content";
 
 const interests = [
@@ -9,6 +9,7 @@ const interests = [
   ...sectors.map((s) => s.name),
 ];
 export function EnquiryForm() {
+  const interestLabelId = useId();
   const [interest, setInterest] = useState("Let’s explore");
   const [draft, setDraft] = useState<{ subject: string; body: string; href: string } | null>(null);
   useEffect(() => {
@@ -40,10 +41,20 @@ export function EnquiryForm() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   return (
-    <form className="ota-enquiry-form" onSubmit={prepare} onChange={() => setDraft(null)}>
+    <form
+      className="ota-enquiry-form ota-refined-form"
+      aria-labelledby="enquiry-title"
+      onSubmit={prepare}
+      onChange={() => setDraft(null)}
+    >
+      <p className="ota-required-note">
+        Fields marked <span>*</span> are required.
+      </p>
       <div className="ota-form-row">
-        <label>
-          Your name *
+        <label className="ota-field">
+          <span>
+            Your name <span className="ota-field-required">*</span>
+          </span>
           <input
             name="name"
             required
@@ -52,8 +63,10 @@ export function EnquiryForm() {
             placeholder="Your full name"
           />
         </label>
-        <label>
-          Work email *
+        <label className="ota-field">
+          <span>
+            Work email <span className="ota-field-required">*</span>
+          </span>
           <input
             name="email"
             required
@@ -64,45 +77,63 @@ export function EnquiryForm() {
           />
         </label>
       </div>
-      <label>
-        Organization
-        <input
-          name="organization"
-          maxLength={200}
-          autoComplete="organization"
-          placeholder="Where you’re building the future"
-        />
-      </label>
-      <label>
-        What would you like to explore?
-        <select name="interest" value={interest} onChange={(e) => setInterest(e.target.value)}>
-          {interests.map((i) => (
-            <option key={i}>{i}</option>
-          ))}
-        </select>
-      </label>
-      <label>
-        Your business challenge *
+      <div className="ota-form-row">
+        <label className="ota-field">
+          Organization
+          <input
+            name="organization"
+            maxLength={200}
+            autoComplete="organization"
+            placeholder="Company or organization"
+          />
+        </label>
+        <label className="ota-field">
+          <span id={interestLabelId}>What would you like to explore?</span>
+          <span className="ota-select-wrap">
+            <select
+              aria-labelledby={interestLabelId}
+              name="interest"
+              value={interest}
+              onChange={(e) => setInterest(e.target.value)}
+            >
+              {interests.map((i) => (
+                <option key={i}>{i}</option>
+              ))}
+            </select>
+            <ChevronDown aria-hidden="true" />
+          </span>
+        </label>
+      </div>
+      <label className="ota-field">
+        <span>
+          Your business challenge <span className="ota-field-required">*</span>
+        </span>
         <textarea
           name="message"
           required
           minLength={10}
           maxLength={4000}
-          rows={4}
-          placeholder="What would you like to make possible?"
+          rows={3}
+          placeholder="What are you working on, and where could we help?"
         />
       </label>
       <div className="ota-form-actions">
-        <p>Prepare your message, then review and send it from your email app.</p>
         <button type="submit">
           Prepare enquiry
-          <ArrowUpRight className="size-4" />
+          <ArrowRight className="size-5" />
         </button>
       </div>
       {draft && (
-        <div className="ota-form-draft" role="status">
-          <strong>Your enquiry is ready.</strong>
-          <p>Review the draft in your email app and send it to our team.</p>
+        <div className="ota-form-draft" role="status" aria-live="polite">
+          <strong>
+            <Check aria-hidden="true" />
+            Your enquiry is ready.
+          </strong>
+          <p>Review your message, then open your email app to send it.</p>
+          <details className="ota-draft-review">
+            <summary>Review your message</summary>
+            <pre>{draft.body}</pre>
+          </details>
           <div>
             <SiteAnchor href={draft.href}>
               Open email draft
@@ -116,14 +147,9 @@ export function EnquiryForm() {
         </div>
       )}
       <p className="ota-form-privacy">
-        Your message stays in this browser until you choose to send the email. This form does not
-        submit to a server.
+        You’ll review and send this from your email app. Nothing is sent until you choose to send
+        your draft.
       </p>
-      <div className="ota-contact-direct">
-        <SiteAnchor href="mailto:omnitridentai@gmail.com">omnitridentai@gmail.com</SiteAnchor>
-        <SiteAnchor href="tel:+9779861447517">+977 9861 447 517</SiteAnchor>
-        <p>Dhumbarahi–04, Kathmandu, Nepal</p>
-      </div>
     </form>
   );
 }

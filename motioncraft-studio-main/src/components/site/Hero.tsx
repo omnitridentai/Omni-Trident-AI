@@ -1,16 +1,10 @@
 import { SiteAnchor, siteUrl } from "@/lib/site-url";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef, type PointerEvent } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { EASE } from "./motion";
 import { CtaLink, Lines, SHELL } from "./ui";
 import { cn } from "@/lib/utils";
-
-const FACTS = [
-  { n: "03", label: "Prongs, one architecture: cloud, models and domain proof" },
-  { n: "04", label: "Operating sectors: healthcare, mobility, diagnostics, real estate" },
-  { n: "01", label: "Standard of governance, inherited from HAMS Group" },
-];
 
 export function Hero({ ready }: { ready: boolean }) {
   const ref = useRef<HTMLElement>(null);
@@ -52,17 +46,6 @@ export function Hero({ ready }: { ready: boolean }) {
       <div className="grid-lines-dark pointer-events-none absolute inset-0 -z-1 opacity-40" />
       <div className={cn(SHELL, "ota-hero-body")}>
         <motion.div className="ota-hero-copy" style={{ y: reduce ? 0 : copyY }}>
-          <motion.a
-            href="#architecture"
-            className="ota-hero-announcement"
-            initial={{ opacity: 0, y: 15 }}
-            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
-            transition={{ duration: 0.8, delay: 0.4, ease: EASE }}
-          >
-            <span />
-            Intelligence, built for the real world
-            <ArrowRight className="size-3" />
-          </motion.a>
           <motion.p
             className="eyebrow ota-hero-endorsement"
             initial={{ opacity: 0 }}
@@ -93,10 +76,13 @@ export function Hero({ ready }: { ready: boolean }) {
               <br /> measurable human progress.
             </p>
             <div className="ota-hero-actions">
-              <CtaLink href="#solutions" tone="gold">
-                Explore Solutions
+              <CtaLink href="#work" tone="gold">
+                Explore Work
               </CtaLink>
-              <SiteAnchor href="#contact" className="inline-flex items-center gap-3 text-sm font-semibold">
+              <SiteAnchor
+                href="#contact"
+                className="inline-flex items-center gap-3 text-sm font-semibold"
+              >
                 Let’s build what’s next
                 <ArrowUpRight className="size-4" />
               </SiteAnchor>
@@ -113,27 +99,6 @@ export function Hero({ ready }: { ready: boolean }) {
           Intelligence Architecture
         </div>
       </div>
-      <motion.div
-        className="ota-hero-facts"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: ready ? 1 : 0 }}
-        transition={{ duration: 1.2, delay: 1.3 }}
-      >
-        <div className={cn(SHELL, "grid gap-x-10 sm:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_auto]")}>
-          {FACTS.map((f) => (
-            <div key={f.n} className="ota-hero-fact">
-              <span>{f.n}</span>
-              <p>{f.label}</p>
-            </div>
-          ))}
-          <SiteAnchor href="#positioning" className="eyebrow hidden items-center gap-3 lg:flex">
-            Scroll
-            <span className="grid size-9 place-items-center rounded-full border border-cloud/20">
-              <ArrowDown className="size-3.5" />
-            </span>
-          </SiteAnchor>
-        </div>
-      </motion.div>
     </section>
   );
 }

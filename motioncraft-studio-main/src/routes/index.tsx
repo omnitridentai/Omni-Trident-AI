@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { Approach } from "@/components/site/Approach";
 import { Architecture } from "@/components/site/Architecture";
 import { Contact } from "@/components/site/Contact";
@@ -11,7 +11,8 @@ import { Nav } from "@/components/site/Nav";
 import { Preloader } from "@/components/site/Preloader";
 import { Sectors } from "@/components/site/Sectors";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
-import { Solutions } from "@/components/site/Solutions";
+import { Work } from "@/components/site/Work";
+import { Capabilities } from "@/components/site/Capabilities";
 import { Perspectives } from "@/components/site/Perspectives";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 
@@ -42,17 +43,35 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [ready, setReady] = useState(false);
 
+  function handleRailKeyDown(event: KeyboardEvent<HTMLElement>) {
+    const rail = event.target;
+    if (
+      !(rail instanceof HTMLElement) ||
+      !rail.classList.contains("ota-mobile-rail") ||
+      rail.scrollWidth <= rail.clientWidth ||
+      !["ArrowLeft", "ArrowRight"].includes(event.key)
+    )
+      return;
+
+    event.preventDefault();
+    rail.scrollBy({
+      left: rail.clientWidth * (event.key === "ArrowRight" ? 1 : -1),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+  }
+
   return (
     <>
       <Preloader onDone={() => setReady(true)} />
       <SmoothScroll enabled={ready} />
       <Nav show={ready} />
-      <main id="main-content">
+      <main id="main-content" className="ota-home" onKeyDown={handleRailKeyDown}>
         <Hero ready={ready} />
         <Marquee />
         <Manifesto />
         <Architecture />
-        <Solutions />
+        <Work />
+        <Capabilities />
         <Sectors />
         <Approach />
         <Perspectives />

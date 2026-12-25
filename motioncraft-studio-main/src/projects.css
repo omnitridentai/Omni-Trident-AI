@@ -1,0 +1,464 @@
+.ota-projects {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background: var(--navy);
+  color: var(--cloud);
+  scroll-margin-top: var(--ota-nav-height);
+}
+
+.ota-project-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.ota-project-viewport {
+  display: none;
+}
+
+.ota-projects[data-pinned="true"] {
+  height: calc(var(--project-count) * 100svh);
+  scroll-margin-top: 0;
+}
+
+.ota-projects[data-pinned="true"] .ota-project-viewport {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(16px, 3svh, 28px);
+  padding-top: calc(var(--ota-nav-height) + clamp(20px, 4svh, 36px));
+  padding-bottom: clamp(20px, 4svh, 36px);
+}
+
+.ota-projects[data-pinned="true"] .ota-project-mobile {
+  display: none;
+}
+
+.ota-project-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+}
+
+.ota-project-heading h2 {
+  font-size: clamp(30px, min(4.4vw, 6.2svh), 64px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+.ota-project-heading h2 > span {
+  color: var(--gold);
+}
+
+.ota-project-stage,
+.ota-project-stage > article {
+  height: 100%;
+  min-height: 0;
+}
+
+.ota-project-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(24px, 3.5vw, 56px);
+  height: 100%;
+  min-height: 0;
+  padding: clamp(24px, 4svh, 48px);
+  border: 1px solid color-mix(in oklch, var(--cloud) 35%, transparent);
+  border-radius: 24px;
+  background: var(--cloud);
+  color: var(--navy);
+  box-shadow: 0 24px 80px color-mix(in oklch, var(--navy-deep) 30%, transparent);
+}
+
+.ota-project-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  gap: clamp(16px, 2.5svh, 28px);
+  min-width: 0;
+}
+
+.ota-project-category {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.ota-project-category > span:first-child {
+  padding: 7px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 24px;
+}
+
+.ota-project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--grey);
+}
+
+.ota-project-status > i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.ota-project-copy h3 {
+  font-size: clamp(30px, min(3.6vw, 6.2svh), 56px);
+  line-height: 1.02;
+  font-weight: 650;
+  letter-spacing: -0.05em;
+  overflow-wrap: break-word;
+}
+
+.ota-project-description {
+  max-width: 520px;
+  font-size: clamp(14px, 1.65vw, 18px);
+  line-height: 1.6;
+  color: var(--grey);
+}
+
+.ota-project-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.ota-project-services > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ota-project-services > li::before {
+  content: "";
+  width: 3px;
+  height: 3px;
+  background: var(--gold);
+}
+
+.ota-project-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.ota-project-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.ota-project-visit {
+  border-radius: 32px;
+  padding: 12px 20px;
+  background: var(--navy);
+  color: var(--cloud);
+}
+
+.ota-project-visit:hover {
+  background: var(--gold);
+  color: var(--navy-deep);
+}
+
+.ota-project-details:hover {
+  color: var(--grey);
+}
+
+.ota-project-preview {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--navy-deep);
+}
+
+.ota-project-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.ota-project-counter {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in oklch, var(--cloud) 55%, transparent);
+}
+
+.ota-project-counter strong {
+  color: var(--gold);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.ota-project-progress {
+  display: flex;
+  gap: 8px;
+  width: min(320px, 40%);
+}
+
+.ota-project-progress button {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  height: 28px;
+  cursor: pointer;
+}
+
+.ota-project-progress button > span {
+  width: 100%;
+  height: 2px;
+  background: color-mix(in oklch, var(--cloud) 25%, transparent);
+  transition: background 0.3s;
+}
+
+.ota-project-progress button[aria-current="true"] > span,
+.ota-project-progress button:hover > span {
+  background: var(--gold);
+}
+
+.ota-project-scroll-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in oklch, var(--cloud) 65%, transparent);
+}
+
+.ota-projects a:focus-visible,
+.ota-projects button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+
+.ota-projects .ota-project-mobile {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: var(--ota-scene-height);
+  gap: clamp(16px, 3svh, 28px);
+}
+
+.ota-projects .ota-project-rail {
+  display: grid;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: 24px;
+  min-width: 0;
+  min-height: 0;
+  padding-bottom: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) var(--navy-deep);
+}
+
+.ota-project-rail > article {
+  min-width: 0;
+  min-height: 0;
+  scroll-snap-align: start;
+}
+
+.ota-home .ota-project-mobile .ota-rail-hint {
+  display: block;
+  color: color-mix(in oklch, var(--cloud) 65%, transparent);
+  font-size: 10px;
+}
+
+/* The detail pages use the same real screenshots and source portfolio copy. */
+
+@media (max-height: 740px) {
+  .ota-project-services {
+    display: none;
+  }
+
+  .ota-project-copy {
+    gap: 12px;
+  }
+
+  .ota-project-description {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .ota-project-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 899px) {
+  .ota-project-heading {
+    gap: 10px;
+  }
+
+  .ota-projects .ota-project-mobile {
+    padding-block: 24px;
+    gap: 16px;
+  }
+
+  .ota-project-heading h2 {
+    font-size: clamp(28px, 5vw, 42px);
+  }
+
+  .ota-project-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(80px, 1fr) auto;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .ota-project-preview {
+    order: -1;
+    min-height: 80px;
+    border-radius: 10px;
+  }
+
+  .ota-project-copy {
+    gap: 12px;
+  }
+
+  .ota-project-copy h3 {
+    font-size: clamp(26px, 6vw, 36px);
+  }
+
+  .ota-project-description {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .ota-project-services {
+    display: none;
+  }
+
+  .ota-project-category > span:first-child {
+    padding: 4px 9px;
+  }
+
+  .ota-project-actions {
+    gap: 10px 16px;
+  }
+
+  .ota-project-actions a {
+    min-height: 38px;
+    font-size: 11px;
+  }
+
+  .ota-project-visit {
+    padding: 10px 15px;
+  }
+}
+
+@media (max-width: 359px) {
+  .ota-projects .ota-project-mobile {
+    padding-block: 16px;
+    gap: 10px;
+  }
+
+  .ota-project-heading h2 {
+    font-size: 26px;
+  }
+
+  .ota-project-card {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .ota-project-copy {
+    gap: 8px;
+  }
+
+  .ota-project-copy h3 {
+    font-size: 24px;
+  }
+
+  .ota-project-description {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .ota-project-actions {
+    gap: 8px;
+  }
+
+  .ota-project-actions a {
+    font-size: 10px;
+    gap: 8px;
+    min-height: 34px;
+  }
+
+  .ota-project-visit {
+    padding: 8px 12px;
+  }
+}
+
+@media (max-height: 540px) and (min-width: 640px) {
+  .ota-project-heading h2 {
+    font-size: 26px;
+  }
+
+  .ota-projects .ota-project-mobile {
+    padding-block: 16px;
+    gap: 10px;
+  }
+
+  .ota-project-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    padding: 12px;
+  }
+
+  .ota-project-preview {
+    order: 0;
+  }
+
+  .ota-project-copy {
+    gap: 8px;
+  }
+
+  .ota-project-copy h3 {
+    font-size: 26px;
+  }
+
+  .ota-project-description {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .ota-project-actions a {
+    min-height: 34px;
+    font-size: 10px;
+  }
+}

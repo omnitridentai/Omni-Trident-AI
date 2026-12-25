@@ -10,13 +10,31 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApproachRouteImport } from './routes/approach'
+import { Route as ArchitectureRouteImport } from './routes/architecture'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as PerspectivesIndexRouteImport } from './routes/perspectives.index'
 import { Route as PerspectivesSlugRouteImport } from './routes/perspectives.$slug'
+import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
+import { Route as SectorsIndexRouteImport } from './routes/sectors.index'
+import { Route as SectorsSlugRouteImport } from './routes/sectors.$slug'
 import { Route as SolutionsSlugRouteImport } from './routes/solutions.$slug'
+import { Route as WorkIndexRouteImport } from './routes/work.index'
+import { Route as WorkSlugRouteImport } from './routes/work.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApproachRoute = ApproachRouteImport.update({
+  id: '/approach',
+  path: '/approach',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArchitectureRoute = ArchitectureRouteImport.update({
+  id: '/architecture',
+  path: '/architecture',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -24,9 +42,29 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PerspectivesIndexRoute = PerspectivesIndexRouteImport.update({
+  id: '/perspectives/',
+  path: '/perspectives/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PerspectivesSlugRoute = PerspectivesSlugRouteImport.update({
   id: '/perspectives/$slug',
   path: '/perspectives/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
+  id: '/projects/$slug',
+  path: '/projects/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SectorsIndexRoute = SectorsIndexRouteImport.update({
+  id: '/sectors/',
+  path: '/sectors/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SectorsSlugRoute = SectorsSlugRouteImport.update({
+  id: '/sectors/$slug',
+  path: '/sectors/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SolutionsSlugRoute = SolutionsSlugRouteImport.update({
@@ -34,39 +72,118 @@ const SolutionsSlugRoute = SolutionsSlugRouteImport.update({
   path: '/solutions/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkIndexRoute = WorkIndexRouteImport.update({
+  id: '/work/',
+  path: '/work/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkSlugRoute = WorkSlugRouteImport.update({
+  id: '/work/$slug',
+  path: '/work/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/approach': typeof ApproachRoute
+  '/architecture': typeof ArchitectureRoute
   '/contact': typeof ContactRoute
   '/perspectives/$slug': typeof PerspectivesSlugRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
+  '/sectors/$slug': typeof SectorsSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
+  '/work/$slug': typeof WorkSlugRoute
+  '/perspectives/': typeof PerspectivesIndexRoute
+  '/sectors/': typeof SectorsIndexRoute
+  '/work/': typeof WorkIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/approach': typeof ApproachRoute
+  '/architecture': typeof ArchitectureRoute
   '/contact': typeof ContactRoute
   '/perspectives/$slug': typeof PerspectivesSlugRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
+  '/sectors/$slug': typeof SectorsSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
+  '/work/$slug': typeof WorkSlugRoute
+  '/perspectives': typeof PerspectivesIndexRoute
+  '/sectors': typeof SectorsIndexRoute
+  '/work': typeof WorkIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/approach': typeof ApproachRoute
+  '/architecture': typeof ArchitectureRoute
   '/contact': typeof ContactRoute
   '/perspectives/$slug': typeof PerspectivesSlugRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
+  '/sectors/$slug': typeof SectorsSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
+  '/work/$slug': typeof WorkSlugRoute
+  '/perspectives/': typeof PerspectivesIndexRoute
+  '/sectors/': typeof SectorsIndexRoute
+  '/work/': typeof WorkIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contact' | '/perspectives/$slug' | '/solutions/$slug'
+  fullPaths:
+    | '/'
+    | '/approach'
+    | '/architecture'
+    | '/contact'
+    | '/perspectives/$slug'
+    | '/projects/$slug'
+    | '/sectors/$slug'
+    | '/solutions/$slug'
+    | '/work/$slug'
+    | '/perspectives/'
+    | '/sectors/'
+    | '/work/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contact' | '/perspectives/$slug' | '/solutions/$slug'
-  id: '__root__' | '/' | '/contact' | '/perspectives/$slug' | '/solutions/$slug'
+  to:
+    | '/'
+    | '/approach'
+    | '/architecture'
+    | '/contact'
+    | '/perspectives/$slug'
+    | '/projects/$slug'
+    | '/sectors/$slug'
+    | '/solutions/$slug'
+    | '/work/$slug'
+    | '/perspectives'
+    | '/sectors'
+    | '/work'
+  id:
+    | '__root__'
+    | '/'
+    | '/approach'
+    | '/architecture'
+    | '/contact'
+    | '/perspectives/$slug'
+    | '/projects/$slug'
+    | '/sectors/$slug'
+    | '/solutions/$slug'
+    | '/work/$slug'
+    | '/perspectives/'
+    | '/sectors/'
+    | '/work/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApproachRoute: typeof ApproachRoute
+  ArchitectureRoute: typeof ArchitectureRoute
   ContactRoute: typeof ContactRoute
   PerspectivesSlugRoute: typeof PerspectivesSlugRoute
+  ProjectsSlugRoute: typeof ProjectsSlugRoute
+  SectorsSlugRoute: typeof SectorsSlugRoute
   SolutionsSlugRoute: typeof SolutionsSlugRoute
+  WorkSlugRoute: typeof WorkSlugRoute
+  PerspectivesIndexRoute: typeof PerspectivesIndexRoute
+  SectorsIndexRoute: typeof SectorsIndexRoute
+  WorkIndexRoute: typeof WorkIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -78,11 +195,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/approach': {
+      id: '/approach'
+      path: '/approach'
+      fullPath: '/approach'
+      preLoaderRoute: typeof ApproachRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/architecture': {
+      id: '/architecture'
+      path: '/architecture'
+      fullPath: '/architecture'
+      preLoaderRoute: typeof ArchitectureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perspectives/': {
+      id: '/perspectives/'
+      path: '/perspectives'
+      fullPath: '/perspectives/'
+      preLoaderRoute: typeof PerspectivesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/perspectives/$slug': {
@@ -92,6 +230,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PerspectivesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/$slug': {
+      id: '/projects/$slug'
+      path: '/projects/$slug'
+      fullPath: '/projects/$slug'
+      preLoaderRoute: typeof ProjectsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sectors/': {
+      id: '/sectors/'
+      path: '/sectors'
+      fullPath: '/sectors/'
+      preLoaderRoute: typeof SectorsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sectors/$slug': {
+      id: '/sectors/$slug'
+      path: '/sectors/$slug'
+      fullPath: '/sectors/$slug'
+      preLoaderRoute: typeof SectorsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/solutions/$slug': {
       id: '/solutions/$slug'
       path: '/solutions/$slug'
@@ -99,14 +258,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SolutionsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/': {
+      id: '/work/'
+      path: '/work'
+      fullPath: '/work/'
+      preLoaderRoute: typeof WorkIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/$slug': {
+      id: '/work/$slug'
+      path: '/work/$slug'
+      fullPath: '/work/$slug'
+      preLoaderRoute: typeof WorkSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApproachRoute: ApproachRoute,
+  ArchitectureRoute: ArchitectureRoute,
   ContactRoute: ContactRoute,
   PerspectivesSlugRoute: PerspectivesSlugRoute,
+  ProjectsSlugRoute: ProjectsSlugRoute,
+  SectorsSlugRoute: SectorsSlugRoute,
   SolutionsSlugRoute: SolutionsSlugRoute,
+  WorkSlugRoute: WorkSlugRoute,
+  PerspectivesIndexRoute: PerspectivesIndexRoute,
+  SectorsIndexRoute: SectorsIndexRoute,
+  WorkIndexRoute: WorkIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
