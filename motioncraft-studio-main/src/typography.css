@@ -35,64 +35,6 @@ html {
   letter-spacing: 0.12em;
 }
 
-.ota-site-nav .ota-nav-brand > span > .eyebrow {
-  font-size: 0.625rem;
-}
-.ota-site-nav .ota-dropdown .eyebrow {
-  font-size: var(--ota-label-size);
-}
-.ota-site-nav .ota-desktop-navigation {
-  display: none;
-}
-@media (min-width: 1152px) {
-  .ota-site-nav .ota-desktop-navigation {
-    display: block;
-  }
-}
-.ota-site-nav .ota-nav-link,
-.ota-site-nav .ota-nav-cta {
-  font-size: 0.9375rem;
-}
-.ota-site-nav .ota-nav-cta {
-  min-height: 44px;
-}
-.ota-site-nav .ota-nav-disclosure {
-  min-width: 28px;
-  min-height: 44px;
-}
-.ota-site-nav .ota-mobile-trigger {
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-}
-.ota-site-nav .ota-dropdown {
-  max-height: calc(100dvh - var(--ota-nav-height) - 16px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-.ota-dropdown-links strong {
-  font-size: 1rem;
-}
-.ota-dropdown-links small,
-.ota-dropdown aside > p:not(.eyebrow) {
-  font-size: var(--ota-small-size);
-  line-height: 1.6;
-}
-.ota-dropdown aside > a {
-  font-size: 0.9375rem;
-  min-height: 44px;
-}
-.ota-site-nav .ota-mobile-menu {
-  max-height: calc(100dvh - var(--ota-nav-height));
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-}
-.ota-mobile-menu a {
-  min-height: 56px;
-  font-size: 1.375rem;
-  line-height: 1.3;
-}
-
 .ota-home .ota-hero-endorsement {
   font-size: var(--ota-label-size);
 }
@@ -365,21 +307,6 @@ footer :is(a, address) {
 }
 .ota-projects[data-pinned="false"] .ota-project-preview {
   min-height: 240px;
-}
-
-@media (max-width: 1199px) {
-  .ota-site-nav > div:first-child {
-    gap: 16px;
-  }
-  .ota-site-nav .ota-desktop-links {
-    gap: 12px;
-  }
-  .ota-site-nav .ota-nav-group {
-    gap: 0;
-  }
-  .ota-site-nav .ota-nav-cta {
-    padding-inline: 16px;
-  }
 }
 
 @media (max-width: 1023px), (max-height: 699px), (prefers-reduced-motion: reduce) {

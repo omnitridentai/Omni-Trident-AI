@@ -1,106 +1,178 @@
 import { SiteAnchor } from "@/lib/site-url";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { Emblem, Wordmark } from "./Emblem";
 import { EASE } from "./motion";
-import { SHELL } from "./ui";
-import { DesktopNavigation } from "./DesktopNavigation";
-import { navigationLinks } from "@/lib/navigation";
+import { navigationGroups } from "./navigation";
 
 export function Nav({ show, home = true }: { show: boolean; home?: boolean }) {
-  const { scrollY } = useScroll();
-  const [scrolled, setScrolled] = useState(false);
+  const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
-  useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 40));
+  const [active, setActive] = useState<string | null>(null);
+  const header = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const triggers = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  function close() {
+    setActive(null);
+    setOpen(false);
+  }
+
   useEffect(() => {
-    if (!open) return;
-    const close = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpen(false);
-        document.querySelector<HTMLButtonElement>('[aria-label="Close menu"]')?.focus();
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    desktop.addEventListener("change", close);
+    return () => desktop.removeEventListener("change", close);
+  }, []);
+
+  useEffect(() => {
+    if (!open && !active) return;
+    function outside(event: PointerEvent) {
+      if (!header.current?.contains(event.target as Node)) close();
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      if (active) {
+        triggers.current[active]?.focus();
+        setActive(null);
+      } else {
+        close();
+        toggle.current?.focus();
       }
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
     };
-    document.addEventListener("keydown", close);
-    return () => document.removeEventListener("keydown", close);
-  }, [open]);
+  }, [active, open]);
 
   return (
     <motion.header
-      className={cn(
-        "ota-site-nav fixed inset-x-0 top-0 z-50 border-b transition-colors duration-500",
-        home && !scrolled && !open && "ota-nav-on-hero",
-        scrolled || open
-          ? "border-rule bg-background/85 backdrop-blur-md"
-          : "border-transparent bg-transparent",
-      )}
+      ref={header}
+      className="ota-site-nav"
+      inert={!show}
       initial={{ y: -90, opacity: 0 }}
       animate={show ? { y: 0, opacity: 1 } : { y: -90, opacity: 0 }}
-      transition={{ duration: 1, ease: EASE, delay: 0.5 }}
+      transition={reduce ? { duration: 0 } : { duration: 1, ease: EASE, delay: 0.5 }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) close();
+      }}
     >
-      <div className={cn(SHELL, "flex h-18 items-center justify-between gap-6")}>
-        <SiteAnchor
-          href={home ? "#top" : "/"}
-          className="ota-nav-brand flex items-center gap-3 text-navy"
-          aria-label="OmniTridentAi home"
-        >
-          <Emblem instant className="h-9 w-auto" />
-          <span className="flex flex-col leading-none">
-            <Wordmark className="text-[1.15rem] font-bold tracking-[-0.03em]" />
-            <span className="eyebrow mt-1 hidden text-[0.5625rem] text-grey sm:block">
-              Ideas to Impact
-            </span>
-          </span>
-        </SiteAnchor>
+      <SiteAnchor
+        href={home ? "#top" : "/"}
+        className="ota-nav-brand flex items-center gap-2 text-navy"
+        aria-label="OmniTridentAi home"
+        onClick={close}
+      >
+        <Emblem instant className="h-9 w-auto" />
+        <Wordmark className="text-lg font-bold tracking-[-0.04em] sm:text-xl" />
+      </SiteAnchor>
 
-        <DesktopNavigation />
+      <button
+        ref={toggle}
+        type="button"
+        className="ota-mobile-trigger grid size-11 place-items-center rounded-full border border-rule text-navy lg:hidden"
+        aria-label={open ? "Close menu" : "Open menu"}
+        aria-expanded={open}
+        aria-controls="ota-navigation"
+        onClick={() => (open ? close() : setOpen(true))}
+      >
+        {open ? <X className="size-5" /> : <Menu className="size-5" />}
+      </button>
 
-        <div className="flex items-center gap-2">
-          <SiteAnchor
-            href="/contact"
-            className="ota-nav-cta hidden h-10 items-center rounded-full bg-navy px-5 text-sm font-semibold text-cloud transition-colors duration-300 hover:bg-gold hover:text-navy-deep sm:inline-flex"
-          >
-            Book a consultation
-          </SiteAnchor>
-          <button
-            type="button"
-            className="ota-mobile-trigger grid size-10 place-items-center rounded-full border border-rule text-navy min-[1152px]:hidden"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            onClick={() => setOpen((o) => !o)}
-          >
-            {open ? <X className="size-4" /> : <Menu className="size-4" />}
-          </button>
-        </div>
-      </div>
-
-      <AnimatePresence>
-        {open && (
-          <motion.nav
-            aria-label="Mobile"
-            className="ota-mobile-menu overflow-hidden border-t border-rule bg-background min-[1152px]:hidden"
-            data-lenis-prevent
-            initial={{ height: 0 }}
-            animate={{ height: "auto" }}
-            exit={{ height: 0 }}
-            transition={{ duration: 0.5, ease: EASE }}
-          >
-            <div className={cn(SHELL, "flex flex-col py-4")}>
-              {[...navigationLinks, { href: "/contact", label: "Book a consultation" }].map((l) => (
-                <SiteAnchor
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="border-b border-rule py-4 text-2xl font-semibold tracking-tight text-navy last:border-0"
-                >
-                  {l.label}
-                </SiteAnchor>
-              ))}
+      <nav
+        id="ota-navigation"
+        aria-label={open ? "Mobile" : "Main"}
+        data-open={open}
+        data-lenis-prevent
+      >
+        {navigationGroups.map((group) => {
+          const expanded = active === group.name;
+          const panelId = `ota-menu-${group.name.toLowerCase()}`;
+          return (
+            <div
+              key={group.name}
+              className="ota-nav-group"
+              onPointerEnter={(event) => {
+                if (!open && event.pointerType === "mouse") setActive(group.name);
+              }}
+              onPointerLeave={(event) => {
+                if (
+                  !open &&
+                  event.pointerType === "mouse" &&
+                  !event.currentTarget
+                    .querySelector(".ota-dropdown")
+                    ?.contains(document.activeElement)
+                ) {
+                  setActive((current) => (current === group.name ? null : current));
+                }
+              }}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) {
+                  setActive((current) => (current === group.name ? null : current));
+                }
+              }}
+            >
+              <button
+                ref={(el) => {
+                  triggers.current[group.name] = el;
+                }}
+                type="button"
+                className="ota-nav-link"
+                aria-label={`Open ${group.name} menu`}
+                aria-expanded={expanded}
+                aria-controls={panelId}
+                onClick={(event) =>
+                  setActive(expanded && (open || event.detail === 0) ? null : group.name)
+                }
+                onKeyDown={(event) => {
+                  if (event.key !== "ArrowDown") return;
+                  event.preventDefault();
+                  setActive(group.name);
+                  requestAnimationFrame(() =>
+                    document
+                      .getElementById(panelId)
+                      ?.querySelector<HTMLAnchorElement>(".ota-dropdown-links a")
+                      ?.focus(),
+                  );
+                }}
+              >
+                {group.name}
+                <ChevronDown className="size-4" aria-hidden="true" />
+              </button>
+              {expanded && (
+                <div id={panelId} className="ota-dropdown" data-lenis-prevent>
+                  <div className="ota-dropdown-intro">
+                    <h2>{group.title}</h2>
+                    <p>{group.intro}</p>
+                    {group.name !== "Company" && (
+                      <SiteAnchor href={group.overview} onClick={close}>
+                        Explore {group.name.toLowerCase()}
+                      </SiteAnchor>
+                    )}
+                  </div>
+                  <div className="ota-dropdown-links">
+                    {group.items.map((item) => (
+                      <SiteAnchor key={item.href} href={item.href} onClick={close}>
+                        <strong>{item.title}</strong>
+                        {"description" in item && <small>{item.description}</small>}
+                      </SiteAnchor>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+          );
+        })}
+        <SiteAnchor href="/contact" className="ota-nav-cta lg:hidden" onClick={close}>
+          Book a consultation <ArrowUpRight className="size-5" />
+        </SiteAnchor>
+      </nav>
+      <SiteAnchor href="/contact" className="ota-nav-cta hidden lg:inline-flex" onClick={close}>
+        Book a consultation <ArrowUpRight className="size-5" />
+      </SiteAnchor>
     </motion.header>
   );
 }

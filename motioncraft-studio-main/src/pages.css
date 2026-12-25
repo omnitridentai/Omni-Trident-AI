@@ -252,26 +252,6 @@
   font-weight: 600;
   color: var(--navy);
 }
-.ota-nav-group {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-.ota-nav-disclosure {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 34px;
-  color: var(--navy);
-  cursor: pointer;
-}
-.ota-nav-on-hero .ota-nav-disclosure {
-  color: var(--cloud);
-}
-.ota-nav-group .ota-nav-link {
-  padding-block: 14px;
-}
-
 @media (max-width: 899px) {
   .ota-page-intro[data-visual="true"] {
     grid-template-columns: minmax(0, 1fr);
